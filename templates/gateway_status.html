@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SMART KSNK Web Gateway</title>
+<style>
+body{font-family:Segoe UI,Arial;background:#f3f6fb;color:#0f172a;margin:0}
+.wrap{max-width:920px;margin:36px auto;padding:20px}
+.card{background:#fff;border:1px solid #dbe3ef;border-radius:14px;padding:22px;box-shadow:0 8px 30px #0001;margin-bottom:16px}
+h1{color:#1d4ed8;margin-top:0}.ok{padding:10px;background:#ecfdf5;color:#166534;border-radius:8px}
+.warn{padding:10px;background:#fffbeb;color:#92400e;border-radius:8px}.row{margin:10px 0;padding:9px;background:#f8fafc;border-radius:8px}
+.btn{display:inline-block;padding:10px 14px;background:#1d4ed8;color:#fff;text-decoration:none;border-radius:8px;font-weight:700;border:0;cursor:pointer}
+code{background:#f1f5f9;padding:2px 5px;border-radius:5px}
+</style>
+</head>
+<body><div class="wrap">
+<div class="card">
+<h1>SMART KSNK Web Gateway</h1>
+<div class="ok">Máy KSNK chỉ chạy Web Gateway — không chạy YOLO / Torch / Ollama.</div>
+<div class="row"><b>AI backend:</b> {{ backend }}</div>
+<div class="row"><b>Gateway:</b> {{ cfg.listen_host }}:{{ cfg.listen_port }}</div>
+<div class="row"><b>Template nguồn:</b> {{ local_templates }}</div>
+<div class="row"><b>Template đích máy AI:</b> {{ sync.ai_templates_path }}</div>
+<div class="row"><b>Sync:</b> {{ 'BẬT' if sync.enabled else 'TẮT' }} — {{ sync.status }}</div>
+<div class="row"><b>Lần sync gần nhất:</b> {{ sync.last_sync_at or 'Chưa có' }}</div>
+<div class="row"><b>File đã đồng bộ lần gần nhất:</b> {{ sync.last_changed_count }}</div>
+<a class="btn" href="/summary?view_mode=unified">Mở SMART KSNK</a>
+<a class="btn" href="/gateway/health">Health</a>
+</div>
+<div class="card">
+<h3>Nguyên tắc</h3>
+<p>KSNK chỉnh file trong <code>templates/</code>. Gateway tự phát hiện thay đổi và đẩy sang thư mục <code>templates/</code> được share từ máy AI.</p>
+<p>Trước khi ghi đè file trên máy AI, bản cũ được backup vào thư mục backup theo timestamp. Cơ chế này không cho phép chỉnh <code>app_run.py</code>, <code>roi/</code>, <code>runs/</code> hoặc model.</p>
+</div>
+</div><div class="box" style="margin-top:16px"><h3>Health dùng để làm gì?</h3><p><b>Health</b> kiểm tra Database KSNK, đủ template V93, template sync và kết nối <b>đã xác thực</b> tới AI qua <code>/summary/cut_videos</code>.</p><p><b>HTTP 200 + ok=true</b>: đường dữ liệu KSNK ↔ AI đang dùng được. <b>HTTP 502 / ok=false</b>: xem <code>checks.ai.error</code>; thường là sai IP/port, AI chưa chạy, firewall, hoặc thiếu/sai tài khoản dịch vụ AI.</p><p>Bản này không còn coi <b>302 từ /login</b> là Health thành công.</p></div></body></html>

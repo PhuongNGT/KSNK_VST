@@ -1,0 +1,81 @@
+
+    <html>
+    <head>
+        <title>Test Hourly Videos - {{ cam }}</title>
+        <meta charset="utf-8">
+
+        <style>
+            body { background: #1a1a1a; color: #eee; font-family: sans-serif; padding: 20px; }
+            .container { max-width: 1000px; margin: 0 auto; }
+            .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #444; padding-bottom: 10px; }
+            .filter-box { background: #252525; padding: 15px; border-radius: 8px; margin: 20px 0; display: flex; gap: 15px; align-items: center; }
+            .video-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; }
+            .video-card { background: #333; padding: 15px; border-radius: 8px; text-align: center; cursor: pointer; transition: 0.2s; border: 1px solid #444; }
+            .video-card:hover { background: #444; border-color: #00eaff; }
+            .video-card b { color: #00eaff; display: block; margin-bottom: 10px; }
+            .player-box { background: #000; padding: 20px; border-radius: 12px; margin-bottom: 20px; display: none; border: 2px solid #00eaff; }
+            video { width: 100%; max-height: 500px; }
+            .btn { background: #1e5ad7; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; text-decoration: none; font-size: 14px; }
+            .btn-home { background: #444; }
+        </style>
+    </head>
+    <body>
+
+        <div class="container">
+            <div class="header">
+                <h2>📼 TEST HOURLY RECORDINGS</h2>
+                <a href="/" class="btn btn-home">🏠 Trang chủ</a>
+            </div>
+
+            <form class="filter-box" method="get">
+                <b>Camera:</b>
+                <select name="cam" style="padding:5px;">{{ cam_options|safe }}</select>
+                <b>Ngày:</b>
+                <input type="date" name="date" value="{{ date_display }}" style="padding:5px;">
+                <button type="submit" class="btn">🔍 Xem danh sách</button>
+            </form>
+
+            <div id="playerBox" class="player-box">
+                <h3 id="playingTitle" style="margin-top:0; color:#00eaff;"></h3>
+                <video id="mainVideo" controls autoplay>
+                    <source src="" type="video/mp4">
+                    Trình duyệt không hỗ trợ xem video.
+                </video>
+            </div>
+
+            <h3>Danh sách video đã convert (.mp4)</h3>
+            {% if files %}
+                <div class="video-list">
+                    {% for f in files %}
+                    <div class="video-card" onclick="playVideo('{{ f }}')">
+                        <b>🕒 Giờ: {{ f }}</b>
+                        <span style="font-size:12px; color:#aaa;">Click để xem</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p style="color: #ff4444;">❌ Không tìm thấy video .mp4 nào cho ngày này. (Có thể FFmpeg đang ghi file .ts hoặc chưa convert xong)</p>
+            {% endif %}
+
+        </div>
+
+        <script>
+            function playVideo(fileName) {
+                const playerBox = document.getElementById('playerBox');
+                const video = document.getElementById('mainVideo');
+                const title = document.getElementById('playingTitle');
+                
+                // Tạo đường dẫn proxy
+                const path = `{{ hourly_root }}/{{ cam }}/{{ date_str }}/${fileName}`;
+                const encodedPath = encodeURIComponent(path);
+                
+                title.innerText = "🎬 Đang phát: " + fileName;
+                video.src = "/static_proxy?path=" + encodedPath;
+                playerBox.style.display = 'block';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                video.play();
+            }
+        </script>
+    </body>
+    </html>
+    

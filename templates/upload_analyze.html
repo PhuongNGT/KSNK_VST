@@ -1,0 +1,89 @@
+
+    <!doctype html><html><head><meta charset="utf-8"><title>Upload Analyze</title>
+    <style>
+      body{font-family:Arial;background:#f5f7fb;margin:0;padding:24px;color:#111}
+      .box{max-width:760px;margin:auto;background:white;border-radius:14px;padding:22px;box-shadow:0 6px 22px #0002}
+      input,select{padding:10px;border:1px solid #ccc;border-radius:8px;margin:6px 0;width:100%}
+      button{padding:10px 16px;border:0;border-radius:8px;background:#0d6efd;color:white;font-weight:700;cursor:pointer}
+      button.danger{background:#dc3545} button.warn{background:#f59e0b;color:#111} button.mini{padding:7px 10px;margin-top:8px;font-size:12px}
+      .ok{background:#e8fff0;border-left:5px solid #1abc9c;padding:10px;margin:12px 0}.err{background:#fff0f0;border-left:5px solid #e74c3c;padding:10px;margin:12px 0}
+      a{color:#0d6efd;text-decoration:none;font-weight:bold}
+    </style></head><body><div class="box">
+      <h2>⬆️ Upload video để phân tích</h2>
+      <p>Tên file bắt đầu bằng camera, ví dụ <b>cam4_abc.mp4</b> hoặc <b>cam4abc.mp4</b>, sẽ tự dùng <b>roi/cam4.json</b> và phân tích ngay. Video được lưu tại <b>runs/video_output/upload_analyze/&lt;cam&gt;/&lt;ngày&gt;</b>.</p>
+      {{ msg|safe }}
+      <form method="post" enctype="multipart/form-data">
+        <label>Camera dự phòng (chỉ dùng khi tên file không chứa camera)</label>
+        <select name="cam">{{ cams_html|safe }}</select>
+        <label>Chọn video</label>
+        <input type="file" name="videos" accept="video/*" multiple required>
+        <button type="submit">🚀 Upload & phân tích</button>
+      </form>
+      <p><a href="/">⬅ Trang chủ</a> &nbsp; <a href="/summary">📋 Summary</a> &nbsp; <a href="/upload_status">🔎 Trạng thái upload</a></p>
+      <p style="font-size:13px;color:#555">V35 chạy upload bằng <b>process riêng + console tee</b>, không chen frame vào cutter hourly. Kết quả đã đóng sẽ hiện ngay bên dưới dưới dạng <b>Event / Session / Summary</b>.</p>
+      <div class="ok" style="font-size:13px"><b>V81:</b> Sau khi khởi động lại app, video upload cũ chưa hoàn tất <b>không tự chạy lại</b>. Chỉ video bạn chủ động bấm “Upload & phân tích” trong phiên hiện tại mới được đưa vào hàng đợi.</div>
+      <hr style="border:0;border-top:1px solid #ddd;margin:18px 0">
+      <h3>🎯 Kết quả video upload</h3>
+      <div id="uploadResults"><div style="color:#666">Đang tải trạng thái...</div></div>
+      <script>
+      function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+      function stateLabel(j){
+        if(j.state==='processing') return '🔄 Đang phân tích';
+        if(j.state==='done') return '✅ Hoàn tất';
+        if(j.state==='error') return '❌ Lỗi';
+        if(j.state==='canceled') return '⛔ Đã hủy';
+        if(j.state==='canceling') return '⏹ Đang dừng';
+        return '⏳ Đang chờ';
+      }
+      async function controlUpload(action,cam){
+        const label=action==='stop'?'Dừng video đang phân tích?':'Hủy toàn bộ video đang chờ của '+cam+'?';
+        if(!confirm(label)) return;
+        try{
+          const r=await fetch('/upload_control',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:action,cam:cam})});
+          const d=await r.json();
+          alert(d.message||'Đã thực hiện');
+          refreshUploadResults();
+        }catch(e){ alert('Không thực hiện được: '+e); }
+      }
+      async function refreshUploadResults(){
+        try{
+          const r=await fetch('/upload_status'); const d=await r.json();
+          const root=document.getElementById('uploadResults');
+          const jobs=(d.jobs||[]).slice(0,12);
+          if(!jobs.length){root.innerHTML='<div style="color:#666">Chưa có video upload.</div>';return;}
+          let jobsHtml=jobs.map(j=>{
+            const pct=Number(j.progress_percent||0).toFixed(1);
+            const results=j.results||[];
+            const resHtml=results.length?results.map(x=>`
+              <div style="margin-top:8px;padding:10px;border:1px solid #cbd5e1;border-radius:9px;background:#f8fbff">
+                <div><b>${esc(x.procedure_label_vi||'Không xác định')}</b> · ${esc(x.file||'')}</div>
+                <div style="font-size:12px;color:#555;margin:3px 0">${esc(x.reason||'')}</div>
+                <a href="${x.event_url}">🎬 Event</a>&nbsp;&nbsp;
+                <a href="${x.session_url}">📼 Session</a>&nbsp;&nbsp;
+                <a href="${x.summary_url}">📋 Summary ngày ${esc(x.date_ui||x.date||'')}</a>
+              </div>`).join(''):'<div style="font-size:12px;color:#777;margin-top:6px">Chưa có Session/Event đóng hoàn chỉnh.</div>';
+            return `<div style="border:1px solid #ddd;border-radius:10px;padding:12px;margin:10px 0">
+              <div><b>${stateLabel(j)}</b> — ${esc(j.filename||'')}</div>
+              <div style="font-size:13px;color:#555">${esc(j.cam||'')} · ${esc(j.message||'')}</div>
+              ${j.state==='processing'?`<div style="height:8px;background:#eee;border-radius:5px;margin-top:7px"><div style="height:8px;width:${Math.min(100,Number(j.progress_percent||0))}%;background:#0d6efd;border-radius:5px"></div></div><div style="font-size:12px">${pct}%</div><button class="danger mini" onclick="controlUpload('stop','${esc(j.cam||'')}')">⏹ Dừng phân tích</button>`:''}
+              ${j.state==='queued'?`<button class="warn mini" onclick="controlUpload('clear_queue','${esc(j.cam||'')}')">🗑 Hủy hàng đợi ${esc(j.cam||'')}</button>`:''}
+              ${resHtml}
+            </div>`;
+          }).join('');
+          const recent=(d.recent_results||[]).slice(0,20);
+          let recentHtml='';
+          if(recent.length){
+            recentHtml='<h4 style="margin:16px 0 6px">📚 Kết quả upload trong phiên chạy hiện tại</h4>'+recent.map(x=>`
+              <div style="margin:7px 0;padding:10px;border:1px solid #9ec5fe;border-radius:9px;background:#eef6ff">
+                <div><b>${esc(x.procedure_label_vi||'Không xác định')}</b> · ${esc(x.cam||'')} · ${esc(x.file||'')}</div>
+                <div style="font-size:12px;color:#555">Ngày dữ liệu: ${esc(x.date_ui||x.date||'')} · ${esc(x.reason||'')}</div>
+                <a href="${x.event_url}">🎬 Event</a>&nbsp;&nbsp;<a href="${x.session_url}">📼 Session</a>&nbsp;&nbsp;<a href="${x.summary_url}">📋 Summary</a>
+              </div>`).join('');
+          }
+          root.innerHTML=jobsHtml+recentHtml;
+        }catch(e){document.getElementById('uploadResults').innerHTML='<div class="err">Không tải được trạng thái upload: '+esc(e)+'</div>';}
+      }
+      refreshUploadResults(); setInterval(refreshUploadResults,3000);
+      </script>
+    </div></body></html>
+    

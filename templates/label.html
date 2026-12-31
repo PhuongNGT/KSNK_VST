@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Static Labeling – Simple</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">AI-GUARD • Static Labeling</div>
+    <div class="hint">
+      Ctrl+S Save • N Next • P Prev • +/- Zoom • 0 Reset Zoom
+    </div>
+  </header>
+
+  <div class="bar">
+    <label>Camera</label>
+    <select id="cameraSelect"></select>
+
+    <label>Class</label>
+    <select id="classSelect"></select>
+
+    <button id="btnAddClass" class="btn">+ Class</button>
+
+    <div class="sep"></div>
+
+    <button id="toolBbox" class="btn primary">BBox</button>
+
+    <button id="btnZoomOut" class="btn">-</button>
+    <button id="btnZoomReset" class="btn">Reset</button>
+    <button id="btnZoomIn" class="btn">+</button>
+
+    <div class="sep"></div>
+
+    <button id="btnSave" class="btn">Save</button>
+    <button id="btnSaveNext" class="btn primary">Save & Next</button>
+
+    <button id="btnDeleteImg" class="btn danger">Delete Image</button>
+
+    <div class="counter" id="counter"></div>
+  </div>
+
+  <main class="main">
+    <section class="viewer">
+      <div class="imgwrap" id="imgWrap">
+        <div class="stage" id="stage">
+          <img id="img" alt="asset" />
+          <div id="overlay"></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="right">
+      <div class="panel">
+        <div class="panel-title">Objects</div>
+        <div id="objList" class="list"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Nav</div>
+        <div class="nav">
+          <button id="btnPrev" class="btn">Prev</button>
+          <button id="btnNext" class="btn">Next</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Label JSON (review)</div>
+        <textarea id="jsonBox" class="jsonbox" spellcheck="false"></textarea>
+        <div class="row">
+          <button id="btnCopyJson" class="btn">Copy</button>
+          <span id="status" class="status"></span>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
+

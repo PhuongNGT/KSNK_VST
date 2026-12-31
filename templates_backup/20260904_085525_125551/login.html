@@ -1,0 +1,63 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>SMART AUDIT Login</title>
+<style>body{font-family:Arial;background:#eef2f7;min-height:100vh;margin:0;display:flex;align-items:center;justify-content:center}.c{width:390px;max-width:90vw;background:#fff;padding:28px;border-radius:14px;box-shadow:0 10px 30px #0002}h2{color:#1e5ad7}input{width:100%;box-sizing:border-box;padding:11px;margin:6px 0 12px;border:1px solid #cbd5e1;border-radius:7px}button{width:100%;padding:11px;background:#1e5ad7;color:#fff;border:0;border-radius:7px;font-weight:bold}.err{background:#fee2e2;color:#991b1b;padding:8px}</style></head><body><div class="c"><h2>🔐 SMART AUDIT</h2>{% if error %}<div class="err">{{error}}</div>{% endif %}<form method="post"><b>Tài khoản</b><input name="username" autofocus required><b>Mật khẩu</b><input name="password" type="password" required><button>Đăng nhập</button></form></div>
+<style>
+.ksnk-health-box{
+  margin-top:16px;padding:13px 14px;border-radius:10px;
+  background:#f8fafc;border:1px solid #dbe3ef;font-size:13px;line-height:1.5
+}
+.ksnk-health-title{font-weight:800;margin-bottom:7px}
+.ksnk-health-pass{color:#15803d;font-weight:800}
+.ksnk-health-warn{color:#b45309;font-weight:800}
+.ksnk-health-fail{color:#b91c1c;font-weight:800}
+.ksnk-health-grid{display:grid;grid-template-columns:1fr auto;gap:4px 10px}
+.ksnk-health-muted{color:#64748b;font-size:12px;margin-top:7px;word-break:break-word}
+</style>
+<div class="ksnk-health-box">
+  <div class="ksnk-health-title">🩺 Kiểm tra hệ thống khi khởi động</div>
+  {% if startup_health and startup_health.available %}
+    <div class="{{ 'ksnk-health-pass' if startup_health.overall == 'PASS' else 'ksnk-health-warn' }}">
+      {{ '✅ Sẵn sàng' if startup_health.overall == 'PASS' else '⚠️ Có mục cần kiểm tra' }}
+    </div>
+    <div class="ksnk-health-grid">
+      <span>Database KSNK</span><b>{{ startup_health.checks.get('database','-') }}</b>
+      <span>Admin bootstrap</span><b>{{ startup_health.checks.get('bootstrap_admin','-') }}</b>
+      <span>Role/RBAC</span><b>{{ startup_health.checks.get('roles','-') }}</b>
+      <span>Templates</span><b>{{ startup_health.checks.get('templates','-') }}</b>
+      <span>Kết nối AI</span>
+      <b>{{ 'PASS' if startup_health.ai.get('ok') else 'FAIL' }}</b>
+      <span>Template Sync</span>
+      <b>{{ 'PASS' if startup_health.template_sync.get('ok',True) else 'FAIL' }}</b>
+    </div>
+    {% if startup_health.ai and not startup_health.ai.get('ok') %}
+      <div class="ksnk-health-fail" style="margin-top:7px">
+        AI: {{ startup_health.ai.get('error','Không kết nối được AI backend') }}
+      </div>
+    {% endif %}
+    <div class="ksnk-health-muted">
+      AI backend: {{ ai_backend }}<br>
+      Test lúc: {{ startup_health.timestamp or '-' }}
+      {% if startup_health.latency_ms is not none %} · {{ startup_health.latency_ms }} ms{% endif %}
+    </div>
+  {% else %}
+    <div class="ksnk-health-warn">⚠️ Chưa có kết quả self-test.</div>
+    <div class="ksnk-health-muted">
+      Hãy khởi động bằng START_KSNK.py / START_KSNK.pyw để hệ thống tự kiểm tra trước khi chạy.
+    </div>
+  {% endif %}
+</div>
+
+
+{% if startup_health and startup_health.integration_preflight %}
+{% set ip = startup_health.integration_preflight %}
+{% set ck = ip.get('checks', {}) %}
+<div style="max-width:560px;margin:14px auto;padding:12px 16px;border:1px solid #dbe3ef;border-radius:12px;background:#fff;font-size:13px">
+  <b>🔌 Kiểm tra kết nối tự động</b>
+  <div>AI :5000: <b>{{ 'PASS' if ck.get('ai_port_5000',{}).get('ok') else 'FAIL' }}</b></div>
+  <div>AI Login: <b>{{ 'PASS' if ck.get('ai_login',{}).get('ok') else 'FAIL' }}</b></div>
+  <div>Adapter :5002: <b>{{ 'PASS' if ck.get('adapter_port_5002',{}).get('ok') else 'FAIL' }}</b></div>
+  <div>Integration Health: <b>{{ 'PASS' if ck.get('integration_health',{}).get('ok') else 'FAIL' }}</b></div>
+  <div>API Sessions: <b>{{ 'PASS' if ck.get('integration_sessions',{}).get('ok') else 'FAIL' }}</b></div>
+</div>
+{% endif %}
+
+</body></html>

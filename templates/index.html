@@ -1,0 +1,115 @@
+
+    <html>
+    <head>
+        <meta charset="utf-8">
+
+        <title>Dashboard Giám Sát</title>
+        <style>
+            body { background:#121212; color:white; font-family:'Segoe UI', Arial; margin: 0; padding: 20px; }
+            h2 { text-align: center; color: #00eaff; text-transform: uppercase; letter-spacing: 2px; }
+            
+            .dashboard { 
+                display: grid; 
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+                gap: 20px; padding: 20px; 
+            }
+            
+            .cam-card { 
+                background: #1e1e1e; border-radius: 12px; padding: 20px; 
+                border: 1px solid #333; transition: 0.3s; cursor: pointer;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+                position: relative; overflow: hidden;
+            }
+            
+            .cam-card:hover { transform: translateY(-5px); border-color: #00eaff; background: #252525; }
+            
+            .status-dot {
+                height: 12px; width: 12px; border-radius: 50%; display: inline-block; margin-right: 8px;
+            }
+            
+            .cam-info { margin-bottom: 15px; }
+            .cam-name { font-size: 22px; font-weight: bold; display: block; margin-bottom: 5px; }
+            .cam-ip { color: #888; font-size: 14px; }
+            .pipeline-note { text-align:center; color:#bbb; margin-top:-5px; font-size:14px; }
+            .badge-row { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 14px 0; }
+            .badge { padding:4px 8px; border-radius:999px; font-size:12px; font-weight:bold; border:1px solid #444; }
+            .badge.record-on { color:#00eaff; border-color:#00eaff; background:rgba(0,234,255,.12); }
+            .badge.record-off { color:#777; border-color:#333; background:#181818; }
+            .badge.analyze-on { color:#22c55e; border-color:#22c55e; background:rgba(34,197,94,.12); }
+
+            
+            .btn-live { 
+                background: #00eaff; color: #000; border: none; padding: 8px 15px; 
+                border-radius: 5px; font-weight: bold; cursor: pointer; width: 100%;
+            }
+
+            .footer-links { margin-top: 30px; text-align: center; border-top: 1px solid #333; padding-top: 20px; }
+            .link-btn { color: yellow; text-decoration: none; font-size: 18px; margin: 0 15px; font-weight: bold; }
+            .link-btn:hover { text-decoration: underline; }
+        </style>
+    </head>
+    <body>
+        <div style="text-align:right"><span style="color:#bbb">👤 {{session.get('username','')}}</span> <a href="/admin/users" style="color:#fff">👥 Users</a> <a href="/logout" style="color:#fff">Đăng xuất</a></div>
+        <h2>🧼 Hệ Thống Giám Sát Rửa Tay Trung Tâm</h2>
+        <div class="pipeline-note">Index đang hiển thị các camera được chọn ở mục <a href="/pipeline_cams" style="color:#00eaff;font-weight:bold;">⚙️ Pipeline Cameras</a></div>
+        <div class="pipeline-note" style="margin-top:8px;color:#9fd1ff;">Video tên như <b>cam4_abc.mp4</b> sẽ tự dùng <b>roi/cam4.json</b> và được ưu tiên phân tích trước hourly.</div>
+        
+        <div class="dashboard">
+            {% for cam in cam_data %}
+            <div class="cam-card" onclick="openLive('{{ cam.name }}')">
+
+                <div class="cam-info">
+                    <span class="cam-name">{{ cam.name }}</span>
+                    <span class="cam-ip">IP: {{ cam.ip }}</span>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <span class="status-dot" style="background-color: {{ cam.color }}"></span>
+                    <span style="color: {{ cam.color }}; font-weight: bold;">{{ cam.status }}</span>
+                </div>
+                <div class="badge-row">
+                    {% if cam.record_enabled %}
+                    <span class="badge record-on">📼 Ghi hourly</span>
+                    {% else %}
+                    <span class="badge record-off">Không ghi hourly</span>
+                    {% endif %}
+                    {% if cam.analyze_enabled %}
+                    <span class="badge analyze-on">🧠 Phân tích</span>
+                    {% endif %}
+                </div>
+                <button class="btn-live">XEM LIVE POPUP</button>
+
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="footer-links">
+            <a href="/upload_analyze" class="link-btn" style="color:#ffffff;background:#0d6efd;border:2px solid #68a4ff;padding:12px 18px;border-radius:10px;">⬆️ Upload Video & Phân Tích Ngay</a>
+            <a href="/summary" class="link-btn">📊 Xem Tất Cả Kết Quả Phân Tích</a>
+            <a href="/test_hourly" class="link-btn" style="color: #00eaff;">📼 Test Video Theo Giờ</a>
+            <a href="/score" class="link-btn" style="color: #00ff9d;">🧼 Chấm Điểm Video</a>
+            <a href="/roi_label" class="link-btn" style="color: #ff55d6;">🧩 Dán Nhãn ROI</a>
+            <a href="/pipeline_cams" class="link-btn" style="color: #ffb703;">⚙️ Chọn Cam Pipeline</a>
+        </div>
+
+        <script>
+        function openLive(camName) {
+            const w = 800;
+            const h = 550;
+            const left = (screen.width/2)-(w/2);
+            const top = (screen.height/2)-(h/2);
+            
+            window.open(
+                "/live_popup?cam=" + camName, 
+                "Live_" + camName, 
+                "width=" + w + ",height=" + h + ",top=" + top + ",left=" + left + ",resizable=yes,scrollbars=no,status=no,toolbar=no,menubar=no,location=no"
+            );
+        }
+        
+        setTimeout(function(){
+            window.location.reload();
+        }, 10000);
+        </script>
+
+    </body>
+    </html>
+    

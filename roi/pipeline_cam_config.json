@@ -1,0 +1,24 @@
+{
+  "record_cams": [
+    "cam9",
+    "dsa_l6",
+    "gmhs_11_14",
+    "gmhs_1_2",
+    "gmhs_3_6",
+    "gmhs_7_10",
+    "pm15",
+    "pttn_l6"
+  ],
+  "analyze_cams": [
+    "cam9",
+    "dsa_l6",
+    "gmhs_11_14",
+    "gmhs_1_2",
+    "gmhs_3_6",
+    "gmhs_7_10",
+    "pm15",
+    "pttn_l6"
+  ],
+  "updated_at": "2026-10-15 13:05:00",
+  "v96_add2cam_patch_id": "add2cam-dsa68-live-20260912"
+}

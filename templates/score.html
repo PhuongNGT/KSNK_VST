@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chấm Điểm Rửa Tay</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Thai:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0e14;--panel:#111822;--border:#1e2d42;--accent:#00d4ff;--accent2:#00ff9d;--warn:#ffb300;--danger:#ff4d4d;--text:#c8d8e8;--muted:#4a6070;--mono:'IBM Plex Mono',monospace;--sans:'IBM Plex Sans Thai',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;padding:32px 24px}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,212,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.03) 1px,transparent 1px);background-size:40px 40px;pointer-events:none}
+.container{max-width:960px;margin:0 auto}
+.header{display:flex;align-items:center;gap:16px;margin-bottom:40px;border-bottom:1px solid var(--border);padding-bottom:20px}
+.header-icon{width:48px;height:48px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:12px;display:grid;place-items:center;font-size:24px;flex-shrink:0}
+.header h1{font-size:22px;font-weight:700;letter-spacing:-.5px;color:#fff}
+.header p{font-size:13px;color:var(--muted);margin-top:3px}
+.back-btn{margin-left:auto;background:var(--panel);border:1px solid var(--border);color:var(--text);padding:8px 16px;border-radius:8px;font-size:13px;cursor:pointer;text-decoration:none;transition:border-color .2s}
+.back-btn:hover{border-color:var(--accent);color:var(--accent)}
+.upload-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+@media(max-width:640px){.upload-grid{grid-template-columns:1fr}}
+.upload-card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:28px 24px;cursor:pointer;transition:border-color .2s,transform .2s;position:relative;overflow:hidden}
+.upload-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(0,212,255,.06),transparent 60%);pointer-events:none}
+.upload-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.upload-card.dragging{border-color:var(--accent2);background:rgba(0,255,157,.04)}
+.upload-icon{font-size:36px;margin-bottom:12px}
+.upload-card h3{font-size:15px;font-weight:700;color:#fff;margin-bottom:6px}
+.upload-card p{font-size:12px;color:var(--muted);line-height:1.5}
+.upload-hint{font-size:11px;font-family:var(--mono);color:var(--accent);margin-top:12px;opacity:.7}
+input[type=file]{display:none}
+.queue-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.queue-header h2{font-size:13px;font-family:var(--mono);color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.clear-btn{background:none;border:1px solid var(--border);color:var(--muted);font-size:12px;padding:4px 10px;border-radius:6px;cursor:pointer}
+.clear-btn:hover{border-color:var(--danger);color:var(--danger)}
+.queue-list{background:var(--panel);border:1px solid var(--border);border-radius:12px;margin-bottom:20px;overflow:hidden;display:none}
+.queue-item{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border);font-size:13px}
+.queue-item:last-child{border-bottom:none}
+.queue-item .name{flex:1;font-family:var(--mono);color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.queue-item .size{font-size:11px;color:var(--muted);font-family:var(--mono);flex-shrink:0}
+.queue-item .remove{background:none;border:none;color:var(--muted);cursor:pointer;font-size:16px;padding:0 4px}
+.queue-item .remove:hover{color:var(--danger)}
+.analyze-btn{width:100%;padding:16px;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:12px;font-size:15px;font-weight:700;color:#000;cursor:pointer;transition:opacity .2s,transform .2s;font-family:var(--sans);margin-bottom:32px;display:none}
+.analyze-btn:hover{opacity:.9;transform:translateY(-1px)}
+.analyze-btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.progress-bar{height:3px;background:var(--border);border-radius:2px;margin-bottom:24px;overflow:hidden;display:none}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0%;transition:width .3s;border-radius:2px}
+.results-section{display:none}
+.results-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.results-header h2{font-size:16px;font-weight:700;color:#fff}
+.results-count{font-size:12px;font-family:var(--mono);background:rgba(0,212,255,.1);color:var(--accent);padding:3px 10px;border-radius:20px}
+.result-card{background:var(--panel);border:1px solid var(--border);border-radius:16px;margin-bottom:16px;overflow:hidden;animation:slideIn .3s ease}
+@keyframes slideIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.result-top{display:flex;align-items:center;gap:16px;padding:20px 24px;border-bottom:1px solid var(--border);cursor:pointer}
+.result-badge{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font-size:22px;flex-shrink:0}
+.badge-ngoai{background:rgba(0,255,157,.12);border:1px solid rgba(0,255,157,.3)}
+.badge-thuong{background:rgba(0,212,255,.12);border:1px solid rgba(0,212,255,.3)}
+.badge-sai{background:rgba(255,179,0,.12);border:1px solid rgba(255,179,0,.3)}
+.badge-khong{background:rgba(255,77,77,.12);border:1px solid rgba(255,77,77,.3)}
+.result-info{flex:1;min-width:0}
+.result-filename{font-family:var(--mono);font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px}
+.result-type{font-size:12px;font-weight:700;letter-spacing:.5px}
+.type-ngoai{color:var(--accent2)}.type-thuong{color:var(--accent)}.type-sai{color:var(--warn)}.type-khong{color:var(--danger)}
+.result-score-big{text-align:right;flex-shrink:0}
+.score-num{font-size:32px;font-weight:700;font-family:var(--mono);line-height:1}
+.score-label{font-size:10px;color:var(--muted);margin-top:2px}
+.result-detail{padding:0 24px;max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s}
+.result-detail.open{max-height:900px;padding:20px 24px}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.stat-box{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center}
+.stat-box .val{font-size:20px;font-weight:700;font-family:var(--mono)}
+.stat-box .lbl{font-size:11px;color:var(--muted);margin-top:3px}
+.steps-label{font-size:11px;font-family:var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
+.steps-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:20px}
+@media(max-width:700px){.steps-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:420px){.steps-grid{grid-template-columns:repeat(2,1fr)}}
+.step-card{border-radius:12px;padding:0;text-align:center;border:1px solid var(--border);background:rgba(255,255,255,.02);overflow:hidden;transition:border-color .2s,transform .2s}
+.step-card.done{background:rgba(0,255,157,.06);border-color:rgba(0,255,157,.35)}
+.step-card:hover{transform:translateY(-2px)}
+.step-card .step-icon{width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.2);overflow:hidden;padding:6px}
+.step-card .step-icon svg{width:100%;height:100%}
+.step-card.done .step-icon{background:rgba(0,255,157,.08)}
+.step-card .step-body{padding:8px 6px 10px}
+.step-card .step-num{font-size:11px;font-weight:700;font-family:var(--mono);color:var(--muted);margin-bottom:3px}
+.step-card.done .step-num{color:var(--accent2)}
+.step-card .step-lbl{font-size:10px;color:var(--muted);line-height:1.3;min-height:26px}
+.step-card.done .step-lbl{color:var(--text)}
+.step-card .step-dur{font-size:10px;font-family:var(--mono);color:var(--accent2);margin-top:4px}
+.step-card .step-check{font-size:16px;margin-top:2px}
+.timeline-bar{height:32px;background:rgba(255,255,255,.04);border-radius:8px;overflow:hidden;position:relative;margin-bottom:8px}
+.tl-seg{position:absolute;top:0;height:100%;display:flex;align-items:center;justify-content:center;font-size:10px;font-family:var(--mono);color:rgba(0,0,0,.8);font-weight:700;overflow:hidden}
+.score-bar-wrap{margin-top:4px;margin-bottom:16px}
+.score-bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.score-bar-label{font-size:12px;color:var(--muted);width:80px;flex-shrink:0}
+.score-bar-track{flex:1;height:8px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden}
+.score-bar-fill{height:100%;border-radius:4px;transition:width .6s ease}
+.score-bar-val{font-size:12px;font-family:var(--mono);color:var(--text);width:40px;text-align:right;flex-shrink:0}
+.reason-box{margin-top:4px;padding:12px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:8px;font-size:12px;color:var(--muted);font-family:var(--mono);line-height:1.6}
+.chevron{transition:transform .3s;color:var(--muted);font-size:18px}
+.chevron.open{transform:rotate(180deg)}
+.error-card{background:rgba(255,77,77,.06);border:1px solid rgba(255,77,77,.2);border-radius:12px;padding:16px 20px;color:var(--danger);font-size:13px;margin-bottom:12px}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="header-icon">🧼</div>
+    <div>
+      <h1>Chấm Điểm Rửa Tay</h1>
+      <p>Upload video cận cảnh → nhận diện bước + tính điểm tự động</p>
+    </div>
+    <a href="/" class="back-btn">← Trang chủ</a>
+  </div>
+
+  <div class="upload-grid">
+    <div class="upload-card" id="dropSingle" onclick="document.getElementById('inputSingle').click()">
+      <div class="upload-icon">🎬</div>
+      <h3>Upload 1 video</h3>
+      <p>Chọn hoặc kéo thả 1 file video MP4 vào đây để chấm điểm ngay</p>
+      <div class="upload-hint">▸ .mp4 · .avi · .mov · .mkv</div>
+      <input type="file" id="inputSingle" accept="video/*">
+    </div>
+    <div class="upload-card" id="dropFolder" onclick="document.getElementById('inputFolder').click()">
+      <div class="upload-icon">📁</div>
+      <h3>Upload cả folder</h3>
+      <p>Chọn nhiều file cùng lúc để batch chấm điểm toàn bộ</p>
+      <div class="upload-hint">▸ Chọn nhiều file (Ctrl+A)</div>
+      <input type="file" id="inputFolder" accept="video/*" multiple>
+    </div>
+  </div>
+
+  <div class="queue-header" id="queueHeader" style="display:none">
+    <h2>📋 Hàng chờ xử lý</h2>
+    <button class="clear-btn" onclick="clearQueue()">Xoá tất cả</button>
+  </div>
+  <div class="queue-list" id="queueList"></div>
+  <button class="analyze-btn" id="analyzeBtn" onclick="startAnalysis()">⚡ Chấm Điểm Tất Cả</button>
+  <div class="progress-bar" id="progressBar"><div class="progress-fill" id="progressFill"></div></div>
+
+  <div class="results-section" id="resultsSection">
+    <div class="results-header">
+      <h2>Kết Quả Phân Tích</h2>
+      <span class="results-count" id="resultsCount">0 video</span>
+    </div>
+    <div id="resultsList"></div>
+  </div>
+</div>
+
+<script>
+const STEP_COLORS={'1':'#00d4ff','2':'#00ff9d','3':'#ffb300','4':'#ff6b6b','5':'#c77dff','6':'#48dbfb'};
+let fileQueue=[];
+function formatSize(b){return b<1048576?(b/1024).toFixed(1)+' KB':(b/1048576).toFixed(1)+' MB'}
+function addFiles(files){for(const f of files){if(!fileQueue.find(q=>q.name===f.name))fileQueue.push({file:f,name:f.name,size:f.size})}renderQueue()}
+function renderQueue(){
+  const list=document.getElementById('queueList'),header=document.getElementById('queueHeader'),btn=document.getElementById('analyzeBtn');
+  if(!fileQueue.length){list.style.display='none';header.style.display='none';btn.style.display='none';return}
+  list.style.display='block';header.style.display='flex';btn.style.display='block';
+  btn.textContent='⚡ Chấm Điểm '+fileQueue.length+' Video';
+  list.innerHTML=fileQueue.map((f,i)=>`<div class="queue-item"><span style="font-size:18px">🎬</span><span class="name">${f.name}</span><span class="size">${formatSize(f.size)}</span><button class="remove" onclick="removeFile(${i})">×</button></div>`).join('');
+}
+function removeFile(i){fileQueue.splice(i,1);renderQueue()}
+function clearQueue(){fileQueue=[];renderQueue()}
+document.getElementById('inputSingle').addEventListener('change',e=>addFiles(e.target.files));
+document.getElementById('inputFolder').addEventListener('change',e=>addFiles(e.target.files));
+['dropSingle','dropFolder'].forEach(id=>{
+  const el=document.getElementById(id);
+  el.addEventListener('dragover',e=>{e.preventDefault();el.classList.add('dragging')});
+  el.addEventListener('dragleave',()=>el.classList.remove('dragging'));
+  el.addEventListener('drop',e=>{e.preventDefault();el.classList.remove('dragging');addFiles(e.dataTransfer.files)});
+});
+
+async function startAnalysis(){
+  if(!fileQueue.length)return;
+  const btn=document.getElementById('analyzeBtn'),bar=document.getElementById('progressBar'),
+        fill=document.getElementById('progressFill'),section=document.getElementById('resultsSection'),
+        resList=document.getElementById('resultsList'),resCount=document.getElementById('resultsCount');
+  btn.disabled=true;btn.textContent='⏳ Đang phân tích...';
+  bar.style.display='block';fill.style.width='5%';
+  section.style.display='block';resList.innerHTML='';
+  const allResults=[],total=fileQueue.length;
+  for(let i=0;i<total;i++){
+    const item=fileQueue[i];
+    fill.style.width=((i/total)*90+5)+'%';
+    btn.textContent=`⏳ Đang xử lý ${i+1}/${total}: ${item.name}`;
+    try{
+      const fd=new FormData();fd.append('video',item.file,item.name);
+      const resp=await fetch('/score/api',{method:'POST',body:fd});
+      const data=await resp.json();
+      if(data.status==='ok'&&data.results.length>0){
+        const r=data.results[0];allResults.push(r);
+        resList.insertAdjacentHTML('afterbegin',buildCard(r));
+      }
+    }catch(err){resList.insertAdjacentHTML('afterbegin',`<div class="error-card">❌ Lỗi <b>${item.name}</b>: ${err.message}</div>`);}
+  }
+  fill.style.width='100%';resCount.textContent=allResults.length+' video';
+  btn.disabled=false;btn.textContent='✅ Hoàn tất — Phân tích thêm';
+  setTimeout(()=>{fill.style.width='0%';bar.style.display='none'},1000);
+}
+
+function buildCard(r){
+  const typeMap={
+    'Ngoai_khoa':{cls:'ngoai',icon:'🏆',label:'NGOẠI KHOA',sc:'#00ff9d'},
+    'Thuong_quy':{cls:'thuong',icon:'✅',label:'THƯỜNG QUY',sc:'#00d4ff'},
+    'Rua_tay_khong_dung_quy_trinh':{cls:'sai',icon:'⚠️',label:'SAI QUY TRÌNH',sc:'#ffb300'},
+    'Tiep_xuc_bon_khong_rua_tay':{cls:'khong',icon:'❌',label:'TIẾP XÚC NGẮN',sc:'#ff4d4d'},
+    'Khong_rua_tay':{cls:'khong',icon:'❌',label:'KHÔNG RỬA TAY',sc:'#ff4d4d'},
+  };
+  const t=typeMap[r.wash_type]||{cls:'khong',icon:'❓',label:r.wash_type,sc:'#888'};
+  const sd=r.score_detail||{},steps=r.steps_detected||{},tl=r.step_timeline||[],dur=r.duration_sec||0;
+
+  const STEP_SVGS={
+    '1':`<svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="30" width="64" height="28" rx="14" fill="#1e3a5a" stroke="#00d4ff" stroke-width="1.5"/>
+      <rect x="14" y="35" width="52" height="18" rx="9" fill="#00d4ff" opacity=".15"/>
+      <path d="M18 44 Q40 36 62 44" stroke="#00d4ff" stroke-width="2" stroke-linecap="round"/>
+      <path d="M18 48 Q40 40 62 48" stroke="#00d4ff" stroke-width="1.5" stroke-linecap="round" opacity=".5"/>
+      <circle cx="40" cy="18" r="5" fill="#00d4ff" opacity=".6"/>
+      <path d="M38 23 Q40 28 40 30" stroke="#00d4ff" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>`,
+    '2':`<svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="6" y="26" width="30" height="36" rx="10" fill="#1a4a2a" stroke="#00ff9d" stroke-width="1.5"/>
+      <rect x="44" y="18" width="30" height="36" rx="10" fill="#1a4a2a" stroke="#00ff9d" stroke-width="1.5"/>
+      <line x1="36" y1="38" x2="44" y2="38" stroke="#00ff9d" stroke-width="2" stroke-linecap="round"/>
+      <path d="M10 38 Q21 32 30 38 Q21 44 10 38Z" fill="#00ff9d" opacity=".25"/>
+      <path d="M50 30 Q59 25 68 30 Q59 35 50 30Z" fill="#00ff9d" opacity=".25"/>
+      <path d="M12 34 Q21 30 30 34M12 42 Q21 46 30 42" stroke="#00ff9d" stroke-width="1" opacity=".5"/>
+    </svg>`,
+    '3':`<svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="6" y="24" width="32" height="36" rx="10" fill="#3a2a00" stroke="#ffb300" stroke-width="1.5"/>
+      <rect x="42" y="20" width="32" height="36" rx="10" fill="#3a2a00" stroke="#ffb300" stroke-width="1.5"/>
+      <g stroke="#ffb300" stroke-width="1.8" stroke-linecap="round">
+        <line x1="20" y1="28" x2="60" y2="28"/>
+        <line x1="20" y1="34" x2="60" y2="34"/>
+        <line x1="20" y1="40" x2="60" y2="40"/>
+        <line x1="20" y1="46" x2="60" y2="46"/>
+        <line x1="20" y1="52" x2="60" y2="52"/>
+      </g>
+      <rect x="34" y="22" width="12" height="36" fill="#3a2a00" opacity=".7"/>
+    </svg>`,
+    '4':`<svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="28" width="26" height="34" rx="9" fill="#3a1a1a" stroke="#ff6b6b" stroke-width="1.5" transform="rotate(-10 10 28)"/>
+      <rect x="44" y="22" width="26" height="34" rx="9" fill="#3a1a1a" stroke="#ff6b6b" stroke-width="1.5" transform="rotate(10 44 22)"/>
+      <path d="M36 40 Q40 35 44 40" stroke="#ff6b6b" stroke-width="2" stroke-linecap="round"/>
+      <g opacity=".4">
+        <line x1="15" y1="38" x2="36" y2="38" stroke="#ff6b6b" stroke-width="1.2"/>
+        <line x1="15" y1="44" x2="36" y2="44" stroke="#ff6b6b" stroke-width="1.2"/>
+        <line x1="44" y1="38" x2="65" y2="38" stroke="#ff6b6b" stroke-width="1.2"/>
+        <line x1="44" y1="44" x2="65" y2="44" stroke="#ff6b6b" stroke-width="1.2"/>
+      </g>
+    </svg>`,
+    '5':`<svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="24" y="32" width="32" height="28" rx="10" fill="#2a1a3a" stroke="#c77dff" stroke-width="1.5"/>
+      <ellipse cx="40" cy="22" rx="10" ry="13" fill="#2a1a3a" stroke="#c77dff" stroke-width="1.5"/>
+      <path d="M32 30 Q40 24 48 30" stroke="#c77dff" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="40" cy="18" r="4" fill="#c77dff" opacity=".4"/>
+      <path d="M36 22 Q40 26 44 22" stroke="#c77dff" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>
+      <path d="M30 40 Q40 36 50 40M30 46 Q40 50 50 46" stroke="#c77dff" stroke-width="1" opacity=".4"/>
+    </svg>`,
+    '6':`<svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="20" y="34" width="40" height="26" rx="10" fill="#0a2a3a" stroke="#48dbfb" stroke-width="1.5"/>
+      <path d="M28 34 Q40 16 52 34" stroke="#48dbfb" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <circle cx="40" cy="18" r="6" fill="#0a2a3a" stroke="#48dbfb" stroke-width="1.5"/>
+      <path d="M35 18 Q40 22 45 18" stroke="#48dbfb" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>
+      <path d="M26 44 Q40 40 54 44M26 50 Q40 54 54 50" stroke="#48dbfb" stroke-width="1" opacity=".4"/>
+      <circle cx="40" cy="18" r="2.5" fill="#48dbfb" opacity=".7"/>
+    </svg>`,
+    '7':`<svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="40" cy="42" rx="22" ry="14" fill="#1a0a2a" stroke="#e879f9" stroke-width="1.5"/>
+      <path d="M18 42 Q40 20 62 42" stroke="#e879f9" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <path d="M22 42 Q40 60 58 42" stroke="#e879f9" stroke-width="1.5" stroke-linecap="round" fill="none" opacity=".5"/>
+      <path d="M40 28 L40 22 M40 62 L40 56" stroke="#e879f9" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="40" cy="42" r="5" fill="#e879f9" opacity=".3" stroke="#e879f9" stroke-width="1"/>
+      <path d="M26 34 Q40 28 54 34" stroke="#e879f9" stroke-width="1" opacity=".4" stroke-linecap="round"/>
+    </svg>`,
+  };
+  const STEP_NAMES={
+    '1':'Chà lòng bàn tay',
+    '2':'Chà mu bàn tay',
+    '3':'Chà kẽ ngón tay',
+    '4':'Chà mặt ngoài ngón',
+    '5':'Xoay đầu ngón tay',
+    '6':'Chà ngón cái',
+    '7':'Xoay cổ tay',
+  };
+  const isThanhQuy = r.wash_type === 'Thuong_quy';
+  const stepsToShow = isThanhQuy ? [1,2,3,4,5,6] : [1,2,3,4,5,6,7];
+  const stepsHtml=stepsToShow.map(n=>{
+    const k=String(n),s=steps[k],done=!!s;
+    const dur=done?s.duration_sec.toFixed(1)+'s':'';
+    return `<div class="step-card ${done?'done':''}">
+      <div class="step-icon">${STEP_SVGS[k]||''}</div>
+      <div class="step-body">
+        <div class="step-num">BƯỚC ${n}</div>
+        <div class="step-lbl">${STEP_NAMES[k]}</div>
+        ${done?`<div class="step-dur">${dur}</div><div class="step-check">✓</div>`:'<div class="step-check" style="color:var(--muted);opacity:.3">○</div>'}
+      </div>
+    </div>`;
+  }).join('');
+
+    const filteredTl = isThanhQuy ? tl.filter(seg => seg.step !== '7') : tl;
+
+    // Gom segments cùng bước → 1 block liên tục, sắp xếp theo thứ tự xuất hiện đầu tiên
+    const stepOrder = [];
+    const stepMerged = {};
+    for(const seg of filteredTl){
+      if(!stepMerged[seg.step]){
+        stepMerged[seg.step] = {step:seg.step, label:seg.label, total:0, first:seg.start_sec};
+        stepOrder.push(seg.step);
+      }
+      stepMerged[seg.step].total += seg.duration;
+    }
+    stepOrder.sort((a,b)=>stepMerged[a].first - stepMerged[b].first);
+    const totalDur = stepOrder.reduce((s,k)=>s+stepMerged[k].total, 0);
+
+    const tlHtml = dur>0&&stepOrder.length ? (() => {
+      let html='', pos=0;
+      for(const k of stepOrder){
+        const m=stepMerged[k];
+        const w=((m.total/dur)*100).toFixed(2);
+        const l=((pos/dur)*100).toFixed(2);
+        const c=STEP_COLORS[k]||'#888';
+        html+=`<div class="tl-seg" style="left:${l}%;width:${w}%;background:${c}" title="B${k}: ${m.total.toFixed(1)}s tổng">${parseFloat(w)>4?k:''}</div>`;
+        pos+=m.total;
+      }
+      return html;
+    })() : '';
+
+// Text timeline cũng gom lại
+const tlText = stepOrder.map(k=>`B${k}:${stepMerged[k].total.toFixed(1)}s`).join(' → ');
+
+  const bars=[
+    {label:'Bước',val:sd.step_score||0,color:'#00ff9d'},
+    {label:'Thời gian',val:sd.time_score||0,color:'#00d4ff'},
+    {label:'Tổng',val:r.score||0,color:t.sc},
+  ].map(b=>`<div class="score-bar-row"><span class="score-bar-label">${b.label}</span><div class="score-bar-track"><div class="score-bar-fill" style="width:${b.val}%;background:${b.color}"></div></div><span class="score-bar-val">${b.val.toFixed(1)}</span></div>`).join('');
+
+  const uid='r_'+Math.random().toString(36).slice(2);
+  return `<div class="result-card">
+    <div class="result-top" onclick="toggleDetail('${uid}')">
+      <div class="result-badge badge-${t.cls}">${t.icon}</div>
+      <div class="result-info">
+        <div class="result-filename">${r.filename}</div>
+        <div class="result-type type-${t.cls}">${t.label}</div>
+      </div>
+      <div class="result-score-big">
+        <div class="score-num" style="color:${t.sc}">${(r.score||0).toFixed(1)}</div>
+        <div class="score-label">/ 100 điểm</div>
+      </div>
+      <span class="chevron" id="chev_${uid}">⌄</span>
+    </div>
+    <div class="result-detail" id="${uid}">
+      <div class="stats-row">
+        <div class="stat-box"><div class="val" style="color:#00d4ff">${dur.toFixed(1)}s</div><div class="lbl">Thời lượng</div></div>
+       <div class="stat-box"><div class="val" style="color:#00ff9d">${isThanhQuy?Math.min(r.step_counts,6):r.step_counts}/${isThanhQuy?6:7}</div><div class="lbl">Bước đạt</div></div>
+        <div class="stat-box"><div class="val" style="color:${t.sc}">${(r.score||0).toFixed(1)}</div><div class="lbl">Tổng điểm</div></div>
+      </div>
+      <div class="steps-label">Nhận diện bước theo quy trình thường quy</div>
+      <div class="steps-grid">${stepsHtml}</div>
+      ${filteredTl.length?`<div class="steps-label">Timeline</div><div class="timeline-bar">${tlHtml}</div><div style="font-size:11px;color:var(--muted);margin-bottom:16px;font-family:var(--mono)">${filteredTl.map(s=>`B${s.step}:${s.start_sec.toFixed(1)}–${s.end_sec.toFixed(1)}s`).join(' · ')}</div>`:''}
+      <div class="steps-label">Điểm thành phần</div>
+      <div class="score-bar-wrap">${bars}</div>
+      <div class="reason-box">${r.reason}</div>
+    </div>
+  </div>`;
+}
+function toggleDetail(uid){document.getElementById(uid).classList.toggle('open');document.getElementById('chev_'+uid).classList.toggle('open')}
+</script>
+</body>
+</html>

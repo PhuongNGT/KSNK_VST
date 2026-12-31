@@ -1,0 +1,44 @@
+
+    <html><head><meta charset="utf-8"><title>Chọn cam hourly</title>
+    <style>
+      body{background:#111;color:#eee;font-family:Segoe UI,Arial;padding:20px}
+      a{color:#00eaff;text-decoration:none} table{width:100%;border-collapse:collapse;background:#1b1b1b}
+      th,td{border:1px solid #333;padding:10px} th{background:#263238;color:#00eaff}
+      button{background:#00aaff;color:white;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:3px}
+      .msg{margin:12px 0;color:#ffd166}.hint{color:#aaa;font-size:13px;line-height:1.5}
+      .toolbar{margin:14px 0;padding:10px;background:#1b1b1b;border:1px solid #333;border-radius:10px}
+      .checkcell{text-align:center;min-width:145px}.checkcard{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #475569;border-radius:10px;background:#111827;cursor:pointer;font-weight:700}
+      .checkcard input{width:20px;height:20px;accent-color:#00eaff}.checkcard.analyze input{accent-color:#22c55e}.checkcard:hover{border-color:#00eaff;background:#172033}
+    </style></head><body>
+      <h2>⚙️ Chọn camera ghi hourly và phân tích</h2>
+      <p><a href="/">← Về trang chủ</a> | <a href="/roi_label">🧩 Dán nhãn ROI</a></p>
+      <div class="msg">{{message}}</div>
+      <div class="hint">
+        <b>Ghi hourly</b>: camera RTSP nào được download/record theo giờ vào hourly_record.<br>
+        <b>Phân tích hourly</b>: camera nào được mở producer/cutter để phân tích file hourly/video.<br>
+        Cấu hình lưu tại <code>roi/pipeline_cam_config.json</code>. Bản này áp dụng live: tick thêm cam sẽ start phân tích/ghi hourly mà không cần restart.
+      </div>
+      <form method="post">
+        <div class="toolbar">
+          <b>Chọn nhanh:</b>
+          <button type="button" onclick="toggleGroup('record_cams', true)">Chọn tất cả ghi hourly</button>
+          <button type="button" onclick="toggleGroup('record_cams', false)">Bỏ ghi hourly</button>
+          <button type="button" onclick="toggleGroup('analyze_cams', true)">Chọn tất cả phân tích</button>
+          <button type="button" onclick="toggleGroup('analyze_cams', false)">Bỏ phân tích</button>
+        </div>
+        <table>
+          <tr><th>Camera</th><th>Nguồn</th><th>Ghi hourly</th><th>Phân tích</th></tr>
+          {{rows|safe}}
+        </table>
+        <p><button type="submit">💾 Lưu cấu hình</button></p>
+      </form>
+      <h3>Chạy bằng dòng lệnh</h3>
+      <pre>python app.py --pipeline-cams cam1,cam4
+python app.py --record-cams cam1,cam2 --analyze-cams cam1</pre>
+      <script>
+        function toggleGroup(name, checked){
+          document.querySelectorAll('input[name="'+name+'"]').forEach(cb => cb.checked = checked);
+        }
+      </script>
+    </body></html>
+    

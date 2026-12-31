@@ -1,0 +1,20 @@
+{
+  "nhap-ip-adapter.invalid": "NHAP_THONG_TIN",
+  "nhap-ip-camera-01.invalid": "NHAP_THONG_TIN",
+  "nhap-ip-camera-02.invalid": "NHAP_THONG_TIN",
+  "nhap-ip-camera-03.invalid": "NHAP_THONG_TIN",
+  "nhap-ip-camera-04.invalid": "NHAP_THONG_TIN",
+  "nhap-ip-camera-05.invalid": "NHAP_THONG_TIN",
+  "nhap-ip-camera-06.invalid": "NHAP_THONG_TIN",
+  "nhap-ip-camera-07.invalid": "NHAP_THONG_TIN",
+  "nhap-ip-camera-08.invalid": "NHAP_THONG_TIN",
+  "nhap-ip-camera-09.invalid": "NHAP_THONG_TIN",
+  "nhap-ip-camera-10.invalid": "NHAP_THONG_TIN",
+  "nhap-ip-dau-ghi-01.invalid": "NHAP_THONG_TIN",
+  "nhap-ip-dau-ghi-02.invalid": "NHAP_THONG_TIN",
+  "nhap-ip-dau-ghi-03.invalid": "NHAP_THONG_TIN",
+  "nhap-ip-vi-du.invalid": "NHAP_THONG_TIN",
+  "NHAP_CIDR_01": "NHAP_THONG_TIN",
+  "NHAP_CIDR_02": "NHAP_THONG_TIN",
+  "NHAP_CIDR_03": "NHAP_THONG_TIN"
+}

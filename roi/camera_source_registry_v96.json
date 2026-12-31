@@ -5,13 +5,13 @@
     "gmhs_1_2": {
       "camera_uid": "vst-01/ch27",
       "recorder_id": "vst-01",
-      "recorder_host": "192.0.2.5",
+      "recorder_host": "nhap-ip-dau-ghi-01.invalid",
       "recorder_port": 34567,
       "device_protocol": "sofia_dvrip",
       "rtsp_port": 554,
       "recorder_channel_ui": 27,
       "recorder_channel_api": 26,
-      "physical_camera_host": "192.0.2.9",
+      "physical_camera_host": "nhap-ip-camera-03.invalid",
       "aliases": [
         "cam3"
       ],
@@ -43,13 +43,13 @@
     "gmhs_3_6": {
       "camera_uid": "vst-01/ch28",
       "recorder_id": "vst-01",
-      "recorder_host": "192.0.2.5",
+      "recorder_host": "nhap-ip-dau-ghi-01.invalid",
       "recorder_port": 34567,
       "device_protocol": "sofia_dvrip",
       "rtsp_port": 554,
       "recorder_channel_ui": 28,
       "recorder_channel_api": 27,
-      "physical_camera_host": "192.0.2.4",
+      "physical_camera_host": "nhap-ip-camera-04.invalid",
       "aliases": [
         "cam4"
       ],
@@ -81,13 +81,13 @@
     "gmhs_7_10": {
       "camera_uid": "vst-01/ch26",
       "recorder_id": "vst-01",
-      "recorder_host": "192.0.2.5",
+      "recorder_host": "nhap-ip-dau-ghi-01.invalid",
       "recorder_port": 34567,
       "device_protocol": "sofia_dvrip",
       "rtsp_port": 554,
       "recorder_channel_ui": 26,
       "recorder_channel_api": 25,
-      "physical_camera_host": "192.0.2.8",
+      "physical_camera_host": "nhap-ip-camera-06.invalid",
       "aliases": [
         "cam6"
       ],
@@ -119,13 +119,13 @@
     "gmhs_11_14": {
       "camera_uid": "vst-01/ch29",
       "recorder_id": "vst-01",
-      "recorder_host": "192.0.2.5",
+      "recorder_host": "nhap-ip-dau-ghi-01.invalid",
       "recorder_port": 34567,
       "device_protocol": "sofia_dvrip",
       "rtsp_port": 554,
       "recorder_channel_ui": 29,
       "recorder_channel_api": 28,
-      "physical_camera_host": "192.0.2.10",
+      "physical_camera_host": "nhap-ip-camera-08.invalid",
       "aliases": [
         "cam8"
       ],
@@ -157,13 +157,13 @@
     "pm15": {
       "camera_uid": "vst-01/ch12",
       "recorder_id": "vst-01",
-      "recorder_host": "192.0.2.5",
+      "recorder_host": "nhap-ip-dau-ghi-01.invalid",
       "recorder_port": 34567,
       "device_protocol": "sofia_dvrip",
       "rtsp_port": 554,
       "recorder_channel_ui": 12,
       "recorder_channel_api": 11,
-      "physical_camera_host": "192.0.2.14",
+      "physical_camera_host": "nhap-ip-camera-10.invalid",
       "aliases": [
         "cam10"
       ],
@@ -195,14 +195,14 @@
     "cam9": {
       "camera_uid": "ps-01/ch29",
       "recorder_id": "ps-01",
-      "recorder_host": "192.0.2.15",
+      "recorder_host": "nhap-ip-dau-ghi-02.invalid",
       "recorder_port": 37777,
       "device_protocol": "dahua_native",
       "rtsp_port": 554,
       "http_port": 80,
       "recorder_channel_ui": 29,
       "recorder_channel_api": 28,
-      "physical_camera_host": "192.0.2.13",
+      "physical_camera_host": "nhap-ip-camera-09.invalid",
       "aliases": [
         "cam9"
       ],
@@ -236,13 +236,13 @@
     "pttn_l6": {
       "camera_uid": "vst-01/ch15",
       "recorder_id": "vst-01",
-      "recorder_host": "192.0.2.5",
+      "recorder_host": "nhap-ip-dau-ghi-01.invalid",
       "recorder_port": 34567,
       "device_protocol": "sofia_dvrip",
       "rtsp_port": 554,
       "recorder_channel_ui": 15,
       "recorder_channel_api": 14,
-      "physical_camera_host": "192.0.2.11",
+      "physical_camera_host": "nhap-ip-camera-02.invalid",
       "aliases": [],
       "mapping_version": "it-source-20260911-add2cam",
       "mapping_status": "reported_by_it",
@@ -272,23 +272,23 @@
     "dsa_l6": {
       "camera_uid": "vst1-01/ch4",
       "recorder_id": "vst1-01",
-      "recorder_host": "192.0.2.3",
+      "recorder_host": "nhap-ip-dau-ghi-03.invalid",
       "recorder_port": 34567,
       "device_protocol": "sofia_dvrip",
       "rtsp_port": 554,
       "recorder_channel_ui": 4,
       "recorder_channel_api": 3,
-      "physical_camera_host": "192.0.2.6",
+      "physical_camera_host": "nhap-ip-camera-01.invalid",
       "aliases": [],
       "mapping_version": "it-source-20260911-dsa-r2",
       "mapping_status": "reported_by_it",
       "source_kind": "nvr_recording",
       "verification_ref": "NGUON-CAMERA-DOI-CHIEU-IT.md#DSA-L6",
       "archive_only": false,
-      "archive_source_host": "192.0.2.3",
+      "archive_source_host": "nhap-ip-dau-ghi-03.invalid",
       "archive_source_port": 34567,
       "live_source_kind": "direct_camera_rtsp",
-      "live_host": "192.0.2.6",
+      "live_host": "nhap-ip-camera-01.invalid",
       "live_port": 554,
       "live_channel": 1,
       "live_archive_clock_alignment": "unverified",

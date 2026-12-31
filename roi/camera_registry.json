@@ -2,15 +2,15 @@
   "schema_version": 1,
   "updated_at": "2026-09-09 14:09:43",
   "cameras": {
-    "cam1": "rtsp://admin@192.0.2.6:554/user=admin_password=_channel=1_stream=0.sdp?real_stream",
-    "cam2": "rtsp://admin@192.0.2.11:554/user=admin_password=_channel=1_stream=0.sdp?real_stream",
-    "cam3": "rtsp://admin@192.0.2.9:554/user=admin_password=_channel=1_stream=0.sdp?real_stream",
-    "cam4": "rtsp://admin@192.0.2.4:554/user=admin_password=_channel=1_stream=0.sdp?real_stream",
-    "cam5": "rtsp://admin@192.0.2.7:554/user=admin_password=_channel=1_stream=0.sdp?real_stream",
-    "cam6": "rtsp://admin@192.0.2.8:554/user=admin_password=_channel=1_stream=0.sdp?real_stream",
-    "cam7": "rtsp://admin@192.0.2.12:554/user=admin_password=_channel=1_stream=0.sdp?real_stream",
-    "cam8": "rtsp://CONFIGURE_USERNAME:CONFIGURE_PASSWORD@192.0.2.10:554/Streaming/Channels/101?transportmode=unicast&profile=Profile_1",
-    "cam9": "rtsp://CONFIGURE_USERNAME:CONFIGURE_PASSWORD@192.0.2.15:554/cam/realmonitor?channel=29&subtype=1",
-    "cam10": "rtsp://admin:@192.0.2.5:554/user=admin&password=&channel=12&stream=1.sdp"
+    "cam1": "rtsp://admin@nhap-ip-camera-01.invalid:554/user=admin_password=_channel=1_stream=0.sdp?real_stream",
+    "cam2": "rtsp://admin@nhap-ip-camera-02.invalid:554/user=admin_password=_channel=1_stream=0.sdp?real_stream",
+    "cam3": "rtsp://admin@nhap-ip-camera-03.invalid:554/user=admin_password=_channel=1_stream=0.sdp?real_stream",
+    "cam4": "rtsp://admin@nhap-ip-camera-04.invalid:554/user=admin_password=_channel=1_stream=0.sdp?real_stream",
+    "cam5": "rtsp://admin@nhap-ip-camera-05.invalid:554/user=admin_password=_channel=1_stream=0.sdp?real_stream",
+    "cam6": "rtsp://admin@nhap-ip-camera-06.invalid:554/user=admin_password=_channel=1_stream=0.sdp?real_stream",
+    "cam7": "rtsp://admin@nhap-ip-camera-07.invalid:554/user=admin_password=_channel=1_stream=0.sdp?real_stream",
+    "cam8": "rtsp://CONFIGURE_USERNAME:CONFIGURE_PASSWORD@nhap-ip-camera-08.invalid:554/Streaming/Channels/101?transportmode=unicast&profile=Profile_1",
+    "cam9": "rtsp://CONFIGURE_USERNAME:CONFIGURE_PASSWORD@nhap-ip-dau-ghi-02.invalid:554/cam/realmonitor?channel=29&subtype=1",
+    "cam10": "rtsp://admin:@nhap-ip-dau-ghi-01.invalid:554/user=admin&password=&channel=12&stream=1.sdp"
   }
 }

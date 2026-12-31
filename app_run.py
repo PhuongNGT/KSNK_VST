@@ -1383,6 +1383,8 @@ else:
     print("⚠️ CUDA not available, falling back to CPU.")
 # ==============================
 # CONFIG
+# PUBLIC: NHAP THONG TIN IP - doi cac hostname nhap-ip-*.invalid sang IP/may chu thuc te.
+# Khong dua thong tin that len GitHub. Xem NETWORK_CONFIG.md.
 # ==============================
 # V96 (2026-09-10) — production-baseline extension aligned with KSNK R1.
 # Source policy: NVR recording -> Segment15 is primary where playback capability
@@ -1405,27 +1407,27 @@ V96_CHANNEL_TITLES_IT = {
 
 CAMERAS = {
     "gmhs_1_2": (
-        "rtsp://admin:@192.0.2.5:554/"
+        "rtsp://admin:@nhap-ip-dau-ghi-01.invalid:554/"
         "user=admin&password=&channel=27&stream=0.sdp"
     ),
     "gmhs_3_6": (
-        "rtsp://admin:@192.0.2.5:554/"
+        "rtsp://admin:@nhap-ip-dau-ghi-01.invalid:554/"
         "user=admin&password=&channel=28&stream=0.sdp"
     ),
     "gmhs_7_10": (
-        "rtsp://admin:@192.0.2.5:554/"
+        "rtsp://admin:@nhap-ip-dau-ghi-01.invalid:554/"
         "user=admin&password=&channel=26&stream=0.sdp"
     ),
     "gmhs_11_14": (
-        "rtsp://admin:@192.0.2.5:554/"
+        "rtsp://admin:@nhap-ip-dau-ghi-01.invalid:554/"
         "user=admin&password=&channel=29&stream=0.sdp"
     ),
     "pm15": (
-        "rtsp://admin:@192.0.2.5:554/"
+        "rtsp://admin:@nhap-ip-dau-ghi-01.invalid:554/"
         "user=admin&password=&channel=12&stream=0.sdp"
     ),
     "cam9": (
-        "rtsp://CONFIGURE_USERNAME:CONFIGURE_PASSWORD@192.0.2.15:554/"
+        "rtsp://CONFIGURE_USERNAME:CONFIGURE_PASSWORD@nhap-ip-dau-ghi-02.invalid:554/"
         "cam/realmonitor?channel=29&subtype=1"
     ),
 }
@@ -1433,7 +1435,7 @@ CAMERAS = {
 # ADD2CAM: PTTN uses the SAME .40 recorder credentials via _v96_nvr_creds.
 # This is the documented live URL, not proof that live decode is available.
 CAMERAS["pttn_l6"] = (
-    "rtsp://192.0.2.5:554/user="
+    "rtsp://nhap-ip-dau-ghi-01.invalid:554/user="
     + quote(os.environ.get("V96_VST_01_USER", "admin"), safe="")
     + "&password=" + quote(os.environ.get("V96_VST_01_PASSWORD", ""), safe="")
     + "&channel=15&stream=0.sdp"
@@ -1442,7 +1444,7 @@ CAMERAS["pttn_l6"] = (
 # Canonical historical/archive source remains recorder .190:34567 / UI CH4 (API CH3).
 # IT handoff explicitly does NOT certify live/archive clock alignment; exact seek stays disabled.
 CAMERAS["dsa_l6"] = (
-    "rtsp://admin@192.0.2.6:554/"
+    "rtsp://admin@nhap-ip-camera-01.invalid:554/"
     "user=admin_password=_channel=1_stream=0.sdp?real_stream"
 )
 
@@ -1451,54 +1453,54 @@ CAMERAS["dsa_l6"] = (
 V96_CAMERA_SOURCE_REGISTRY = {
     "gmhs_1_2": {
         "camera_uid":"vst-01/ch27", "recorder_id":"vst-01",
-        "recorder_host":"192.0.2.5", "recorder_port":34567, "device_protocol":"sofia_dvrip", "rtsp_port":554,
+        "recorder_host":"nhap-ip-dau-ghi-01.invalid", "recorder_port":34567, "device_protocol":"sofia_dvrip", "rtsp_port":554,
         "recorder_channel_ui":27, "recorder_channel_api":26,
-        "physical_camera_host":"192.0.2.9",
+        "physical_camera_host":"nhap-ip-camera-03.invalid",
         "aliases":["cam3"], "mapping_version":"it-source-20260911-r1",
         "mapping_status":"reported_by_it", "source_kind":"nvr_recording", "verification_ref":"NGUON-CAMERA-DOI-CHIEU-IT.md#PM12",
         "capabilities":{"live":"supported","playback":"supported","seek":"unknown"}
     },
     "gmhs_3_6": {
         "camera_uid":"vst-01/ch28", "recorder_id":"vst-01",
-        "recorder_host":"192.0.2.5", "recorder_port":34567, "device_protocol":"sofia_dvrip", "rtsp_port":554,
+        "recorder_host":"nhap-ip-dau-ghi-01.invalid", "recorder_port":34567, "device_protocol":"sofia_dvrip", "rtsp_port":554,
         "recorder_channel_ui":28, "recorder_channel_api":27,
-        "physical_camera_host":"192.0.2.4",
+        "physical_camera_host":"nhap-ip-camera-04.invalid",
         "aliases":["cam4"], "mapping_version":"it-source-20260911-r1",
         "mapping_status":"reported_by_it", "source_kind":"nvr_recording", "verification_ref":"NGUON-CAMERA-DOI-CHIEU-IT.md#PM36",
         "capabilities":{"live":"supported","playback":"supported","seek":"unknown"}
     },
     "gmhs_7_10": {
         "camera_uid":"vst-01/ch26", "recorder_id":"vst-01",
-        "recorder_host":"192.0.2.5", "recorder_port":34567, "device_protocol":"sofia_dvrip", "rtsp_port":554,
+        "recorder_host":"nhap-ip-dau-ghi-01.invalid", "recorder_port":34567, "device_protocol":"sofia_dvrip", "rtsp_port":554,
         "recorder_channel_ui":26, "recorder_channel_api":25,
-        "physical_camera_host":"192.0.2.8",
+        "physical_camera_host":"nhap-ip-camera-06.invalid",
         "aliases":["cam6"], "mapping_version":"it-source-20260911-r1",
         "mapping_status":"reported_by_it", "source_kind":"nvr_recording", "verification_ref":"NGUON-CAMERA-DOI-CHIEU-IT.md#PM710",
         "capabilities":{"live":"supported","playback":"supported","seek":"unknown"}
     },
     "gmhs_11_14": {
         "camera_uid":"vst-01/ch29", "recorder_id":"vst-01",
-        "recorder_host":"192.0.2.5", "recorder_port":34567, "device_protocol":"sofia_dvrip", "rtsp_port":554,
+        "recorder_host":"nhap-ip-dau-ghi-01.invalid", "recorder_port":34567, "device_protocol":"sofia_dvrip", "rtsp_port":554,
         "recorder_channel_ui":29, "recorder_channel_api":28,
-        "physical_camera_host":"192.0.2.10",
+        "physical_camera_host":"nhap-ip-camera-08.invalid",
         "aliases":["cam8"], "mapping_version":"it-source-20260911-r1",
         "mapping_status":"reported_by_it", "source_kind":"nvr_recording", "verification_ref":"NGUON-CAMERA-DOI-CHIEU-IT.md#PM1114",
         "capabilities":{"live":"supported","playback":"supported","seek":"unknown"}
     },
     "pm15": {
         "camera_uid":"vst-01/ch12", "recorder_id":"vst-01",
-        "recorder_host":"192.0.2.5", "recorder_port":34567, "device_protocol":"sofia_dvrip", "rtsp_port":554,
+        "recorder_host":"nhap-ip-dau-ghi-01.invalid", "recorder_port":34567, "device_protocol":"sofia_dvrip", "rtsp_port":554,
         "recorder_channel_ui":12, "recorder_channel_api":11,
-        "physical_camera_host":"192.0.2.14",
+        "physical_camera_host":"nhap-ip-camera-10.invalid",
         "aliases":["cam10"], "mapping_version":"it-source-20260911-r1",
         "mapping_status":"reported_by_it", "source_kind":"nvr_recording", "verification_ref":"NGUON-CAMERA-DOI-CHIEU-IT.md#PM1516",
         "capabilities":{"live":"supported","playback":"supported","seek":"unknown"}
     },
     "cam9": {
         "camera_uid":"ps-01/ch29", "recorder_id":"ps-01",
-        "recorder_host":"192.0.2.15", "recorder_port":37777, "device_protocol":"dahua_native", "rtsp_port":554, "http_port":80,
+        "recorder_host":"nhap-ip-dau-ghi-02.invalid", "recorder_port":37777, "device_protocol":"dahua_native", "rtsp_port":554, "http_port":80,
         "recorder_channel_ui":29, "recorder_channel_api":28,
-        "physical_camera_host":"192.0.2.13",
+        "physical_camera_host":"nhap-ip-camera-09.invalid",
         "aliases":["cam9"], "mapping_version":"it-source-20260911-r1",
         "mapping_status":"reported_by_it_pending_physical_input_reverification", "source_kind":"nvr_recording",
         "verification_ref":"NGUON-CAMERA-DOI-CHIEU-IT.md#PS-L4B",
@@ -1513,10 +1515,10 @@ V96_CAMERA_SOURCE_REGISTRY = {
 V96_CAMERA_SOURCE_REGISTRY.update({
     "pttn_l6": {
         "camera_uid": "vst-01/ch15", "recorder_id": "vst-01",
-        "recorder_host": "192.0.2.5", "recorder_port": 34567,
+        "recorder_host": "nhap-ip-dau-ghi-01.invalid", "recorder_port": 34567,
         "device_protocol": "sofia_dvrip", "rtsp_port": 554,
         "recorder_channel_ui": 15, "recorder_channel_api": 14,
-        "physical_camera_host": "192.0.2.11", "aliases": [],
+        "physical_camera_host": "nhap-ip-camera-02.invalid", "aliases": [],
         "mapping_version": "it-source-20260911-add2cam",
         "mapping_status": "reported_by_it", "source_kind": "nvr_recording",
         "verification_ref": "NGUON-CAMERA-DOI-CHIEU-IT.md#PTTN-L6",
@@ -1524,17 +1526,17 @@ V96_CAMERA_SOURCE_REGISTRY.update({
     },
     "dsa_l6": {
         "camera_uid": "vst1-01/ch4", "recorder_id": "vst1-01",
-        "recorder_host": "192.0.2.3", "recorder_port": 34567,
+        "recorder_host": "nhap-ip-dau-ghi-03.invalid", "recorder_port": 34567,
         "device_protocol": "sofia_dvrip", "rtsp_port": 554,
         "recorder_channel_ui": 4, "recorder_channel_api": 3,
-        "physical_camera_host": "192.0.2.6", "aliases": [],
+        "physical_camera_host": "nhap-ip-camera-01.invalid", "aliases": [],
         "mapping_version": "it-source-20260911-dsa-r2",
         "mapping_status": "reported_by_it", "source_kind": "nvr_recording",
         "verification_ref": "NGUON-CAMERA-DOI-CHIEU-IT.md#DSA-L6",
         "archive_only": False,
-        "archive_source_host": "192.0.2.3", "archive_source_port": 34567,
+        "archive_source_host": "nhap-ip-dau-ghi-03.invalid", "archive_source_port": 34567,
         "live_source_kind": "direct_camera_rtsp",
-        "live_host": "192.0.2.6", "live_port": 554, "live_channel": 1,
+        "live_host": "nhap-ip-camera-01.invalid", "live_port": 554, "live_channel": 1,
         "live_archive_clock_alignment": "unverified",
         "live_archive_timing_equivalent": False,
         "live_verification_basis": "operator_confirmed_direct_camera_url; IT handoff does not certify timing alignment with recorder archive",
@@ -1545,14 +1547,14 @@ V96_CAMERA_SOURCE_REGISTRY.update({
 # 2026-09-13: IT handoff source facts used for source/provenance validation only.
 # This table never writes camera/recorder configuration. recorder channels are 1-based.
 V96_IT_SOURCE_FACTS = {
-    "gmhs_1_2": {"physical_camera_host":"192.0.2.9","recorder_host":"192.0.2.5","recorder_channel_ui":27,"verified_live_profile":"stream=0 H264 1920x1080 10fps"},
-    "gmhs_3_6": {"physical_camera_host":"192.0.2.4","recorder_host":"192.0.2.5","recorder_channel_ui":28,"verified_live_profile":"stream=0 H264 1920x1080 10fps"},
-    "gmhs_7_10": {"physical_camera_host":"192.0.2.8","recorder_host":"192.0.2.5","recorder_channel_ui":26,"verified_live_profile":"stream=0 H264 1920x1080 10fps"},
-    "gmhs_11_14": {"physical_camera_host":"192.0.2.10","recorder_host":"192.0.2.5","recorder_channel_ui":29,"verified_live_profile":"stream=0 H264 1920x1080 12fps"},
-    "pm15": {"physical_camera_host":"192.0.2.14","recorder_host":"192.0.2.5","recorder_channel_ui":12,"verified_live_profile":"stream=0 H264 1920x1080 25fps","coverage_pm16":"unverified"},
-    "pttn_l6": {"physical_camera_host":"192.0.2.11","recorder_host":"192.0.2.5","recorder_channel_ui":15,"verified_live_profile":"RTSP H264 response; dimensions unresolved; live not certified"},
-    "dsa_l6": {"physical_camera_host":"192.0.2.6","recorder_host":"192.0.2.3","recorder_channel_ui":4,"archive":"DVRIP:34567 verified query path","recorder_rtsp":"connection_refused","live_archive_clock_alignment":"unverified"},
-    "cam9": {"physical_camera_host":"192.0.2.13","recorder_host":"192.0.2.15","recorder_channel_ui":29,"web_live_profile":"subtype=1 HEVC/H265 704x576 25fps","physical_input_mapping_status":"not_reverified_in_this_handoff"},
+    "gmhs_1_2": {"physical_camera_host":"nhap-ip-camera-03.invalid","recorder_host":"nhap-ip-dau-ghi-01.invalid","recorder_channel_ui":27,"verified_live_profile":"stream=0 H264 1920x1080 10fps"},
+    "gmhs_3_6": {"physical_camera_host":"nhap-ip-camera-04.invalid","recorder_host":"nhap-ip-dau-ghi-01.invalid","recorder_channel_ui":28,"verified_live_profile":"stream=0 H264 1920x1080 10fps"},
+    "gmhs_7_10": {"physical_camera_host":"nhap-ip-camera-06.invalid","recorder_host":"nhap-ip-dau-ghi-01.invalid","recorder_channel_ui":26,"verified_live_profile":"stream=0 H264 1920x1080 10fps"},
+    "gmhs_11_14": {"physical_camera_host":"nhap-ip-camera-08.invalid","recorder_host":"nhap-ip-dau-ghi-01.invalid","recorder_channel_ui":29,"verified_live_profile":"stream=0 H264 1920x1080 12fps"},
+    "pm15": {"physical_camera_host":"nhap-ip-camera-10.invalid","recorder_host":"nhap-ip-dau-ghi-01.invalid","recorder_channel_ui":12,"verified_live_profile":"stream=0 H264 1920x1080 25fps","coverage_pm16":"unverified"},
+    "pttn_l6": {"physical_camera_host":"nhap-ip-camera-02.invalid","recorder_host":"nhap-ip-dau-ghi-01.invalid","recorder_channel_ui":15,"verified_live_profile":"RTSP H264 response; dimensions unresolved; live not certified"},
+    "dsa_l6": {"physical_camera_host":"nhap-ip-camera-01.invalid","recorder_host":"nhap-ip-dau-ghi-03.invalid","recorder_channel_ui":4,"archive":"DVRIP:34567 verified query path","recorder_rtsp":"connection_refused","live_archive_clock_alignment":"unverified"},
+    "cam9": {"physical_camera_host":"nhap-ip-camera-09.invalid","recorder_host":"nhap-ip-dau-ghi-02.invalid","recorder_channel_ui":29,"web_live_profile":"subtype=1 HEVC/H265 704x576 25fps","physical_input_mapping_status":"not_reverified_in_this_handoff"},
 }
 V96_IT_SOURCE_FACTS_REF = "NGUON-CAMERA-DOI-CHIEU-IT.md (2026-09-11)"
 
@@ -2121,7 +2123,7 @@ def _v93324_load_camera_registry(bootstrap: dict) -> dict:
                     # Only a documented .40/channel15 live source may override PTTN.
                     _purl = urlparse(str(merged.get("pttn_l6") or ""))
                     _pch = re.search(r"(?:[?&/])channel=(\d+)(?:[&/]|$)", str(merged.get("pttn_l6") or ""), re.I)
-                    if not (_purl.scheme.lower() == "rtsp" and _purl.hostname == "192.0.2.5"
+                    if not (_purl.scheme.lower() == "rtsp" and _purl.hostname == "nhap-ip-dau-ghi-01.invalid"
                             and _pch and int(_pch.group(1)) == 15):
                         merged["pttn_l6"] = bootstrap.get("pttn_l6", "")
                         print("⚠️ [ADD2CAM] Ignored mismatched PTTN live override; expected .40/channel15.", flush=True)
@@ -2130,7 +2132,7 @@ def _v93324_load_camera_registry(bootstrap: dict) -> dict:
                     _dsa = str(merged.get("dsa_l6") or "")
                     _durl = urlparse(_dsa)
                     _dch = re.search(r"(?:[?&/_])channel=(\d+)(?:[&/_]|$)", _dsa, re.I)
-                    if not (_durl.scheme.lower() == "rtsp" and _durl.hostname == "192.0.2.6"
+                    if not (_durl.scheme.lower() == "rtsp" and _durl.hostname == "nhap-ip-camera-01.invalid"
                             and _dch and int(_dch.group(1)) == 1):
                         merged["dsa_l6"] = bootstrap.get("dsa_l6", "")
                         print("⚠️ [ADD2CAM] Ignored mismatched DSA live override; expected .68/channel1.", flush=True)
@@ -2167,7 +2169,7 @@ def _v93329_rtsp_candidates(cam_name: str, configured_url: str):
     vals = [str(configured_url or "")]
     if str(cam_name) == "cam9":
         vals.append(_v93329_legacy_generic_url(
-            "192.0.2.4",
+            "nhap-ip-camera-04.invalid",
             os.environ.get("CAM9_RTSP_PASSWORD", '__CONFIGURE_SECRET__')
         ))
     out = []
@@ -2231,8 +2233,8 @@ CAMERA_DISPLAY_DEFAULTS = {
 
 KSNK_CAMERA_NOTE = (
     "KSNK: 8 nguồn, gồm PTTN L6 và DSA L6 riêng biệt. "
-    "DSA L6 live dùng RTSP trực tiếp camera 192.0.2.6/channel1; archive vẫn dùng DVRIP "
-    "192.0.2.3:34567/ch4 (API ch3). Live và archive được kiểm tra độc lập. "
+    "DSA L6 live dùng RTSP trực tiếp camera nhap-ip-camera-01.invalid/channel1; archive vẫn dùng DVRIP "
+    "nhap-ip-dau-ghi-03.invalid:34567/ch4 (API ch3). Live và archive được kiểm tra độc lập. "
     "Một số clip có hình ảnh mờ/bể; cần kiểm tra kỹ trước khi trích hình để đối chiếu."
 )
 #======================
@@ -42403,7 +42405,7 @@ if __name__ == "__main__":
         print("🟢 V93.3.30: Dashboard Online = TCP connect được tới RTSP port 554")
         print("🎥 Recorder status tách riêng: camera có thể Online nhưng segment recorder Error")
         print("🔁 V93.3.29: cam9 fallback Hikvision -> legacy generic RTSP nếu path mới bị lỗi")
-        print("📷 V93.3.28: /camera_management | cam8=192.0.2.10 | cam9=192.0.2.4")
+        print("📷 V93.3.28: /camera_management | cam8=nhap-ip-camera-08.invalid | cam9=nhap-ip-camera-04.invalid")
         print("🧩 V93.3.22: cam4 mặc định dùng lại RTSP realtime + hourly command từ app_run_backp.py")
         print("🎛️ V93.3.23: bỏ tick Phân tích = đóng hẳn RTSP producer + tắt watchdog; tick lại = tự mở lại")
         print(f"🔁 V93.3.24 registry={CAMERA_REGISTRY_FILE} | DEFAULT_CAM(dynamic)={DEFAULT_CAM}")

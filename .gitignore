@@ -1,0 +1,27 @@
+# Local deployment/secrets and operational data
+network.local.json
+.env
+.env.*
+!.env.example
+.adapter_secrets/
+.claude/settings.local.json
+roi/auth_secret.key
+roi/auth_users.json
+roi/ksnk_supervisors.json
+roi/*resume.json
+roi/*legacy_storage_alias_sync.json
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+.venv/
+__pycache__/
+*.pyc
+upload_analyze/
+runs/console_logs/
+runs/video_output/
+*.mp4
+*.avi
+*.mkv
+*.mov

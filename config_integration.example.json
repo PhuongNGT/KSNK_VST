@@ -1,0 +1,14 @@
+{
+  "ai_backend_url": "http://127.0.0.1:5000",
+  "listen_host": "0.0.0.0",
+  "listen_port": 5002,
+  "connect_timeout_sec": 5,
+  "read_timeout_sec": 60,
+  "verify_tls": false,
+  "ai_service_username": "<first-run-or-env>",
+  "ai_service_password": "<first-run-or-env>",
+  "integration_service_token": "<first-run-or-env>",
+  "snapshot_ttl_sec": 15,
+  "retention_video_days": 3,
+  "retention_feedback_days": 3650
+}

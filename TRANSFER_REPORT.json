@@ -1,10 +1,10 @@
 {
   "source": "Google Drive, reviewed research folders in original relative paths",
   "expected_missing_assets": 308,
-  "processed": 307,
+  "processed": 308,
   "verified_tracked": 281,
-  "held_or_failed": 26,
-  "remaining_unprocessed": 1,
+  "held_or_failed": 27,
+  "remaining_unprocessed": 0,
   "new_and_existing_manifest_lfs_bytes": 1785688834,
   "review": "Static format and metadata checks; images declared authorized by owner; no model execution or visual identification guarantee. Runtime DBs, credentials, camera footage, caches, Thumbs.db are excluded.",
   "files": [
@@ -2973,6 +2973,12 @@
       "sanitized": false,
       "status": "verified_tracked",
       "lfs": true
+    },
+    {
+      "path": "runs/yolo11n.pt",
+      "kind": "checkpoint",
+      "status": "held_or_failed",
+      "reason": "CalledProcessError"
     }
   ]
 }

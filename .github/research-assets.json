@@ -22,6 +22,26 @@
         "path": "runs/2/results.csv",
         "id": "1XGqGWiqbichB9ZDUbA9NhqPUWX5NIYbK",
         "kind": "csv"
+      },
+      {
+        "path": "runs/2/labels.jpg",
+        "id": "1pQXwh3YCXNQORroBG7tIk375z4fchriI",
+        "kind": "image"
+      },
+      {
+        "path": "runs/2/train_batch0.jpg",
+        "id": "15Qzy5Fl9VmOVyAWEXlXICP_Hznpu5TJO",
+        "kind": "image"
+      },
+      {
+        "path": "runs/2/train_batch1.jpg",
+        "id": "1bRj4K-VDRJKqZ4AR37VuvUZc9gmnChJd",
+        "kind": "image"
+      },
+      {
+        "path": "runs/2/train_batch2.jpg",
+        "id": "11DG9egbA55umhnHlKm8bEidhI3CkuAeL",
+        "kind": "image"
       }
     ],
     "yolov8m_hand": [
@@ -79,6 +99,86 @@
         "path": "runs/yolov8m_hand/results.png",
         "id": "1e4YTifhCY2gcK3nBjlLTTfGTay9Vj6V0",
         "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8m_hand/labels.jpg",
+        "id": "1p5f6mjjdPakFw4UosS2Fxts0sNEAsMLy",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8m_hand/train_batch0.jpg",
+        "id": "1hhGurKN-wSyAAnekIs8vVh1f5Vr0XC8w",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8m_hand/train_batch1.jpg",
+        "id": "1aaGVK0T68mJGhAM0qfSxhC-ANXmOl_M9",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8m_hand/train_batch2.jpg",
+        "id": "10woMIl1DjiPESnKfUnfai-HPZJ4LYP4L",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8m_hand/train_batch9700.jpg",
+        "id": "1NECk8Xf3JKy6eVhSvScVJkfgmqZbV9iJ",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8m_hand/train_batch9701.jpg",
+        "id": "1pjA2aOGyJx1MKwgQ4LGYRM6YYBkNBEyh",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8m_hand/train_batch9702.jpg",
+        "id": "1CdaK-BizIyT7NLxTemzh8cj2kzaf52vZ",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8m_hand/train_batch17460.jpg",
+        "id": "1Oh2GtmaiDhBDe1b3c_D1lJODtehz9tS-",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8m_hand/train_batch17461.jpg",
+        "id": "1bv-J9esaSomw5CyFj-_UukL0KIZjNZ-A",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8m_hand/train_batch17462.jpg",
+        "id": "1-nxd9IdYsnW-dWhjMgpE3nqY7VDImU0n",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8m_hand/val_batch0_labels.jpg",
+        "id": "1QYJ4bXsIULmCWDzsEobVrC_6oHr_f3KW",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8m_hand/val_batch0_pred.jpg",
+        "id": "1FVjOVntFBe5WmRSbOKuv0jWkakjA2qx8",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8m_hand/val_batch1_labels.jpg",
+        "id": "1HeTSFhp50xRJGfTrw8YZ-4Zs9Hcg8ZgM",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8m_hand/val_batch1_pred.jpg",
+        "id": "1TFFdkfOXINJHfmLOr4cuuTHbVWbxmclH",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8m_hand/val_batch2_labels.jpg",
+        "id": "1iJ2Eg_GTdvC-lY3k6AR4t607LxvENxu0",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8m_hand/val_batch2_pred.jpg",
+        "id": "1yydOIKnr_UcIABOb00prr1eYwzMRyKvX",
+        "kind": "image"
       }
     ],
     "yolov8m_handwash": [
@@ -176,6 +276,71 @@
         "path": "runs/yolov8m_handwash/results.png",
         "id": "1uXCDQAiaOMR0wv7WrTPZiFnvOqMQowhg",
         "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8m_handwash/labels.jpg",
+        "id": "1HfBLHyd7J4IgUDkCfxJyqEGsoP-eHmEB",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8m_handwash/train_batch0.jpg",
+        "id": "1udB9WRcdOFd589VwsjvpZiSNA8wfBaiK",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8m_handwash/train_batch1.jpg",
+        "id": "1EiQRXt52aiyTh54x_uAg-wf111qvB8xU",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8m_handwash/train_batch2.jpg",
+        "id": "1LBGasG189Hmht5h6LNMg9oYPj6Awc52k",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8m_handwash/train_batch3240.jpg",
+        "id": "1ssRfwQqoDiUy9SxWnCCpMQW7siEcgDz3",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8m_handwash/train_batch3241.jpg",
+        "id": "1EjN6uSYziaXGjlt5mfg0Fdm4BoRCfTrm",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8m_handwash/train_batch3242.jpg",
+        "id": "1H6y8zJ1sQzRNS4Lnbs_Ln0M3fkEBtaUw",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8m_handwash/val_batch0_labels.jpg",
+        "id": "1voNMVEMyhHqooMAbNvhHvGBo_qG57XdQ",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8m_handwash/val_batch0_pred.jpg",
+        "id": "14tv447gFGz6ylUAg28lmveHrFzFstLno",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8m_handwash/val_batch1_labels.jpg",
+        "id": "1-6Vppq5eM5gWxmkxVMYGDV-dXuYomSkO",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8m_handwash/val_batch1_pred.jpg",
+        "id": "1Sd7tJ1fQlKqPCm2dxkO9LZcc5AnwTylX",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8m_handwash/val_batch2_labels.jpg",
+        "id": "1sWbOGz96dHNbZo04BY_rPuDnBzI9s1uv",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8m_handwash/val_batch2_pred.jpg",
+        "id": "1sgsAf6dAn0nz9ILVrX_3IqpVjjuBPw8i",
+        "kind": "image"
       }
     ],
     "yolov8n_arm_pose": [
@@ -253,6 +418,71 @@
         "path": "runs/yolov8n_arm_pose/results.png",
         "id": "1rzqXxci_p216VlpqVBoyPdmW6JuHJ-hr",
         "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8n_arm_pose/labels.jpg",
+        "id": "1fG4B0cAGiDGhTRUzUI5G978vAMmraY5s",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_arm_pose/train_batch0.jpg",
+        "id": "1aonsTZZgDtG-sEmds077gLgqxiYLEyV6",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_arm_pose/train_batch1.jpg",
+        "id": "1lr5CmvHkw6nSWJApO_CAweIvBMpj62g4",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_arm_pose/train_batch2.jpg",
+        "id": "1WhRh0zWSNRIbh3OApbFe0pulgUVbLDnT",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_arm_pose/train_batch305520.jpg",
+        "id": "1FwOq72Yfn8LpfhQh8h44rdBuSGlYK1_p",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_arm_pose/train_batch305521.jpg",
+        "id": "14yZ_sl-_Ogs4c0GPGACk9eXni2LNHbZ8",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_arm_pose/train_batch305522.jpg",
+        "id": "1uv1-tK5qdille7l5Yf9cXMqxe3DmVt6r",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_arm_pose/val_batch0_labels.jpg",
+        "id": "1wCmmHJzU0GZz105RsGg67n-GeL88Z05W",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_arm_pose/val_batch0_pred.jpg",
+        "id": "1H-n4GBlK0-zD6MEZUWgAXW4Em9SlDx2G",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_arm_pose/val_batch1_labels.jpg",
+        "id": "11X4G6R8iCoVvaXCGCFG76xIBdRzKe-Oi",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_arm_pose/val_batch1_pred.jpg",
+        "id": "1uGQFckRYuqH6e7I7E2mX-zaXY4zxNYGb",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_arm_pose/val_batch2_labels.jpg",
+        "id": "1CE42Asg_sRayNsRoEoAY4vQ5uq4hVr0P",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_arm_pose/val_batch2_pred.jpg",
+        "id": "15gFfrctGLdAQbWxCSHrzaLSUngft1sPw",
+        "kind": "image"
       }
     ],
     "yolov8n_hand": [
@@ -310,6 +540,126 @@
         "path": "runs/yolov8n_hand/results.png",
         "id": "1g1G9ggjuH_gNY7ftAoLGGCz456UUfCNI",
         "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8n_hand/confusion_matrix_normalized1.png",
+        "id": "1NxCmClSgdjjcRNKUPaMYYJmWJHUi8HZP",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8n_hand/labels.jpg",
+        "id": "1SO1KaTjYpRZIgFKQ65xdOjqjkud4mCYa",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_hand/results1.png",
+        "id": "1MwmA6vc2gWKX3OmFEcwpWmDf45TjuSet",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8n_hand/train_batch0.jpg",
+        "id": "1O3faseoqIY9LWQy3G-bEZwUAmxjHV7N7",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_hand/train_batch1.jpg",
+        "id": "1Yw-w1b5CktnDgUUvs8eYSKeobjwxBc0P",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_hand/train_batch2.jpg",
+        "id": "1wZBjCkm1YgPt2VuYbqW1kM4mEWV1J-cG",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_hand/train_batch3960.jpg",
+        "id": "1WpVaVFO7RsqKZWtwtryqZLIKFSBCcVxW",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_hand/train_batch3961.jpg",
+        "id": "16GlcAHmSk5wvjORalTpEF9PcfocSdnhe",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_hand/train_batch3962.jpg",
+        "id": "1rbf9XtW4tFh3GlV3W2x8i9Z0GNDO9XHS",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_hand/train_batch9700.jpg",
+        "id": "1CAyTjGo1cHLRoPK76pYixuAmhwHjgIV_",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_hand/train_batch9701.jpg",
+        "id": "1UQ8UlmMQTEyibOTr7pJ_l_fdn2xIYwZv",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_hand/train_batch9702.jpg",
+        "id": "1gkWIep8lHjCHNZVS0S4s-szI2dIDOeqx",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_hand/train_batch17460.jpg",
+        "id": "1NVDWF6FU2ZgBCQGqcCY9RtpjP6Deo89o",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_hand/train_batch17461.jpg",
+        "id": "1c7OYedgTXfgpuFBVwnbolvbxzAXG5Mx-",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_hand/train_batch17462.jpg",
+        "id": "1J4ZRvuYVqjiBNBZXuKESR_AfX-WsCoA7",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_hand/train_batch56260.jpg",
+        "id": "1jAP960fpsbd7VpZ9hKXBi3Teu13PYRwF",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_hand/train_batch56261.jpg",
+        "id": "1zTk3M0gFYkEyi3sp-UtsdjOJZElRfzpL",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_hand/train_batch56262.jpg",
+        "id": "1MHOhgqQbX98fOanTsunkrSoholju0U3p",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_hand/val_batch0_labels.jpg",
+        "id": "10DtqeRGwf0IwHBe9JrYQbRm2eePSj8CM",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_hand/val_batch0_pred.jpg",
+        "id": "1pzo9CGcDKgOOVBxIz0MayghsKXDm7AvD",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_hand/val_batch1_labels.jpg",
+        "id": "1tI1KVt_8-E9tP_ea6BYoRv9nqXoeqDzY",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_hand/val_batch1_pred.jpg",
+        "id": "1I4C4u7FYsElNbOw6DKZl_ruMbXZpGANN",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_hand/val_batch2_labels.jpg",
+        "id": "1AZRF2RPbP-YeBSfJOgPRIfbGS_hqJ6LI",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_hand/val_batch2_pred.jpg",
+        "id": "13s1kEFc85k8bvEE2oevLr-iIMwXZfZZn",
+        "kind": "image"
       }
     ],
     "yolov8n_pose": [
@@ -387,6 +737,71 @@
         "path": "runs/yolov8n_pose/results.png",
         "id": "1Ftuax03H5AyJcoQndO2NueD8j-RglXrH",
         "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8n_pose/labels.jpg",
+        "id": "1QOtHlAkhW_rwDluTdF_qjSD1o5ot6-JC",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_pose/train_batch0.jpg",
+        "id": "1gmc3_Ccn40I9vQ3HyBt0KectBGgmAL_p",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_pose/train_batch1.jpg",
+        "id": "16W88RSd4mvydMD0W5iS_89tn8XYrmKs1",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_pose/train_batch2.jpg",
+        "id": "137wZCNJeCiy_OAKmCIT3JDR4mIMcBbIo",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_pose/train_batch156310.jpg",
+        "id": "1FYDF4LvPuCnOeuYrtZvy1ecD3zWksbuz",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_pose/train_batch156311.jpg",
+        "id": "1xd6S_ALPko9nZgq5wCyEJMwMiWxduKpL",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_pose/train_batch156312.jpg",
+        "id": "1hUEPCx-2ZN9UIGDXyrg1s2pmFF1pNu5L",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_pose/val_batch0_labels.jpg",
+        "id": "135tDT8p4KM5mFprZt9h2fHYi_tH-7owc",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_pose/val_batch0_pred.jpg",
+        "id": "1VN5bz1u3oUBVdRkUGQ7D6AraJAhVxqHR",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_pose/val_batch1_labels.jpg",
+        "id": "1y1kJTVl0tfaVfSc1XcBv8gmU7ClQkgPE",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_pose/val_batch1_pred.jpg",
+        "id": "1rvENit66clYJg9aPVkIRcunkQ03Ci1me",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_pose/val_batch2_labels.jpg",
+        "id": "1f4coBjd-iv9E65FF4NvaA-LShRTeeHDc",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_pose/val_batch2_pred.jpg",
+        "id": "1Dz16SjCetxR3Kwh5d0hriJgSHF_KIcF0",
+        "kind": "image"
       }
     ],
     "yolov8n_steps_cls": [
@@ -474,6 +889,66 @@
         "path": "runs/yolov8n_steps_cls/results.png",
         "id": "1Z0wy_IMkMH80GgDSmPFwwEVcSI63xcDO",
         "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8n_steps_cls/train_batch0.jpg",
+        "id": "1CSjhcpTGunKrECPZhS9RAjliCSZmc_lP",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_steps_cls/train_batch1.jpg",
+        "id": "1w1JIzDLk7pSL7j9TpJ25r1qO2rPstc43",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_steps_cls/train_batch2.jpg",
+        "id": "1Q4rAgrIyOV7X7sNYrFKyBcGfozdQYaWK",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_steps_cls/train_batch182340.jpg",
+        "id": "1733-HnK1XJmGpelZTPdzPDLDTtOglLD6",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_steps_cls/train_batch182341.jpg",
+        "id": "18VrCkwZzZd5Dca1YAHn50-lYuWMidlSn",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_steps_cls/train_batch182342.jpg",
+        "id": "1lF4TJI-INofN90rhDjoRSRBouIVbwUX9",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_steps_cls/val_batch0_labels.jpg",
+        "id": "134nVyQJhhwBoZP4bLkF4s5j73GgFjwfI",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_steps_cls/val_batch0_pred.jpg",
+        "id": "1dcBh3oNHlpT0lDQz_35b9_lo3ZuejOV4",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_steps_cls/val_batch1_labels.jpg",
+        "id": "1H2fqp2sV9eFZm3AHrmHgiwCqEsT75mA6",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_steps_cls/val_batch1_pred.jpg",
+        "id": "1OfBp6L7j_Kx233O3d8nQRIfo7yx1lSat",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_steps_cls/val_batch2_labels.jpg",
+        "id": "19ZF7au4LDAwaOJl8S7l4BP4Wl6qJioZa",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_steps_cls/val_batch2_pred.jpg",
+        "id": "1obxB1TrD3j7Q1D0e-sSDYVjqp_SM7Ndj",
+        "kind": "image"
       }
     ],
     "yolov8s_hand": [
@@ -531,6 +1006,86 @@
         "path": "runs/yolov8s_hand/results.png",
         "id": "1MJY0Dl2GE78crHFSmopsk1zVA_NUfrnZ",
         "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8s_hand/labels.jpg",
+        "id": "1smWNUsRrs1DPRA4lWPcwudaY6c36Q9kF",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8s_hand/train_batch0.jpg",
+        "id": "1swWsA5A2QVftiooE1JDASp3ub58zOLNC",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8s_hand/train_batch1.jpg",
+        "id": "1YmFVlM2HslsMJazVZERkwKV7YH4f2QKI",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8s_hand/train_batch2.jpg",
+        "id": "1xqAH-p1GLmygb1FR4yULq3EOwj8-2rsT",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8s_hand/train_batch9700.jpg",
+        "id": "1XbtaQclqxbxDWEQv15L3p-T2upGWZAqt",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8s_hand/train_batch9701.jpg",
+        "id": "1NVJ871kWtCMtZFZoak0DCI8Aeug7lKCm",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8s_hand/train_batch9702.jpg",
+        "id": "1mOSTftyyOBneM0sD_GNfst-jxxl-IqvA",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8s_hand/train_batch17460.jpg",
+        "id": "1lBzGijKO4HAXjAqrOhiMo98ouqWdsnFW",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8s_hand/train_batch17461.jpg",
+        "id": "1VInKt3T1ODNh4scFJUznvUQCfKXy0OLQ",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8s_hand/train_batch17462.jpg",
+        "id": "1010P7wqW7gbzb-lcaPbA-fUAPgkoVC9Y",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8s_hand/val_batch0_labels.jpg",
+        "id": "1Oevj4sAiL6DzZU0pjfIvX5f9yQ-PtVEd",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8s_hand/val_batch0_pred.jpg",
+        "id": "1VMW21YMty639b2HsCY4nMn42L-8LtDZs",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8s_hand/val_batch1_labels.jpg",
+        "id": "1bV210vK1KvxWlSsSTXv7PcaU61IXKGyJ",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8s_hand/val_batch1_pred.jpg",
+        "id": "1smKele5cJeo4BBokI1fkdPxAWzXR5YQ0",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8s_hand/val_batch2_labels.jpg",
+        "id": "1OU6ZZ9795oSEwxjD_5tJ7fF82FwNpSCz",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8s_hand/val_batch2_pred.jpg",
+        "id": "1dbRT4VhWc-QP_mNUeYJlt1asSllx0gXh",
+        "kind": "image"
       }
     ],
     "detect-handwash_model": [
@@ -588,6 +1143,71 @@
         "path": "runs/detect/handwash_model/results.png",
         "id": "18DcaeK0VJfHJv_dhnYtggaoysXy8p35K",
         "kind": "chart"
+      },
+      {
+        "path": "runs/detect/handwash_model/labels.jpg",
+        "id": "19H9xWYznoJXIuje-Bx0069-rBYfj_ArO",
+        "kind": "image"
+      },
+      {
+        "path": "runs/detect/handwash_model/train_batch0.jpg",
+        "id": "1rGKOqmQsafcvKTsal33jiqW_tCbHbhly",
+        "kind": "image"
+      },
+      {
+        "path": "runs/detect/handwash_model/train_batch1.jpg",
+        "id": "19Qkmwiu4xBGO9BUn0Dc8-l-Xm0PlAUm6",
+        "kind": "image"
+      },
+      {
+        "path": "runs/detect/handwash_model/train_batch2.jpg",
+        "id": "1BzZDvIQ-RVlj4qHE-v20__QsAkv8cFTt",
+        "kind": "image"
+      },
+      {
+        "path": "runs/detect/handwash_model/train_batch4950.jpg",
+        "id": "1ICPN7cH3TWi6TXcuWQ9liJUIiXeBcSg6",
+        "kind": "image"
+      },
+      {
+        "path": "runs/detect/handwash_model/train_batch4951.jpg",
+        "id": "11LhWHED0iSH_b36HsDW18iO0-Vc-q1f2",
+        "kind": "image"
+      },
+      {
+        "path": "runs/detect/handwash_model/train_batch4952.jpg",
+        "id": "11q7z6Io3I495oazYKw_sX6uReoehNLrL",
+        "kind": "image"
+      },
+      {
+        "path": "runs/detect/handwash_model/val_batch0_labels.jpg",
+        "id": "1aT9Nft9JgDvyjzW--qVGHyjNhxeVFevX",
+        "kind": "image"
+      },
+      {
+        "path": "runs/detect/handwash_model/val_batch0_pred.jpg",
+        "id": "1NretxsfimCiKkiQoW6ptrDGGTTyFKyb8",
+        "kind": "image"
+      },
+      {
+        "path": "runs/detect/handwash_model/val_batch1_labels.jpg",
+        "id": "1QVA2JbDdPzqtEj76gfqrrgOTWHmgfG4g",
+        "kind": "image"
+      },
+      {
+        "path": "runs/detect/handwash_model/val_batch1_pred.jpg",
+        "id": "1gKx9pMK2eTVracZuK_iZm3YM0AT0PUmR",
+        "kind": "image"
+      },
+      {
+        "path": "runs/detect/handwash_model/val_batch2_labels.jpg",
+        "id": "1p6F-sUA2gaDLYMAJPdyA-Mip3rdzwWxQ",
+        "kind": "image"
+      },
+      {
+        "path": "runs/detect/handwash_model/val_batch2_pred.jpg",
+        "id": "1D9C7QZe3eVWZixk8nynBetLNi-qA_ctq",
+        "kind": "image"
       }
     ],
     "yolov8n_steps": [
@@ -635,6 +1255,71 @@
         "path": "runs/yolov8n_steps/results.png",
         "id": "1Ekw3F5e9iq5K1dwHIW6Rj9flm-RxlwO7",
         "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8n_steps/labels.jpg",
+        "id": "1Xt7ajSjnIJS7nHsTt3Xi3MjUNyWir4XJ",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_steps/train_batch0.jpg",
+        "id": "1V6KH1HAE_bAVtSw2GKI4J-_gEooJojaa",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_steps/train_batch1.jpg",
+        "id": "19oO_S2_9wvZO236WIWisgWexjlof0ZSJ",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_steps/train_batch2.jpg",
+        "id": "1elKL9UG38wf0lz3fnFJn2Hkw0uSaJP0s",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_steps/train_batch1955635.jpg",
+        "id": "1rBTb7NQyRC5hWbr9QyblSidIoG73Mns9",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_steps/train_batch1955636.jpg",
+        "id": "1dAqJL2KGLzeeE5Mgi8cxmYKuXHs7pxq3",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_steps/train_batch1955637.jpg",
+        "id": "15d3GdytO7VtbJ7t6GhFhao8WYx__lEKq",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_steps/val_batch0_labels.jpg",
+        "id": "19PltMcVHOcW9exoUX69YIGM4Jy1noC36",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_steps/val_batch0_pred.jpg",
+        "id": "1Oxn_HKLS3nKRa28uWDt1yGkfy2QKxBhb",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_steps/val_batch1_labels.jpg",
+        "id": "1VF1KLuc1wX7XOGxZJTLFqF0IDpYBS4X8",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_steps/val_batch1_pred.jpg",
+        "id": "1FWYhX4hIP7bEhySKKwWjIbsHOZuKUbbu",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_steps/val_batch2_labels.jpg",
+        "id": "1vwhkm1ZC6MqJ6R8xnipNczl-qQhnnY2e",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8n_steps/val_batch2_pred.jpg",
+        "id": "1CwiQ4RHOFMrH3rqdvrVZFmTypo90AJUS",
+        "kind": "image"
       }
     ],
     "yolov8s_steps": [
@@ -642,6 +1327,26 @@
         "path": "runs/yolov8s_steps/args.yaml",
         "id": "143PEi9r2AN7IyUJeBOzmk5IGx9p6tIr5",
         "kind": "yaml"
+      },
+      {
+        "path": "runs/yolov8s_steps/labels.jpg",
+        "id": "16tKEe12nv59H-M0j6B12DT74KoNAb7oG",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8s_steps/train_batch0.jpg",
+        "id": "10Rptpggnib8GGjXZ3HaGt_I0gTObdXUo",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8s_steps/train_batch1.jpg",
+        "id": "1moijwqq_Jecac1Ls2MJ4gq5GnCeZQdDX",
+        "kind": "image"
+      },
+      {
+        "path": "runs/yolov8s_steps/train_batch2.jpg",
+        "id": "1nJZKXJ499JhnpIzJrUyTGA-hNKOm1u5K",
+        "kind": "image"
       }
     ],
     "detect-handwash_model2": [
@@ -681,6 +1386,36 @@
         "path": "runs/detect/val/confusion_matrix.png",
         "id": "1jE8iVEhaaTQhtZ5g4t3hzS-hp32mWMme",
         "kind": "chart"
+      },
+      {
+        "path": "runs/detect/val/val_batch0_labels.jpg",
+        "id": "1h9LCeOvnQE8xPEZuh4AQEnmr6ltiI3a6",
+        "kind": "image"
+      },
+      {
+        "path": "runs/detect/val/val_batch0_pred.jpg",
+        "id": "1Ij_zjBLfbYHDtHZUHNzrFMXWPrHH4ghx",
+        "kind": "image"
+      },
+      {
+        "path": "runs/detect/val/val_batch1_labels.jpg",
+        "id": "1l9Cj3HgHtBNuWRUzOpGbpnCpAK6ju18q",
+        "kind": "image"
+      },
+      {
+        "path": "runs/detect/val/val_batch1_pred.jpg",
+        "id": "1W_TS-3fgiZp-1K5u_aHA31Ho5thIbay4",
+        "kind": "image"
+      },
+      {
+        "path": "runs/detect/val/val_batch2_labels.jpg",
+        "id": "1Qq2q__q9i3NBmA-tatSqliN-s57OAdOx",
+        "kind": "image"
+      },
+      {
+        "path": "runs/detect/val/val_batch2_pred.jpg",
+        "id": "13E8tTXhbbKbPmrMiNuXryK8wgP3YTWyv",
+        "kind": "image"
       }
     ],
     "detect-val2": [
@@ -713,6 +1448,36 @@
         "path": "runs/detect/val2/confusion_matrix.png",
         "id": "1eZskvClvqTn3q_Yr_DKV5PjQNng6Ztxh",
         "kind": "chart"
+      },
+      {
+        "path": "runs/detect/val2/val_batch0_labels.jpg",
+        "id": "16_qSp1ZaACrDZQ4HP-X_4r6jCI4H5ZDF",
+        "kind": "image"
+      },
+      {
+        "path": "runs/detect/val2/val_batch0_pred.jpg",
+        "id": "1tyr_Bnb_husldxshcbqgaqgAPoVstbA_",
+        "kind": "image"
+      },
+      {
+        "path": "runs/detect/val2/val_batch1_labels.jpg",
+        "id": "1wPZyqrXbOwES1MDP-9CmG5pJ0fQqSeP7",
+        "kind": "image"
+      },
+      {
+        "path": "runs/detect/val2/val_batch1_pred.jpg",
+        "id": "1IDQ9NarjFo6DcNR8C-dklXR-dh8kXp-h",
+        "kind": "image"
+      },
+      {
+        "path": "runs/detect/val2/val_batch2_labels.jpg",
+        "id": "1tLyEbdd-E05sNL2HEc62CbWUedytOTj_",
+        "kind": "image"
+      },
+      {
+        "path": "runs/detect/val2/val_batch2_pred.jpg",
+        "id": "1VuaVhKuFwno4irlbTAY26nkJs_N7iySn",
+        "kind": "image"
       }
     ],
     "detect-val3": [
@@ -745,6 +1510,36 @@
         "path": "runs/detect/val3/confusion_matrix.png",
         "id": "1COIj6GdQuX4pJOMeDUNEW9ctklJbXstA",
         "kind": "chart"
+      },
+      {
+        "path": "runs/detect/val3/val_batch0_labels.jpg",
+        "id": "1ZnZ2_s1YaUcnUOjATuX_e2AUP7442RJM",
+        "kind": "image"
+      },
+      {
+        "path": "runs/detect/val3/val_batch0_pred.jpg",
+        "id": "1q6aacbQNaeOS6KvJS818r1GhMfk_6EBT",
+        "kind": "image"
+      },
+      {
+        "path": "runs/detect/val3/val_batch1_labels.jpg",
+        "id": "1sg9bA5glec0xcUUlhG2eoJyNN8Hcyy84",
+        "kind": "image"
+      },
+      {
+        "path": "runs/detect/val3/val_batch1_pred.jpg",
+        "id": "1jGGSvIMEpz4pTFYTk3zMZ7Z-YGIXxvFP",
+        "kind": "image"
+      },
+      {
+        "path": "runs/detect/val3/val_batch2_labels.jpg",
+        "id": "1mLo0D-qbEv221VXNXa0l4t4GOtWEIUDo",
+        "kind": "image"
+      },
+      {
+        "path": "runs/detect/val3/val_batch2_pred.jpg",
+        "id": "1FmWQlBDrbu7sKKLmUYkpW2VQS_oF4Wp8",
+        "kind": "image"
       }
     ],
     "checkpoints": [
@@ -783,5 +1578,10 @@
         "kind": "checkpoint"
       }
     ]
-  }
+  },
+  "empty_directories": [
+    "runs/yolov8s_steps/weights",
+    "runs/detect/handwash_model2/weights"
+  ],
+  "note": "Inventory of reviewed missing research assets; camera output, execution logs, secrets, runtime databases, caches and Windows Thumbs.db excluded. Images declared authorized for public release; static metadata validation before publishing."
 }

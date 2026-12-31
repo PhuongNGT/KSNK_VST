@@ -11,6 +11,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0
       - name: Download and verify reviewed patch
         run: |
           curl -fL --retry 2 https://github.com/PhuongNGT/KSNK_VST/releases/download/public-import-20261231/KSNK_public_v2_patch.zip -o /tmp/ksnk-patch.zip

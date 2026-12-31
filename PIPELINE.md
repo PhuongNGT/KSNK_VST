@@ -4,26 +4,9 @@ Tài liệu mô tả mã `app_run.py` ở snapshot GitHub, build `V99-DEEP3-RR-R
 
 ## Luồng tổng thể
 
-```mermaid
-flowchart TD
-    A[Camera RTSP / đầu ghi NVR] --> B[Định danh nguồn: camera_uid, semantic ID, thời gian, ROI]
-    B --> C[Thu video hoặc lấy lại video nguồn]
-    C --> D[Segment MP4 đã đóng 60 phút]
-    U[Video upload / dữ liệu nghiên cứu] --> E[Hàng đợi và lịch phân tích]
-    D --> E
-    E --> F[FAST Scan CPU: tìm cửa sổ có người và hoạt động liên quan]
-    F --> G{Cần phân tích sâu?}
-    G -->|Có| H[Deep pipeline: person detection và tracking]
-    H --> I[RTMPose WholeBody 133 keypoints, ROI và Step Live]
-    I --> J[Theo dõi PID / SID và bằng chứng theo thời gian]
-    J --> K[Phân loại hoạt động / bước vệ sinh tay]
-    K --> L[Hậu kiểm VLM khi cấu hình và điều kiện cho phép]
-    L --> M[Finalizer: chuẩn hóa sự kiện, clip và metadata]
-    G -->|Không| N[Ghi nhận bỏ qua / hoàn thành segment]
-    M --> O[Audit, báo cáo, video minh chứng]
-    O --> P[IPC / Adapter nếu bật và đã cấu hình]
-    P --> Q[Đối chiếu phản hồi và trạng thái truyền]
-```
+[![Pipeline AI giám sát vệ sinh tay, sơ đồ widget 2 giai đoạn](docs/pipeline-orange.svg)](docs/pipeline-orange.svg)
+
+*Nhấn vào hình để phóng to. Đường liền biểu thị luồng chính; đường nét đứt biểu thị nhánh tùy điều kiện hoặc cấu hình.*
 
 ## Giai đoạn 1: Thu nhận, chuẩn hóa và chọn khoảng cần phân tích
 

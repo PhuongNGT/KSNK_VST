@@ -1,17 +1,16 @@
 {
   "expected_public_original_files": 390,
-  "github_matching_original_paths": 387,
+  "github_matching_original_paths": 388,
   "github_missing_original_paths": [
     "runs/rtmpose/rtmpose-l_simcc-coco-wholebody_256x192.pth",
-    "runs/yolo11n.pt",
-    "runs/yolov8n_steps/labels.jpg"
+    "runs/yolo11n.pt"
   ],
-  "github_tracked_files_including_added_docs": 407,
+  "github_tracked_files_including_added_docs": 408,
   "source": "Google Drive, reviewed research folders in original relative paths",
   "expected_missing_assets": 308,
   "processed": 308,
-  "verified_tracked": 305,
-  "held_or_failed": 3,
+  "verified_tracked": 306,
+  "held_or_failed": 2,
   "remaining_unprocessed": 0,
   "new_and_existing_manifest_lfs_bytes": 1785688834,
   "review": "Static format and metadata checks; images declared authorized by owner; no model execution or visual identification guarantee. Runtime DBs, credentials, camera footage, caches, Thumbs.db are excluded.",
@@ -2513,8 +2512,13 @@
     {
       "path": "runs/yolov8n_steps/labels.jpg",
       "kind": "image",
-      "status": "held_or_failed",
-      "reason": "unreviewed_image_metadata"
+      "metadata_fields_removed_or_redacted": 1,
+      "sha256": "3b2f21a2a2b4e305cc55b090f77eef33a73d1cd944aaa2063952154214bebc30",
+      "original_sha256": "bcd39beea0c250df37229d086bd05db3b575b2a190dc9e0169614444f383cb04",
+      "bytes": 113743,
+      "sanitized": true,
+      "status": "verified_tracked",
+      "lfs": false
     },
     {
       "path": "runs/yolov8n_steps/train_batch0.jpg",

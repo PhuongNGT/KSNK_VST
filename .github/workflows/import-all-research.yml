@@ -109,6 +109,88 @@ jobs:
                       if any(sensitive(str(v)) for v in img.info.values() if isinstance(v,str)): raise ValueError('possible_sensitive_image_metadata')
               else: raise ValueError('unapproved_file_type')
           
+          
+          def scrub_pickle(data):
+              changed=bytearray(data); count=0
+              for op,v,pos in pickletools.genops(data):
+                  if not isinstance(v,str) or not sensitive(v): continue
+                  # Only redact ordinary metadata strings, never execute a pickle or alter tensors.
+                  if re.search(r'(?i)password|passwd|api[_-]?key|client[_-]?secret|access[_-]?token|rtsp://',v):
+                      raise ValueError('potential_secret_requires_private_review')
+                  if not (re.search(r'(?i)(?:[A-Za-z]:[\\/]|/)(?:Users|home)[\\/]',v) or re.search(r'[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}',v) or re.search(r'(?:\d{1,3}\.){3}\d{1,3}',v)):
+                      raise ValueError('metadata_requires_private_review')
+                  prefix={'BINUNICODE':5,'SHORT_BINUNICODE':2,'BINUNICODE8':9}.get(op.name)
+                  if prefix is None: raise ValueError('unsupported_metadata_string_opcode')
+                  raw=v.encode('utf-8'); start=pos+prefix
+                  if data[start:start+len(raw)]!=raw: raise ValueError('unexpected_metadata_encoding')
+                  label=b'NHAP_THONG_TIN'; replacement=(label+b'_'*len(raw))[:len(raw)]
+                  changed[start:start+len(raw)]=replacement;count+=1
+              new=bytes(changed)
+              assert len(new)==len(data)
+              assert [op.name for op,_,_ in pickletools.genops(new)]==[op.name for op,_,_ in pickletools.genops(data)]
+              return new,count
+          
+          def scrub_checkpoint(path):
+              if zipfile.is_zipfile(path):
+                  tmp=path.with_suffix(path.suffix+'.sanitized'); count=0
+                  with zipfile.ZipFile(path) as src, zipfile.ZipFile(tmp,'w',allowZip64=True) as dst:
+                      for info in src.infolist():
+                          if info.filename.endswith('/data.pkl') or info.filename=='data.pkl':
+                              if info.file_size>20*1024*1024: raise ValueError('metadata_too_large')
+                              data,n=scrub_pickle(src.read(info));count+=n;dst.writestr(info,data)
+                          else:
+                              with src.open(info) as a, dst.open(info,'w',force_zip64=info.file_size>2_000_000_000) as b: shutil.copyfileobj(a,b)
+                  if count:
+                      with zipfile.ZipFile(path) as a, zipfile.ZipFile(tmp) as b:
+                          assert a.namelist()==b.namelist()
+                          for name in a.namelist():
+                              if not (name.endswith('/data.pkl') or name=='data.pkl'):
+                                  assert (a.getinfo(name).CRC,a.getinfo(name).file_size)==(b.getinfo(name).CRC,b.getinfo(name).file_size)
+                          assert b.testzip() is None
+                      tmp.replace(path)
+                  else: tmp.unlink()
+                  validate(path,'checkpoint');return count
+              # Legacy torch.save is five pickle streams followed by raw storage bytes.
+              # Verify magic/protocol, inspect every metadata stream, and leave raw storage unchanged.
+              import io
+              with path.open('rb') as f: head=f.read(20*1024*1024)
+              stream=io.BytesIO(head); segments=[]; total=0
+              try:
+                  for i in range(5):
+                      start=stream.tell(); ops=list(pickletools.genops(stream)); end=stream.tell()
+                      if i==0 and not any(v==0x1950a86a20f9469cfc6c for _,v,_ in ops): raise ValueError('legacy_magic_mismatch')
+                      if i==1 and not any(v==1001 for _,v,_ in ops): raise ValueError('legacy_protocol_mismatch')
+                      data,n=scrub_pickle(head[start:end]); segments.append((start,end,data));total+=n
+              except (ValueError,EOFError) as e:
+                  if isinstance(e,ValueError) and re.fullmatch(r'[a-z_]+',str(e)): raise
+                  raise ValueError('legacy_checkpoint_unreviewable')
+              end=stream.tell()
+              if end>=path.stat().st_size: raise ValueError('legacy_storage_missing')
+              if total:
+                  with path.open('r+b') as f:
+                      for start,end,data in segments: f.seek(start); f.write(data)
+              return total
+          
+          def scrub_jpeg(path):
+              data=path.read_bytes()
+              if not data.startswith(b'\xff\xd8'): raise ValueError('metadata_cleanup_requires_jpeg')
+              out=bytearray(data[:2]); i=2; removed=0
+              while i<len(data):
+                  start=i
+                  if data[i]!=255: raise ValueError('invalid_jpeg_marker')
+                  while data[i]==255:i+=1
+                  marker=data[i];i+=1
+                  if marker==0xda: out.extend(data[start:]);break
+                  if marker==0xd9: out.extend(data[start:]);break
+                  if i+2>len(data): raise ValueError('invalid_jpeg_segment')
+                  n=int.from_bytes(data[i:i+2],'big'); end=i+n
+                  if n<2 or end>len(data): raise ValueError('invalid_jpeg_segment')
+                  if marker==0xfe or (0xe1<=marker<=0xef and marker!=0xe2): removed+=1
+                  else: out.extend(data[start:end])
+                  i=end
+              if not removed: raise ValueError('image_metadata_requires_private_review')
+              path.write_bytes(out);validate(path,'image');return removed
+          
           def git(*a,check=True):
               return subprocess.run(['git',*a],check=check,text=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
           def relative(name):
@@ -126,7 +208,7 @@ jobs:
           prior={}
           if report_path.exists():
               prior={r['path']:r for r in json.loads(report_path.read_text()).get('files',[])}
-          records={}
+          records=dict(prior)
           lfs_bytes=0
           all_items=[i for items in manifest['groups'].values() for i in items]
           assert len({i['path'] for i in all_items})==len(all_items)
@@ -143,7 +225,16 @@ jobs:
                   assert re.fullmatch(r'[A-Za-z0-9_-]+',item['id'])
                   out=root/rel; out.parent.mkdir(parents=True,exist_ok=True)
                   subprocess.run(['python3','-m','gdown','https://drive.google.com/uc?id='+item['id'],'--output',str(out),'--quiet'],check=True,timeout=240,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-                  before=sha(out); validate(out,item['kind']); after=sha(out)
+                  before=sha(out)
+                  n=0
+                  try:
+                      validate(out,item['kind'])
+                  except ValueError as exc:
+                      if item['kind']=='checkpoint' and str(exc) in {'possible_sensitive_checkpoint_metadata','checkpoint_not_a_reviewable_zip'}: n=scrub_checkpoint(out)
+                      elif item['kind']=='image' and str(exc)=='unreviewed_image_metadata': n=scrub_jpeg(out)
+                      else: raise
+                  after=sha(out)
+                  if n: rec['metadata_fields_removed_or_redacted']=n
                   rec.update(sha256=after,original_sha256=before,bytes=out.stat().st_size,sanitized=before!=after)
                   if old:
                       if old['sha256']!=after: raise ValueError('existing_file_differs')
@@ -154,7 +245,9 @@ jobs:
                   rec.update(status='held_or_failed',reason=reason); return rec,None
           
           def save_report():
-              data={'source':'Google Drive, reviewed research folders in original relative paths','expected_missing_assets':len(all_items),'processed':len(records),'verified_tracked':sum(r['status']=='verified_tracked' for r in records.values()),'held_or_failed':sum(r['status']=='held_or_failed' for r in records.values()),'remaining_unprocessed':len(all_items)-len(records),'new_and_existing_manifest_lfs_bytes':lfs_bytes,'review':'Static format and metadata checks; images declared authorized by owner; no model execution or visual identification guarantee. Runtime DBs, credentials, camera footage, caches, Thumbs.db are excluded.','files':list(records.values())}
+              tracked=set(git('ls-files').stdout.splitlines())
+              expected=set(manifest.get('public_original_paths',[]))
+              data={'expected_public_original_files':len(expected),'github_matching_original_paths':len(tracked&expected),'github_missing_original_paths':sorted(expected-tracked),'github_tracked_files_including_added_docs':len(tracked),'source':'Google Drive, reviewed research folders in original relative paths','expected_missing_assets':len(all_items),'processed':len(records),'verified_tracked':sum(r['status']=='verified_tracked' for r in records.values()),'held_or_failed':sum(r['status']=='held_or_failed' for r in records.values()),'remaining_unprocessed':len(all_items)-len(records),'new_and_existing_manifest_lfs_bytes':lfs_bytes,'review':'Static format and metadata checks; images declared authorized by owner; no model execution or visual identification guarantee. Runtime DBs, credentials, camera footage, caches, Thumbs.db are excluded.','files':list(records.values())}
               report_path.write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n')
               git('add','--',str(report_path))
               print({k:v for k,v in data.items() if k!='files'},flush=True)

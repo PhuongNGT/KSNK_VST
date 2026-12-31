@@ -1,21 +1,19 @@
 {
   "expected_public_original_files": 390,
-  "github_matching_original_paths": 383,
+  "github_matching_original_paths": 385,
   "github_missing_original_paths": [
     "runs/detect/handwash_model/weights/best.pt",
     "runs/detect/handwash_model/weights/last.pt",
     "runs/rtmpose/rtmpose-l_simcc-coco-wholebody_256x192.pth",
     "runs/yolo11n.pt",
-    "runs/yolov8n_steps/labels.jpg",
-    "runs/yolov8s_hand/weights/best.pt",
-    "runs/yolov8s_hand/weights/last.pt"
+    "runs/yolov8n_steps/labels.jpg"
   ],
-  "github_tracked_files_including_added_docs": 403,
+  "github_tracked_files_including_added_docs": 405,
   "source": "Google Drive, reviewed research folders in original relative paths",
   "expected_missing_assets": 308,
   "processed": 308,
-  "verified_tracked": 301,
-  "held_or_failed": 7,
+  "verified_tracked": 303,
+  "held_or_failed": 5,
   "remaining_unprocessed": 0,
   "new_and_existing_manifest_lfs_bytes": 1785688834,
   "review": "Static format and metadata checks; images declared authorized by owner; no model execution or visual identification guarantee. Runtime DBs, credentials, camera footage, caches, Thumbs.db are excluded.",
@@ -1913,14 +1911,24 @@
     {
       "path": "runs/yolov8s_hand/weights/best.pt",
       "kind": "checkpoint",
-      "status": "held_or_failed",
-      "reason": "possible_sensitive_checkpoint_metadata"
+      "metadata_fields_removed_or_redacted": 1,
+      "sha256": "c3263c04a0803587088b9389f8d04bb29c99071aa20730aa920d86b880e73bdc",
+      "original_sha256": "4908ff72599621f0efab4463c7737d642cbc278c4023bcf32be793ee78d9134a",
+      "bytes": 22502590,
+      "sanitized": true,
+      "status": "verified_tracked",
+      "lfs": false
     },
     {
       "path": "runs/yolov8s_hand/weights/last.pt",
       "kind": "checkpoint",
-      "status": "held_or_failed",
-      "reason": "possible_sensitive_checkpoint_metadata"
+      "metadata_fields_removed_or_redacted": 1,
+      "sha256": "b062b1ceb29d1bec2685449730fdab4fc96374fd23ec291d31551b91083384d3",
+      "original_sha256": "10b9c85f9c50fcfc8ce714d889ed51ed9f54091c5129d48a9e8e382b30c5eb3f",
+      "bytes": 22502590,
+      "sanitized": true,
+      "status": "verified_tracked",
+      "lfs": false
     },
     {
       "path": "runs/yolov8s_hand/args.yaml",

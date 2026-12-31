@@ -1,10 +1,10 @@
 {
   "source": "Google Drive, reviewed research folders in original relative paths",
   "expected_missing_assets": 308,
-  "processed": 265,
-  "verified_tracked": 240,
+  "processed": 266,
+  "verified_tracked": 241,
   "held_or_failed": 25,
-  "remaining_unprocessed": 43,
+  "remaining_unprocessed": 42,
   "new_and_existing_manifest_lfs_bytes": 1556980256,
   "review": "Static format and metadata checks; images declared authorized by owner; no model execution or visual identification guarantee. Runtime DBs, credentials, camera footage, caches, Thumbs.db are excluded.",
   "files": [
@@ -2555,6 +2555,16 @@
       "original_sha256": "96ecebe6eb303e2550b255bfbda27a95b92b022b5fcdd1b6265554cd7f1714e2",
       "bytes": 429072,
       "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/detect/handwash_model2/args.yaml",
+      "kind": "yaml",
+      "sha256": "809753c0d49c1e0769cff3e0b7345ec979b62df3c2e9a97db8b7f605e7ec9376",
+      "original_sha256": "7ae2ccab21e3e408514f2621e02ebbe5da2fa161dfce3f36bb6a6bcb2ecc4e86",
+      "bytes": 1542,
+      "sanitized": true,
       "status": "verified_tracked",
       "lfs": false
     }

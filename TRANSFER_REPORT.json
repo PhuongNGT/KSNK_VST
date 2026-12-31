@@ -1,0 +1,84 @@
+{
+  "source": "Google Drive, reviewed research folders in original relative paths",
+  "expected_missing_assets": 308,
+  "processed": 8,
+  "verified_tracked": 6,
+  "held_or_failed": 2,
+  "remaining_unprocessed": 300,
+  "new_and_existing_manifest_lfs_bytes": 0,
+  "review": "Static format and metadata checks; images declared authorized by owner; no model execution or visual identification guarantee. Runtime DBs, credentials, camera footage, caches, Thumbs.db are excluded.",
+  "files": [
+    {
+      "path": "runs/2/weights/best.pt",
+      "kind": "checkpoint",
+      "status": "held_or_failed",
+      "reason": "possible_sensitive_checkpoint_metadata"
+    },
+    {
+      "path": "runs/2/weights/last.pt",
+      "kind": "checkpoint",
+      "status": "held_or_failed",
+      "reason": "possible_sensitive_checkpoint_metadata"
+    },
+    {
+      "path": "runs/2/args.yaml",
+      "kind": "yaml",
+      "sha256": "bf1a38f08f7751df668947bfb9ea0d6206792205660ab9287add6369f02cf85e",
+      "original_sha256": "33a682561a3ca1fa1bfa1279ce0f5ed0ef8deffc998981d261e01b285c5c7ed0",
+      "bytes": 1542,
+      "sanitized": true,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/2/results.csv",
+      "kind": "csv",
+      "sha256": "7473639d5ba808d3effcaeaecb81a16594ad16e0835e2b275b038b2d45470cec",
+      "original_sha256": "7473639d5ba808d3effcaeaecb81a16594ad16e0835e2b275b038b2d45470cec",
+      "bytes": 7619,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/2/labels.jpg",
+      "kind": "image",
+      "sha256": "97b05e33d43a3ec56a28ad77197f060e7e42acfdc2392131a0fd9d63655fa023",
+      "original_sha256": "97b05e33d43a3ec56a28ad77197f060e7e42acfdc2392131a0fd9d63655fa023",
+      "bytes": 115783,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/2/train_batch0.jpg",
+      "kind": "image",
+      "sha256": "5ae01420c4b41e2f8cb1e2c0279746f41f36f90d92cd651440917ca32a48ccab",
+      "original_sha256": "5ae01420c4b41e2f8cb1e2c0279746f41f36f90d92cd651440917ca32a48ccab",
+      "bytes": 428555,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/2/train_batch1.jpg",
+      "kind": "image",
+      "sha256": "ae02ee39dfd29de0d3a8947233bf00429e4388dd0062fa12275b0637bd6cf12c",
+      "original_sha256": "ae02ee39dfd29de0d3a8947233bf00429e4388dd0062fa12275b0637bd6cf12c",
+      "bytes": 420657,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/2/train_batch2.jpg",
+      "kind": "image",
+      "sha256": "b83d2f5e64100b02a3b50b5801c992e2465d580eda2fc1aa6e08382425f335c2",
+      "original_sha256": "b83d2f5e64100b02a3b50b5801c992e2465d580eda2fc1aa6e08382425f335c2",
+      "bytes": 404204,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    }
+  ]
+}

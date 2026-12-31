@@ -1,31 +1,21 @@
 {
   "expected_public_original_files": 390,
-  "github_matching_original_paths": 373,
+  "github_matching_original_paths": 383,
   "github_missing_original_paths": [
     "runs/detect/handwash_model/weights/best.pt",
     "runs/detect/handwash_model/weights/last.pt",
     "runs/rtmpose/rtmpose-l_simcc-coco-wholebody_256x192.pth",
     "runs/yolo11n.pt",
     "runs/yolov8n_steps/labels.jpg",
-    "runs/yolov8n_steps_cls/weights/epoch0.pt",
-    "runs/yolov8n_steps_cls/weights/epoch10.pt",
-    "runs/yolov8n_steps_cls/weights/epoch20.pt",
-    "runs/yolov8n_steps_cls/weights/epoch30.pt",
-    "runs/yolov8n_steps_cls/weights/epoch40.pt",
-    "runs/yolov8n_steps_cls/weights/epoch50.pt",
-    "runs/yolov8n_steps_cls/weights/epoch60.pt",
-    "runs/yolov8n_steps_cls/weights/epoch70.pt",
-    "runs/yolov8n_steps_cls/weights/epoch80.pt",
-    "runs/yolov8n_steps_cls/weights/epoch90.pt",
     "runs/yolov8s_hand/weights/best.pt",
     "runs/yolov8s_hand/weights/last.pt"
   ],
-  "github_tracked_files_including_added_docs": 393,
+  "github_tracked_files_including_added_docs": 403,
   "source": "Google Drive, reviewed research folders in original relative paths",
   "expected_missing_assets": 308,
   "processed": 308,
-  "verified_tracked": 291,
-  "held_or_failed": 17,
+  "verified_tracked": 301,
+  "held_or_failed": 7,
   "remaining_unprocessed": 0,
   "new_and_existing_manifest_lfs_bytes": 1785688834,
   "review": "Static format and metadata checks; images declared authorized by owner; no model execution or visual identification guarantee. Runtime DBs, credentials, camera footage, caches, Thumbs.db are excluded.",
@@ -1633,62 +1623,112 @@
     {
       "path": "runs/yolov8n_steps_cls/weights/epoch0.pt",
       "kind": "checkpoint",
-      "status": "held_or_failed",
-      "reason": "possible_sensitive_checkpoint_metadata"
+      "metadata_fields_removed_or_redacted": 1,
+      "sha256": "60ee91d6fd38b09bcdfeeeeb415deae99906297a6b75674d926a975f5ee1786d",
+      "original_sha256": "aa18d7d625802beb5d42426d817c8f6304c80086ad700f2cd1d921dacb955b49",
+      "bytes": 8773713,
+      "sanitized": true,
+      "status": "verified_tracked",
+      "lfs": false
     },
     {
       "path": "runs/yolov8n_steps_cls/weights/epoch10.pt",
       "kind": "checkpoint",
-      "status": "held_or_failed",
-      "reason": "possible_sensitive_checkpoint_metadata"
+      "metadata_fields_removed_or_redacted": 1,
+      "sha256": "846fbee0a3e40ae16cffa0dc806fd3fa173e3336d8b7a38b715c1a2df50283c6",
+      "original_sha256": "1083225d39c70231ff457bf1e9d3ad20e9246266054f5581195dbf322e80cb98",
+      "bytes": 8774486,
+      "sanitized": true,
+      "status": "verified_tracked",
+      "lfs": false
     },
     {
       "path": "runs/yolov8n_steps_cls/weights/epoch20.pt",
       "kind": "checkpoint",
-      "status": "held_or_failed",
-      "reason": "possible_sensitive_checkpoint_metadata"
+      "metadata_fields_removed_or_redacted": 1,
+      "sha256": "3d214cdc9235787241b13870949dae83010871ee9d1b838bbdff618bf7506523",
+      "original_sha256": "65d9477598ca83293e7a7ec3d6476ed9700607eca4775eb35694a69a834bad4c",
+      "bytes": 8775676,
+      "sanitized": true,
+      "status": "verified_tracked",
+      "lfs": false
     },
     {
       "path": "runs/yolov8n_steps_cls/weights/epoch30.pt",
       "kind": "checkpoint",
-      "status": "held_or_failed",
-      "reason": "possible_sensitive_checkpoint_metadata"
+      "metadata_fields_removed_or_redacted": 1,
+      "sha256": "c1023f13ef115d81fd9c8615747e508c6be93a1a5dc1079fb9529c2b797ae25a",
+      "original_sha256": "bb900c491329f21aa771eba91a36a87b747ae13c30c0142be55272de50ca2a60",
+      "bytes": 8776866,
+      "sanitized": true,
+      "status": "verified_tracked",
+      "lfs": false
     },
     {
       "path": "runs/yolov8n_steps_cls/weights/epoch40.pt",
       "kind": "checkpoint",
-      "status": "held_or_failed",
-      "reason": "possible_sensitive_checkpoint_metadata"
+      "metadata_fields_removed_or_redacted": 1,
+      "sha256": "2291a72458b1329f944f4b93316ef5b2822e29e50b00971c7579bcad83477fd0",
+      "original_sha256": "857105f0331b19ada35dcc91055c4d63349a1c36f9765d0061eceecb83022491",
+      "bytes": 8778058,
+      "sanitized": true,
+      "status": "verified_tracked",
+      "lfs": false
     },
     {
       "path": "runs/yolov8n_steps_cls/weights/epoch50.pt",
       "kind": "checkpoint",
-      "status": "held_or_failed",
-      "reason": "possible_sensitive_checkpoint_metadata"
+      "metadata_fields_removed_or_redacted": 1,
+      "sha256": "f9e97ca49e492edb86bf524713aad57aeca5e085518d28f06eed21aa4fb5f205",
+      "original_sha256": "7e885d7b7576c252e3281c5011867346e2060498f578b6c5d9bc6b6be2d31c98",
+      "bytes": 8779248,
+      "sanitized": true,
+      "status": "verified_tracked",
+      "lfs": false
     },
     {
       "path": "runs/yolov8n_steps_cls/weights/epoch60.pt",
       "kind": "checkpoint",
-      "status": "held_or_failed",
-      "reason": "possible_sensitive_checkpoint_metadata"
+      "metadata_fields_removed_or_redacted": 1,
+      "sha256": "c1535193ac67faa050803eb15d4b5dfeb5f4ff5d8c80180407ad918b171d6476",
+      "original_sha256": "b6df69884d11cd1aa2f16d867adedf7ec68c78c871bc7ac62e08d886ac13907c",
+      "bytes": 8780438,
+      "sanitized": true,
+      "status": "verified_tracked",
+      "lfs": false
     },
     {
       "path": "runs/yolov8n_steps_cls/weights/epoch70.pt",
       "kind": "checkpoint",
-      "status": "held_or_failed",
-      "reason": "possible_sensitive_checkpoint_metadata"
+      "metadata_fields_removed_or_redacted": 1,
+      "sha256": "2986bd8ebebf127815f095c27e71f3bf93c8ca622bd85a0109ca625f1c07fd79",
+      "original_sha256": "9c9ab8752c1bbc342d6030f553eab83a1270606501fd0ba5cd6a4eecd2c567c0",
+      "bytes": 8781627,
+      "sanitized": true,
+      "status": "verified_tracked",
+      "lfs": false
     },
     {
       "path": "runs/yolov8n_steps_cls/weights/epoch80.pt",
       "kind": "checkpoint",
-      "status": "held_or_failed",
-      "reason": "possible_sensitive_checkpoint_metadata"
+      "metadata_fields_removed_or_redacted": 1,
+      "sha256": "4b678b1c5a4ab32ba6b1798d4a6438dae752c722ccb94c8c08944e3f06673446",
+      "original_sha256": "cf7aaee7f675c25ce55abb8e8bf70701d3673d678e7e6744053c25e2ce1ff759",
+      "bytes": 8782818,
+      "sanitized": true,
+      "status": "verified_tracked",
+      "lfs": false
     },
     {
       "path": "runs/yolov8n_steps_cls/weights/epoch90.pt",
       "kind": "checkpoint",
-      "status": "held_or_failed",
-      "reason": "possible_sensitive_checkpoint_metadata"
+      "metadata_fields_removed_or_redacted": 1,
+      "sha256": "6e6952ed7ec10311356ac3ab2752872adbfc7484825630f07e5c9d59a2de86c6",
+      "original_sha256": "733cfc92187ddfb7d300b7646687f5808e67cdeb0dff99433224c0b643f10ee6",
+      "bytes": 8784008,
+      "sanitized": true,
+      "status": "verified_tracked",
+      "lfs": false
     },
     {
       "path": "runs/yolov8n_steps_cls/weights/last.pt",

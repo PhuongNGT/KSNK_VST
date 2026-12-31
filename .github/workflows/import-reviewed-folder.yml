@@ -1,0 +1,46 @@
+name: Import reviewed research archive
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify reviewed archive
+        run: |
+          curl --fail --location --silent --show-error 'https://github.com/PhuongNGT/KSNK_VST/releases/download/public-import-20261231/KSNK_public_folder_import.zip' -o "$RUNNER_TEMP/research.zip"
+          echo 'a1401db8688bdcceb64e6990e4ee24f25f29eee733b9ed626542091573484279  ' "$RUNNER_TEMP/research.zip" | sed 's/   /  /' | sha256sum -c -
+      - name: Extract into original paths
+        run: |
+          python - <<'PY'
+          import os, pathlib, zipfile, hashlib
+          archive = pathlib.Path(os.environ['RUNNER_TEMP']) / 'research.zip'
+          assert hashlib.sha256(archive.read_bytes()).hexdigest() == 'a1401db8688bdcceb64e6990e4ee24f25f29eee733b9ed626542091573484279'
+          allowed_dirs = {'.vscode','roi','static','templates','templates_backup'}
+          allowed_root = {'yolo26m.pt','PUBLIC_FOLDER_IMPORT_NOTES.md'}
+          with zipfile.ZipFile(archive) as z:
+              entries = [i for i in z.infolist() if not i.is_dir()]
+              assert len(entries) == 46
+              for i in entries:
+                  p = pathlib.PurePosixPath(i.filename)
+                  assert not p.is_absolute() and '..' not in p.parts and '\\' not in i.filename
+                  assert (len(p.parts) > 1 and p.parts[0] in allowed_dirs) or i.filename in allowed_root
+                  assert i.file_size < 100 * 1024 * 1024
+                  dst = pathlib.Path(*p.parts)
+                  data = z.read(i)
+                  if dst.exists(): assert dst.is_file() and dst.read_bytes() == data, 'Refusing to overwrite a different file'
+                  dst.parent.mkdir(parents=True, exist_ok=True)
+                  dst.write_bytes(data)
+          print('Verified and extracted 46 reviewed files.')
+          PY
+      - name: Commit reviewed research folders
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- .vscode roi static templates templates_backup yolo26m.pt PUBLIC_FOLDER_IMPORT_NOTES.md
+          if git diff --cached --quiet; then echo 'No changes required'; exit 0; fi
+          git commit -m 'Import reviewed research folders and YOLO model'
+          git push origin HEAD:main

@@ -1,0 +1,787 @@
+{
+  "version": 1,
+  "policy": "Research checkpoints and generated metrics/plots only. No raw train/validation sample images, video, database, logs or secrets.",
+  "groups": {
+    "2": [
+      {
+        "path": "runs/2/weights/best.pt",
+        "id": "1IMgauUYDl9yp6dNslUOtM3u3NTFvzlj1",
+        "kind": "checkpoint"
+      },
+      {
+        "path": "runs/2/weights/last.pt",
+        "id": "165J8SDUV4tStnSiHBeeQ7RxAE-hOXO2M",
+        "kind": "checkpoint"
+      },
+      {
+        "path": "runs/2/args.yaml",
+        "id": "1nbEAq26O2IdFSNBY7UTTxlAkqjVFJ070",
+        "kind": "yaml"
+      },
+      {
+        "path": "runs/2/results.csv",
+        "id": "1XGqGWiqbichB9ZDUbA9NhqPUWX5NIYbK",
+        "kind": "csv"
+      }
+    ],
+    "yolov8m_hand": [
+      {
+        "path": "runs/yolov8m_hand/weights/best.pt",
+        "id": "10pKdN9Zk059OTuXZ4oE6ZSRQPdYKM5Zd",
+        "kind": "checkpoint"
+      },
+      {
+        "path": "runs/yolov8m_hand/weights/last.pt",
+        "id": "16wAROtbLIu5i8fjngrd-F_lfCokzafjx",
+        "kind": "checkpoint"
+      },
+      {
+        "path": "runs/yolov8m_hand/args.yaml",
+        "id": "1c0qx9e_APsLj3jx_kViQD7X7e7b033Ii",
+        "kind": "yaml"
+      },
+      {
+        "path": "runs/yolov8m_hand/BoxF1_curve.png",
+        "id": "1VgOys6ssfHWc-n--jnkwOFitkRYQ3nb1",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8m_hand/BoxP_curve.png",
+        "id": "1N1Gb-9KUlEMLpXAkjqZitD7ZKcoHwOAN",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8m_hand/BoxPR_curve.png",
+        "id": "1mg2QOQMjjWBRLXKUuKXzKQoox7sFlxiv",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8m_hand/BoxR_curve.png",
+        "id": "19AxZMcSkZ8qyLIQS4PLWVp8N_T4JBP--",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8m_hand/confusion_matrix_normalized.png",
+        "id": "1A2jBH0RpYhaBbi6640hm85LJVS1ogRWU",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8m_hand/confusion_matrix.png",
+        "id": "1ummWB5qR8RF7n18frYRThsiS8ujuRE01",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8m_hand/results.csv",
+        "id": "1nPILNG1ymBeAm2p5QBzrNGz6XQ2h6xyV",
+        "kind": "csv"
+      },
+      {
+        "path": "runs/yolov8m_hand/results.png",
+        "id": "1e4YTifhCY2gcK3nBjlLTTfGTay9Vj6V0",
+        "kind": "chart"
+      }
+    ],
+    "yolov8m_handwash": [
+      {
+        "path": "runs/yolov8m_handwash/weights/epoch0.pt",
+        "id": "1mYMD9Rk-d1SBQkysg6wijKr_EjWojX4-",
+        "kind": "checkpoint"
+      },
+      {
+        "path": "runs/yolov8m_handwash/weights/epoch10.pt",
+        "id": "1euJv3gcev9iOH-8J9kBqV4tAeu2fCKr_",
+        "kind": "checkpoint"
+      },
+      {
+        "path": "runs/yolov8m_handwash/weights/epoch20.pt",
+        "id": "1nlmvp87POsxq7bfBi6a2eRONPVMIt0_i",
+        "kind": "checkpoint"
+      },
+      {
+        "path": "runs/yolov8m_handwash/weights/epoch30.pt",
+        "id": "14E9AD20pLieWE569uMwE9vhxR7FLs8Io",
+        "kind": "checkpoint"
+      },
+      {
+        "path": "runs/yolov8m_handwash/weights/epoch40.pt",
+        "id": "1Yqt5n8dJMAcKzBHt0A_k-hBiRDBLXpe3",
+        "kind": "checkpoint"
+      },
+      {
+        "path": "runs/yolov8m_handwash/weights/epoch50.pt",
+        "id": "1KBhWF0rtzUpBlRtuQLK2UhKbwucS6x_f",
+        "kind": "checkpoint"
+      },
+      {
+        "path": "runs/yolov8m_handwash/weights/epoch60.pt",
+        "id": "1-h94GWSS1KhsussRvCYGl0ZSDRACwsEF",
+        "kind": "checkpoint"
+      },
+      {
+        "path": "runs/yolov8m_handwash/weights/epoch70.pt",
+        "id": "1Vk25JCIiPhUpSIezlqLKd6ZQq62xK3T-",
+        "kind": "checkpoint"
+      },
+      {
+        "path": "runs/yolov8m_handwash/weights/epoch80.pt",
+        "id": "1lP1_ZNGyQbafIkFgv46d9ti11nYZ35f7",
+        "kind": "checkpoint"
+      },
+      {
+        "path": "runs/yolov8m_handwash/weights/epoch90.pt",
+        "id": "1oGmZfryBjpHo4W8gRYSLRdsfsRQgvclG",
+        "kind": "checkpoint"
+      },
+      {
+        "path": "runs/yolov8m_handwash/args.yaml",
+        "id": "1jy2V-RiRpjf_Ruhc1W9rx69ILb5Uhsxc",
+        "kind": "yaml"
+      },
+      {
+        "path": "runs/yolov8m_handwash/BoxF1_curve.png",
+        "id": "1Cya2l-S_j0gLapnFCXG05YTUjIfMpDod",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8m_handwash/BoxP_curve.png",
+        "id": "1AwHpiFUPfn1pre-fht7A_Em7-v1Q9zBX",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8m_handwash/BoxPR_curve.png",
+        "id": "1Js7M7pb6YzZToOVnIWTaXsdt4TZgZRSd",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8m_handwash/BoxR_curve.png",
+        "id": "10cj_0fomh8r3l-9Y2NeR87Rhv9ugztVt",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8m_handwash/confusion_matrix_normalized.png",
+        "id": "1s5bVIqtMxwNIw7bDh8Ekpb3j3gsifXmX",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8m_handwash/confusion_matrix.png",
+        "id": "10p4WoZ3dURvvX6dlU2DBLHH4r9HPcthW",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8m_handwash/results.csv",
+        "id": "1lFTuEReMzrszya-xGWupuSJmmhT4AkPh",
+        "kind": "csv"
+      },
+      {
+        "path": "runs/yolov8m_handwash/results.png",
+        "id": "1uXCDQAiaOMR0wv7WrTPZiFnvOqMQowhg",
+        "kind": "chart"
+      }
+    ],
+    "yolov8n_arm_pose": [
+      {
+        "path": "runs/yolov8n_arm_pose/weights/best.pt",
+        "id": "1Dw-ntpYOsb3I2mhVnPQrI80T7VepmwOp",
+        "kind": "checkpoint"
+      },
+      {
+        "path": "runs/yolov8n_arm_pose/weights/last.pt",
+        "id": "1Llfe5mnO8R82UO4O8U5kC5n009Q9oiK4",
+        "kind": "checkpoint"
+      },
+      {
+        "path": "runs/yolov8n_arm_pose/args.yaml",
+        "id": "1VLa9AWTRGg4nf0dT1M4njVUNUscsMUcT",
+        "kind": "yaml"
+      },
+      {
+        "path": "runs/yolov8n_arm_pose/BoxF1_curve.png",
+        "id": "1o71Iiq72cymAwxb98Mck1e49GkaP0rWW",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8n_arm_pose/BoxP_curve.png",
+        "id": "1YJyG_soQWN2imhJ-4O4BiCLffAS8QRVn",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8n_arm_pose/BoxPR_curve.png",
+        "id": "1wEIIvhVqusJu-OMxFUjuCsD5MsEJyHxS",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8n_arm_pose/BoxR_curve.png",
+        "id": "1nTf7haUR3Pmgo7j3DATHzBcA-Ly5cAno",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8n_arm_pose/confusion_matrix_normalized.png",
+        "id": "1D_IvWb8jWj67cU8Um4W3mKmmw9PpYT5Q",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8n_arm_pose/confusion_matrix.png",
+        "id": "11eRZJwf2hGVB5rf_5Gbj5fQnjO22wwyf",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8n_arm_pose/PoseF1_curve.png",
+        "id": "13RG4Mdc9FbMcdyN-ld6_c-aBEpnH2idK",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8n_arm_pose/PoseP_curve.png",
+        "id": "1fJs655AowcsKyJVY1NAjt0zVZ0kMqMS5",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8n_arm_pose/PosePR_curve.png",
+        "id": "15bXDq9tSI67LLt12vN8re4JJIvmIR3ip",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8n_arm_pose/PoseR_curve.png",
+        "id": "1XbNLTa5JKQsMu6KvvAktb_qx6jixQoST",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8n_arm_pose/results.csv",
+        "id": "1mKtb5MixwhGDTupnTJqa1pYd0KHt2QKm",
+        "kind": "csv"
+      },
+      {
+        "path": "runs/yolov8n_arm_pose/results.png",
+        "id": "1rzqXxci_p216VlpqVBoyPdmW6JuHJ-hr",
+        "kind": "chart"
+      }
+    ],
+    "yolov8n_hand": [
+      {
+        "path": "runs/yolov8n_hand/weights/best.pt",
+        "id": "1Zz9iX3q-bxnluy6ugqdCRdFvksXFljzA",
+        "kind": "checkpoint"
+      },
+      {
+        "path": "runs/yolov8n_hand/weights/last.pt",
+        "id": "1KpO7b-KPcv5KS0xqJlckJ60sM1kqOBRx",
+        "kind": "checkpoint"
+      },
+      {
+        "path": "runs/yolov8n_hand/args.yaml",
+        "id": "1y7vfDi9qavw4VOFqsW9vb9cTsJ9-OPt0",
+        "kind": "yaml"
+      },
+      {
+        "path": "runs/yolov8n_hand/BoxF1_curve.png",
+        "id": "1NSuEaBWt_eHWXmILMgZtqO8IwqELS2fa",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8n_hand/BoxP_curve.png",
+        "id": "1eSmwCT5jWM10eaZ2urlOSv7Lt5B4zwNm",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8n_hand/BoxPR_curve.png",
+        "id": "1T3BWYm7BSikeotXtk30U8jOVCpNPd4PQ",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8n_hand/BoxR_curve.png",
+        "id": "12jWuUparebejnqVoD9tMThPywR2S1eb5",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8n_hand/confusion_matrix_normalized.png",
+        "id": "1f-fhis-syJ2VQVY_5aXwVTMK9wAIQHxa",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8n_hand/confusion_matrix.png",
+        "id": "1kUeCVsUWCM1FMutXgG9y5rhLlMnREH1m",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8n_hand/results.csv",
+        "id": "1cmAv8EB2WxSlAwWDucna-Y5y-ps_M0vO",
+        "kind": "csv"
+      },
+      {
+        "path": "runs/yolov8n_hand/results.png",
+        "id": "1g1G9ggjuH_gNY7ftAoLGGCz456UUfCNI",
+        "kind": "chart"
+      }
+    ],
+    "yolov8n_pose": [
+      {
+        "path": "runs/yolov8n_pose/weights/best.pt",
+        "id": "1skyrHIn_WZJMrnnO55m5vq7k5pp-HvIO",
+        "kind": "checkpoint"
+      },
+      {
+        "path": "runs/yolov8n_pose/weights/last.pt",
+        "id": "1g9OXK84BP6KHc_1NM3wYXLX7y103Jr8g",
+        "kind": "checkpoint"
+      },
+      {
+        "path": "runs/yolov8n_pose/args.yaml",
+        "id": "1vooTbUfz08VPIzJaRCOIqVqigTdb9d3m",
+        "kind": "yaml"
+      },
+      {
+        "path": "runs/yolov8n_pose/BoxF1_curve.png",
+        "id": "1LU9Ur_x_e-71sgeVCqMrmMTFOfyYI43c",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8n_pose/BoxP_curve.png",
+        "id": "1cHXKgYTcTIcm59P8Ig7HuaRAGJe8WjwF",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8n_pose/BoxPR_curve.png",
+        "id": "1BuLEisKzi7H51jxUxUMhLeGDNHgV3gew",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8n_pose/BoxR_curve.png",
+        "id": "1Pz7FEx07-p3gVCoES-vpgLNc5HaqJjhQ",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8n_pose/confusion_matrix_normalized.png",
+        "id": "1qPqQLrsdNVK1fQWp5O61lg5aJKU4V1CH",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8n_pose/confusion_matrix.png",
+        "id": "1g7QcCnqWivZ2C3Stewt_51f2D-5dcAaz",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8n_pose/PoseF1_curve.png",
+        "id": "13OlQqTnAG4qSGHIrXqjL49ajSjF8EqX7",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8n_pose/PoseP_curve.png",
+        "id": "1LN9-7-sEhY7zFDwwrRoThXNW00vCeBcP",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8n_pose/PosePR_curve.png",
+        "id": "1AOujnqjVZ_EjIvrnbb7u7ZncEydP6Ys1",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8n_pose/PoseR_curve.png",
+        "id": "1gUDtNnqjW1iIGlmrq3ZnoIBDA-Nx8QeB",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8n_pose/results.csv",
+        "id": "1cD_hCw225FoX2NkJgiTmwWMyRcuSWIWT",
+        "kind": "csv"
+      },
+      {
+        "path": "runs/yolov8n_pose/results.png",
+        "id": "1Ftuax03H5AyJcoQndO2NueD8j-RglXrH",
+        "kind": "chart"
+      }
+    ],
+    "yolov8n_steps_cls": [
+      {
+        "path": "runs/yolov8n_steps_cls/weights/best.pt",
+        "id": "1ssAzpAgIdDq2KkS0NfPcj4XJHomYXf4-",
+        "kind": "checkpoint"
+      },
+      {
+        "path": "runs/yolov8n_steps_cls/weights/epoch0.pt",
+        "id": "19Udwi4VkKtRQka8gLf9mLg5UwYzfOoqg",
+        "kind": "checkpoint"
+      },
+      {
+        "path": "runs/yolov8n_steps_cls/weights/epoch10.pt",
+        "id": "1nNLlBx4Ogb5ldoFzzaFk6r7-R8IjAjFe",
+        "kind": "checkpoint"
+      },
+      {
+        "path": "runs/yolov8n_steps_cls/weights/epoch20.pt",
+        "id": "1iha4_mSiU6YP5HQQjzZgyyMtaMaqpoUp",
+        "kind": "checkpoint"
+      },
+      {
+        "path": "runs/yolov8n_steps_cls/weights/epoch30.pt",
+        "id": "1rlJYpGQfz2hXxgym_tgyVEtyF5d4qate",
+        "kind": "checkpoint"
+      },
+      {
+        "path": "runs/yolov8n_steps_cls/weights/epoch40.pt",
+        "id": "13hM1YYAr6wPpDt2hrH0wf99YZp7fNjyo",
+        "kind": "checkpoint"
+      },
+      {
+        "path": "runs/yolov8n_steps_cls/weights/epoch50.pt",
+        "id": "1JLJIBSwlGFfvffzQxuyVWFKqP6bBzzNq",
+        "kind": "checkpoint"
+      },
+      {
+        "path": "runs/yolov8n_steps_cls/weights/epoch60.pt",
+        "id": "19dHMMoekZ3x36_h0PmMI1ntHVNxaeda6",
+        "kind": "checkpoint"
+      },
+      {
+        "path": "runs/yolov8n_steps_cls/weights/epoch70.pt",
+        "id": "1tjc7NtqTEPtXheimDnLDjqgFDq6sjDer",
+        "kind": "checkpoint"
+      },
+      {
+        "path": "runs/yolov8n_steps_cls/weights/epoch80.pt",
+        "id": "13kgaB6MIRFdQUaomVN0xYf4UqLGzU-iE",
+        "kind": "checkpoint"
+      },
+      {
+        "path": "runs/yolov8n_steps_cls/weights/epoch90.pt",
+        "id": "16crJEAkAWKCyUxkkKCyxcdGnoWnC93nd",
+        "kind": "checkpoint"
+      },
+      {
+        "path": "runs/yolov8n_steps_cls/weights/last.pt",
+        "id": "1skP7t0rhG7cKMfeM-yFuMgB-YMHockpp",
+        "kind": "checkpoint"
+      },
+      {
+        "path": "runs/yolov8n_steps_cls/args.yaml",
+        "id": "1WP9NJH7fabLyM9u8bbeVLfp7rptJREmY",
+        "kind": "yaml"
+      },
+      {
+        "path": "runs/yolov8n_steps_cls/confusion_matrix_normalized.png",
+        "id": "1z-dVjRNGiN1O_2j3G_2bLGma9JlIoxW4",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8n_steps_cls/confusion_matrix.png",
+        "id": "1VCLuShGnIYMGMI7iHMHUwaKYGPWBsDUS",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8n_steps_cls/results.csv",
+        "id": "1C1QT7E1Xh0Qia75_ajp6KBuJIzIKYgA_",
+        "kind": "csv"
+      },
+      {
+        "path": "runs/yolov8n_steps_cls/results.png",
+        "id": "1Z0wy_IMkMH80GgDSmPFwwEVcSI63xcDO",
+        "kind": "chart"
+      }
+    ],
+    "yolov8s_hand": [
+      {
+        "path": "runs/yolov8s_hand/weights/best.pt",
+        "id": "11jOcoWq0b52J-E1WAdI_8V_IoQNz48aY",
+        "kind": "checkpoint"
+      },
+      {
+        "path": "runs/yolov8s_hand/weights/last.pt",
+        "id": "1IKaJsAFS2hIjlv31Np-U3KWpkFXVMN2z",
+        "kind": "checkpoint"
+      },
+      {
+        "path": "runs/yolov8s_hand/args.yaml",
+        "id": "1a_fXbJS8Esxqj2p6zm_IZbDdC1cwAIZC",
+        "kind": "yaml"
+      },
+      {
+        "path": "runs/yolov8s_hand/BoxF1_curve.png",
+        "id": "1eZzc9s7plEhwZDafJwcTgRDdisx4oj4j",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8s_hand/BoxP_curve.png",
+        "id": "1G7ikTM0WlNx1B46EGibvyHJ2JZkvSmTv",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8s_hand/BoxPR_curve.png",
+        "id": "19AMMyTDEo3PzptV_9lXWrDGtcS6UBfNA",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8s_hand/BoxR_curve.png",
+        "id": "1ysqvVP7pAAWMk84cwnd5x-MwxDhVSpbq",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8s_hand/confusion_matrix_normalized.png",
+        "id": "1olQmKv0RBi1Ai80gmi-spPSLUWkcKnjS",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8s_hand/confusion_matrix.png",
+        "id": "1PrvcIWFqWefVSZ9veJMeN58MFS9xDf36",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8s_hand/results.csv",
+        "id": "16M2fnBDdUFwtlBoNk5HuMb2J4HnEeaYf",
+        "kind": "csv"
+      },
+      {
+        "path": "runs/yolov8s_hand/results.png",
+        "id": "1MJY0Dl2GE78crHFSmopsk1zVA_NUfrnZ",
+        "kind": "chart"
+      }
+    ],
+    "detect-handwash_model": [
+      {
+        "path": "runs/detect/handwash_model/weights/best.pt",
+        "id": "1Lnl_oEsWE_UIR-6lgINQnfL1-NdxphJq",
+        "kind": "checkpoint"
+      },
+      {
+        "path": "runs/detect/handwash_model/weights/last.pt",
+        "id": "1_l22PjXjTTAz3Y-A6t5PIU6jh4eJmEao",
+        "kind": "checkpoint"
+      },
+      {
+        "path": "runs/detect/handwash_model/args.yaml",
+        "id": "1E53CebJJKfE3BtezO0OcTu2pm5-qrBW8",
+        "kind": "yaml"
+      },
+      {
+        "path": "runs/detect/handwash_model/BoxF1_curve.png",
+        "id": "1CGBCFpvirpPjhMWTi_QyRpvSsqP_WEPG",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/detect/handwash_model/BoxP_curve.png",
+        "id": "1V9epsLKrJVRapZwxjng5aaFC1kZfMUpx",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/detect/handwash_model/BoxPR_curve.png",
+        "id": "1YzfcJWga5UQyTm9MlG24UDZ55TZ1RQnl",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/detect/handwash_model/BoxR_curve.png",
+        "id": "1nw-VjTIa5Ac9LY7hMCrkZUcscjjAoM8l",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/detect/handwash_model/confusion_matrix_normalized.png",
+        "id": "15BIDTGzj-C1ghO6M4qxGRj96P9J5kNeJ",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/detect/handwash_model/confusion_matrix.png",
+        "id": "1GfjNVarZltYJlh-19JCs39huYBlGHpHu",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/detect/handwash_model/results.csv",
+        "id": "1PEWZ9g_ruBtNwnvSqYd34dXZ-aPDJopt",
+        "kind": "csv"
+      },
+      {
+        "path": "runs/detect/handwash_model/results.png",
+        "id": "18DcaeK0VJfHJv_dhnYtggaoysXy8p35K",
+        "kind": "chart"
+      }
+    ],
+    "yolov8n_steps": [
+      {
+        "path": "runs/yolov8n_steps/args.yaml",
+        "id": "1CCmLHpVulopll0W9R_2GfSQ7O-h3YP91",
+        "kind": "yaml"
+      },
+      {
+        "path": "runs/yolov8n_steps/BoxF1_curve.png",
+        "id": "1FGZcJgxfF0NN8NImhBXrVYJmOGhWgqe7",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8n_steps/BoxP_curve.png",
+        "id": "1qvGKLjk6KCAcPgPY4aXoi23fEtWLAvH7",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8n_steps/BoxPR_curve.png",
+        "id": "1IHPI_moFWM3G6JJ_8acUV-NqfUk5pvAR",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8n_steps/BoxR_curve.png",
+        "id": "1TiRLfnNG1USH2bSuYUa1rbq7wlb1WEDd",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8n_steps/confusion_matrix_normalized.png",
+        "id": "1PjOqBl2L6u_Q6SWOoSoD21X8J9WQGvyX",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8n_steps/confusion_matrix.png",
+        "id": "12eBpD3cVqDwr26sBXNAzH8rrec3fYhU3",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/yolov8n_steps/results.csv",
+        "id": "1riatj-Niw0ReZ7abr_s0v2__FKfoibeH",
+        "kind": "csv"
+      },
+      {
+        "path": "runs/yolov8n_steps/results.png",
+        "id": "1Ekw3F5e9iq5K1dwHIW6Rj9flm-RxlwO7",
+        "kind": "chart"
+      }
+    ],
+    "yolov8s_steps": [
+      {
+        "path": "runs/yolov8s_steps/args.yaml",
+        "id": "143PEi9r2AN7IyUJeBOzmk5IGx9p6tIr5",
+        "kind": "yaml"
+      }
+    ],
+    "detect-handwash_model2": [
+      {
+        "path": "runs/detect/handwash_model2/args.yaml",
+        "id": "1mrdsb2l6hXzkL_9ScyL0PSomZTMgTtaU",
+        "kind": "yaml"
+      }
+    ],
+    "detect-val": [
+      {
+        "path": "runs/detect/val/BoxF1_curve.png",
+        "id": "1re2VGSCCyO4SBBPBDWLM4bV9oQILT6AU",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/detect/val/BoxP_curve.png",
+        "id": "1YhZ5TITQGTwwdA4Zj3lwNOXNAh5yDWP2",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/detect/val/BoxPR_curve.png",
+        "id": "1991eTWUngF-ZT4BPlGn3VqE4dWuimg3G",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/detect/val/BoxR_curve.png",
+        "id": "1df_n7JHA8TTlkhsUGpUwrfoalZGM07B0",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/detect/val/confusion_matrix_normalized.png",
+        "id": "1k19lNmY1mQzEvkr5illEZR5pqU3phqd3",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/detect/val/confusion_matrix.png",
+        "id": "1jE8iVEhaaTQhtZ5g4t3hzS-hp32mWMme",
+        "kind": "chart"
+      }
+    ],
+    "detect-val2": [
+      {
+        "path": "runs/detect/val2/BoxF1_curve.png",
+        "id": "1fckAmFC9FsjkKD0OuDEhxPfxWEgJzfKc",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/detect/val2/BoxP_curve.png",
+        "id": "1CfGpfk18AK0cxMbKPAtK0uDFTJH8n_Yu",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/detect/val2/BoxPR_curve.png",
+        "id": "19cVzLFSF2ZhnrAJRN1i6k1DII14nkQTy",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/detect/val2/BoxR_curve.png",
+        "id": "1-SZzIetveAkU5VVCFuyAP43HQzWPJLeD",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/detect/val2/confusion_matrix_normalized.png",
+        "id": "1HireTsfUl6VSJletJn4G0TgJqq0doWYh",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/detect/val2/confusion_matrix.png",
+        "id": "1eZskvClvqTn3q_Yr_DKV5PjQNng6Ztxh",
+        "kind": "chart"
+      }
+    ],
+    "detect-val3": [
+      {
+        "path": "runs/detect/val3/BoxF1_curve.png",
+        "id": "151jPg4stnQADW18htGY47AYDYf7j9KGI",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/detect/val3/BoxP_curve.png",
+        "id": "1tgC58izpwEGGCtB5ysfnJEy-qnixOUDP",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/detect/val3/BoxPR_curve.png",
+        "id": "1v9oZm2IBCM0-F6nO0MQbuzfNh-JKHz-r",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/detect/val3/BoxR_curve.png",
+        "id": "1c4D_7X5ga--EX1GuGe598PleMuBUsdFu",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/detect/val3/confusion_matrix_normalized.png",
+        "id": "1J3hGGrJ1F6Gwx8ZWkjWO24NRXyntaoi6",
+        "kind": "chart"
+      },
+      {
+        "path": "runs/detect/val3/confusion_matrix.png",
+        "id": "1COIj6GdQuX4pJOMeDUNEW9ctklJbXstA",
+        "kind": "chart"
+      }
+    ],
+    "checkpoints": [
+      {
+        "path": "runs/checkpoints/res18_bilstm_step.pt",
+        "id": "1VzBgNthEKd7FU5-z1dLuEr5wI8vzXH3e",
+        "kind": "checkpoint"
+      },
+      {
+        "path": "runs/checkpoints/res18_lstm_step.pt",
+        "id": "1PbTWT80SieV9O5HBNCn_df5LiDiiSWey",
+        "kind": "checkpoint"
+      }
+    ],
+    "rtmpose": [
+      {
+        "path": "runs/rtmpose/rtmpose-l_8xb64-270e_coco-wholebody-256x192.py",
+        "id": "1YhVNN-INI4pqXIy6hTDs9Nc6FeASZxXj",
+        "kind": "python-config"
+      },
+      {
+        "path": "runs/rtmpose/rtmpose-l_simcc-coco-wholebody_256x192.pth",
+        "id": "1S5PBW4dZyQQ6cADJNyIqPZdE-CF-ZPiG",
+        "kind": "checkpoint"
+      },
+      {
+        "path": "runs/rtmpose/rtmw-l_wholebody133_256x192.onnx",
+        "id": "1dSNTMTyHBPX1tSnZX26xgusxpos7ms09",
+        "kind": "onnx"
+      }
+    ],
+    "root-runs": [
+      {
+        "path": "runs/yolo11n.pt",
+        "id": "1x6j6E4RFWu7FHdf0rTT-aEEuOQ_VmLfJ",
+        "kind": "checkpoint"
+      }
+    ]
+  }
+}

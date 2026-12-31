@@ -3,15 +3,9 @@
 
 ## Pipeline
 
-```mermaid
-flowchart LR
-    A[Camera / NVR / video] --> B[Segment 60 phút và hàng đợi]
-    B --> C[FAST Scan CPU]
-    C --> D[Deep Scan: YOLO + RTMPose + Step]
-    D --> E[PID / SID, bước vệ sinh tay]
-    E --> F[VLM tùy cấu hình và finalizer]
-    F --> G[Audit / báo cáo / IPC tùy cấu hình]
-```
+[![Pipeline AI giám sát vệ sinh tay – sơ đồ widget hai giai đoạn](docs/pipeline-orange.svg)](docs/pipeline-orange.svg)
+
+*Nhấn vào sơ đồ để xem bản đầy đủ và phóng to.*
 
 Xem [PIPELINE.md](PIPELINE.md) để biết hai giai đoạn, thông số mặc định, thành phần và luồng tích hợp thực tế.
 

@@ -1,0 +1,420 @@
+openapi: 3.0.3
+info:
+  title: AI VSTNK - KSNK Integration API
+  version: 1.2.4
+  description: Canonical Version 1 contract. Package build 1.2.4-r4. AI core remains
+    unchanged.
+servers:
+- url: http://AI_ADAPTER_HOST:5002
+security:
+- bearerAuth: []
+paths:
+  /integration/v1/security/bootstrap:
+    post:
+      security: []
+      summary: Bootstrap a KSNK client using a runtime secret; returns a per-client
+        token
+      responses:
+        '200':
+          description: Client registered
+        '401':
+          description: Invalid bootstrap credential
+        '403':
+          description: Network/client limit blocked
+        '503':
+          description: Runtime bootstrap secret not configured
+  /integration/v1/security/status:
+    get:
+      summary: Current client token/rotation status
+      responses:
+        '200':
+          description: Security status
+  /integration/v1/security/token/sync:
+    post:
+      summary: Prepare next token when rotation is due
+      responses:
+        '200':
+          description: Rotation status / pending token
+  /integration/v1/security/token/commit:
+    post:
+      summary: Commit prepared token; previous token enters grace window
+      responses:
+        '200':
+          description: Token committed
+        '409':
+          description: No pending token
+  /integration/v1/security/clients/self:
+    get:
+      summary: Current client identity and scopes
+      responses:
+        '200':
+          description: Client metadata
+  /integration/v1/health:
+    get:
+      summary: Lightweight health/readiness
+      responses:
+        '200':
+          description: Healthy/readable
+        '401':
+          description: Authentication failed
+        '403':
+          description: Scope/transport denied
+        '503':
+          description: Adapter/index not ready
+  /integration/v1/sessions:
+    get:
+      summary: Persistent indexed Session list
+      parameters:
+      - in: query
+        name: date
+        schema:
+          type: string
+          format: date
+      - in: query
+        name: camera_id
+        schema:
+          type: string
+          default: all
+      - in: query
+        name: page
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - in: query
+        name: page_size
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+          default: 50
+      - in: query
+        name: snapshot_version
+        schema:
+          type: string
+      - in: query
+        name: cursor
+        schema:
+          type: string
+      - in: query
+        name: updated_since
+        schema:
+          type: string
+          format: date-time
+      - in: query
+        name: since_watermark
+        schema:
+          type: string
+          example: wm-123
+      - in: header
+        name: If-None-Match
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Stable snapshot page; includes watermark
+          ETag and cursor: null
+        '304':
+          description: Snapshot page unchanged
+        '409':
+          description: Snapshot/cursor expired
+        '503':
+          description: Index not ready
+  /integration/v1/sessions/{session_id}:
+    get:
+      parameters:
+      - in: path
+        name: session_id
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Session detail and AI evidence if actually available
+        '404':
+          description: Session not found
+  /integration/v1/sessions/{session_id}/media:
+    get:
+      parameters:
+      - in: path
+        name: session_id
+        required: true
+        schema:
+          type: string
+      - in: header
+        name: Range
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Full video
+        '206':
+          description: Partial video / seek
+        '404':
+          description: Missing or expired media
+        '409':
+          description: Media processing
+        '422':
+          description: Corrupt/failed readiness validation
+  /integration/v1/sessions/{session_id}/thumbnail:
+    get:
+      parameters:
+      - in: path
+        name: session_id
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Thumbnail belonging to the current media generation
+        '409':
+          description: Media is not ready
+        '422':
+          description: Media invalid
+  /integration/v1/human-feedback:
+    post:
+      summary: Accept a canonical audited feedback revision
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HumanFeedback'
+      responses:
+        '201':
+          description: Accepted; archive queued
+        '200':
+          description: Same idempotency key and same payload; previous ACK returned
+        '404':
+          description: Session not found
+        '409':
+          description: Idempotency/revision/media-generation conflict
+        '422':
+          description: Contract/hash/timecode/checklist validation failed
+  /integration/v1/human-feedback/{feedback_id}:
+    get:
+      parameters:
+      - in: path
+        name: feedback_id
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Feedback status
+        '404':
+          description: Feedback not found
+  /integration/v1/human-feedback/{feedback_id}/trace:
+    get:
+      parameters:
+      - in: path
+        name: feedback_id
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Real archive/dataset/training/model/evaluation/promotion trace
+            when available
+        '404':
+          description: Feedback not found
+  /integration/v1/datasets:
+    get:
+      summary: List dataset metadata/artifact status
+      responses:
+        '200':
+          description: Dataset list
+  /integration/v1/datasets/{dataset_version}:
+    get:
+      parameters:
+      - in: path
+        name: dataset_version
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Dataset metadata/artifact status
+        '404':
+          description: Dataset not found
+  /integration/v1/datasets/build-next:
+    post:
+      summary: Build a versioned dataset manifest from approved, archived feedback
+        only
+      responses:
+        '201':
+          description: Dataset artifact created
+        '409':
+          description: No approved archived samples or dataset already exists
+  /integration/v1/training-jobs:
+    get:
+      summary: List training job metadata and verified artifact status
+      responses:
+        '200':
+          description: Training job list
+    post:
+      summary: Queue a training job for a verified dataset artifact
+      responses:
+        '201':
+          description: Job queued
+        '409':
+          description: Dataset artifact is not ready / job exists
+  /integration/v1/training-jobs/{training_job_id}/start:
+    post:
+      responses:
+        '200':
+          description: Job marked running
+        '409':
+          description: Invalid job state
+  /integration/v1/training-jobs/{training_job_id}/complete:
+    post:
+      summary: Complete only when real model and metrics files exist on the AI host
+      responses:
+        '200':
+          description: Real artifacts checksummed and linked
+        '422':
+          description: Required artifact files missing
+  /integration/v1/models:
+    get:
+      summary: List model candidates and evaluation status
+      responses:
+        '200':
+          description: Model list
+    post:
+      summary: Metadata-only model creation is disabled
+      responses:
+        '409':
+          description: Complete a real training job instead
+  /integration/v1/models/{model_version}/evaluate:
+    post:
+      summary: Attach a real evaluation artifact and checksum
+      responses:
+        '200':
+          description: Evaluation recorded
+        '422':
+          description: Real evaluation artifact required
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    HumanFeedback:
+      type: object
+      required:
+      - schema_version
+      - feedback_id
+      - session_id
+      - review_id
+      - review_revision
+      - human_classification
+      - ai_classification
+      - disagreement
+      - checklist_version
+      - checklist_results
+      - evidence_segments
+      - training_use
+      - payload_sha256
+      - media_generation_id
+      properties:
+        schema_version:
+          type: string
+          minLength: 1
+        feedback_id:
+          type: string
+          minLength: 1
+        session_id:
+          type: string
+          minLength: 1
+        review_id:
+          type: string
+          minLength: 1
+        review_revision:
+          type: integer
+          minimum: 1
+        revision:
+          type: integer
+          minimum: 1
+        supersedes_feedback_id:
+          type: string
+          nullable: true
+        human_classification:
+          type: string
+          enum:
+          - no_wash
+          - routine
+          - surgical
+        ai_classification:
+          type: string
+          nullable: true
+          enum:
+          - no_wash
+          - routine
+          - surgical
+          - unclassified
+        disagreement:
+          type: boolean
+        checklist_version:
+          type: string
+          minLength: 1
+        checklist_results:
+          type: array
+          items:
+            type: object
+            required:
+            - criterion_id
+            - result
+            - note
+            properties:
+              criterion_id:
+                type: string
+              result:
+                type: string
+                enum:
+                - pass
+                - fail
+                - not_applicable
+              note:
+                type: string
+        evidence_segments:
+          type: array
+          items:
+            type: object
+            required:
+            - criterion_id
+            - start_sec
+            - end_sec
+            - conclusion
+            - note
+            properties:
+              criterion_id:
+                type: string
+              start_sec:
+                type: number
+                minimum: 0
+              end_sec:
+                type: number
+                minimum: 0
+              conclusion:
+                type: string
+              note:
+                type: string
+        media_generation_id:
+          type: string
+          minLength: 1
+        media_source_sha256:
+          type: string
+          nullable: true
+          pattern: ^[0-9a-fA-F]{64}$
+        training_use:
+          type: boolean
+          default: false
+        payload_sha256:
+          type: string
+          pattern: ^[0-9a-fA-F]{64}$

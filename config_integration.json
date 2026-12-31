@@ -1,0 +1,15 @@
+{
+  "ai_backend_url": "http://127.0.0.1:5000",
+  "listen_host": "0.0.0.0",
+  "listen_port": 5002,
+  "connect_timeout_sec": 5,
+  "read_timeout_sec": 60,
+  "verify_tls": false,
+  "ai_service_username": "",
+  "ai_service_password": "",
+  "integration_service_token": "",
+  "media_probe_enabled": true,
+  "media_probe_timeout_sec": 8,
+  "snapshot_ttl_sec": 15,
+  "mirror_feedback_to_ai_audit": true
+}

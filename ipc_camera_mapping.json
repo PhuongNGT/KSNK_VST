@@ -1,0 +1,14 @@
+{
+  "schema_version": "ipc-camera-map/1",
+  "instructions": "Operator must enter real IPC camera_uid and verify camera source and recorder-to-AI clock before setting both flags true. Do not map by display name alone.",
+  "mappings": [
+    {"ipc_camera_uid": "", "ai_camera_id": "dsa_l6", "verified": false, "clock_verified": false},
+    {"ipc_camera_uid": "", "ai_camera_id": "pttn_l6", "verified": false, "clock_verified": false},
+    {"ipc_camera_uid": "", "ai_camera_id": "gmhs_1_2", "verified": false, "clock_verified": false},
+    {"ipc_camera_uid": "", "ai_camera_id": "gmhs_3_6", "verified": false, "clock_verified": false},
+    {"ipc_camera_uid": "", "ai_camera_id": "gmhs_7_10", "verified": false, "clock_verified": false},
+    {"ipc_camera_uid": "", "ai_camera_id": "gmhs_11_14", "verified": false, "clock_verified": false},
+    {"ipc_camera_uid": "", "ai_camera_id": "cam9", "verified": false, "clock_verified": false},
+    {"ipc_camera_uid": "", "ai_camera_id": "pm15", "verified": false, "clock_verified": false}
+  ]
+}

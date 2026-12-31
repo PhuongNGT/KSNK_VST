@@ -1,0 +1,159 @@
+name: Transfer selected research assets
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ksnk-research-assets-transfer
+  cancel-in-progress: false
+jobs:
+  transfer:
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3]
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install file validation tools (no model execution)
+        run: python3 -m pip install gdown==5.2.0 PyYAML==6.0.2 Pillow==11.3.0 onnx==1.17.0
+      - name: Transfer selected Drive files, validate, and publish per group
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import ast, csv, hashlib, ipaddress, json, os, pathlib, pickletools, re, subprocess, tempfile, zipfile
+          import yaml
+          from PIL import Image
+          import onnx
+          repo = os.environ['GITHUB_REPOSITORY']
+          shard = int(os.environ['SHARD'])
+          manifest = json.loads(pathlib.Path('.github/research-assets.json').read_text())
+          groups = list(manifest['groups'].items())
+          release = 'public-import-20261231'
+          any_incomplete = False
+          def sha(p):
+              h=hashlib.sha256()
+              with p.open('rb') as f:
+                  for b in iter(lambda:f.read(1024*1024), b''): h.update(b)
+              return h.hexdigest()
+          def sensitive(s):
+              if re.search(r'(?i)(password|passwd|api[_-]?key|client[_-]?secret|access[_-]?token|rtsp://|(?:[A-Za-z]:[\\/]|/)(?:Users|home)[\\/])',s): return True
+              if re.search(r'[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}',s): return True
+              for m in re.finditer(r'(?<!\d)(?:\d{1,3}\.){3}\d{1,3}(?!\d)',s):
+                  try:
+                      ip=ipaddress.ip_address(m.group())
+                      if ip.is_private and not ip.is_loopback and not ip.is_unspecified: return True
+                  except ValueError: pass
+              return False
+          def sanitize_yaml(obj):
+              if isinstance(obj,dict):
+                  return {k:('NHAP_THONG_TIN' if re.search(r'(?i)password|secret|token|api.?key',str(k)) and v is not None else sanitize_yaml(v)) for k,v in obj.items()}
+              if isinstance(obj,list): return [sanitize_yaml(v) for v in obj]
+              if isinstance(obj,str) and (sensitive(obj) or re.search(r'(^[A-Za-z]:[\\/]|^/(?:home|mnt|data|workspace|Users)/|^\\\\)',obj)): return 'NHAP_THONG_TIN'
+              return obj
+          def validate(path,kind):
+              if not path.is_file() or path.stat().st_size == 0: raise ValueError('empty_or_missing')
+              if kind=='checkpoint':
+                  if not zipfile.is_zipfile(path): raise ValueError('checkpoint_not_a_reviewable_zip')
+                  with zipfile.ZipFile(path) as z:
+                      pickles=[i for i in z.infolist() if i.filename.endswith('/data.pkl') or i.filename=='data.pkl']
+                      if not pickles: raise ValueError('checkpoint_metadata_missing')
+                      for i in pickles:
+                          if i.file_size>20*1024*1024: raise ValueError('metadata_too_large')
+                          for _,v,_ in pickletools.genops(z.read(i)):
+                              if isinstance(v,str) and sensitive(v): raise ValueError('possible_sensitive_checkpoint_metadata')
+              elif kind=='csv':
+                  if path.stat().st_size>2*1024*1024: raise ValueError('unexpected_csv_size')
+                  with path.open(encoding='utf-8-sig',newline='') as f:
+                      rows=csv.reader(f); header=next(rows)
+                      if not header or any(sensitive(x) or not re.fullmatch(r'[A-Za-z0-9_ /().%+\-]+',x.strip()) for x in header): raise ValueError('non_metric_header')
+                      for row in rows:
+                          if not row: continue
+                          if len(row)!=len(header): raise ValueError('non_metric_row')
+                          for v in row: float(v.strip())
+              elif kind=='yaml':
+                  if path.stat().st_size>128*1024: raise ValueError('unexpected_config_size')
+                  obj=yaml.safe_load(path.read_text(encoding='utf-8-sig'))
+                  if not isinstance(obj,dict): raise ValueError('unexpected_config_shape')
+                  cleaned=sanitize_yaml(obj)
+                  if cleaned!=obj: path.write_text(yaml.safe_dump(cleaned,sort_keys=False,allow_unicode=True),encoding='utf-8')
+              elif kind=='chart':
+                  if not re.fullmatch(r'(?:(?:Box|Pose|Mask)?(?:F1|P|PR|R)_curve|confusion_matrix(?:_normalized)?|results)\.png',path.name): raise ValueError('not_an_expected_plot')
+                  if path.stat().st_size>10*1024*1024: raise ValueError('unexpected_plot_size')
+                  with Image.open(path) as img:
+                      if img.format!='PNG' or not (100<=img.width<=10000 and 100<=img.height<=10000): raise ValueError('unexpected_plot_format')
+                      if img.getexif() or any(k not in {'dpi','Software','transparency','gamma','srgb','icc_profile','chromaticity'} for k in img.info): raise ValueError('unreviewed_image_metadata')
+                      if any(sensitive(str(v)) for k,v in img.info.items() if isinstance(v,str)): raise ValueError('possible_sensitive_plot_metadata')
+                      sample=img.convert('RGB'); sample.thumbnail((200,200))
+                      light=sum(1 for p in sample.getdata() if min(p)>=235)/max(1,sample.width*sample.height)
+                      if light<0.35: raise ValueError('plot_requires_manual_visual_review')
+              elif kind=='python-config':
+                  if path.stat().st_size>256*1024: raise ValueError('unexpected_config_size')
+                  t=ast.parse(path.read_text(encoding='utf-8-sig'))
+                  if any(isinstance(n,ast.Constant) and isinstance(n.value,str) and sensitive(n.value) for n in ast.walk(t)): raise ValueError('possible_sensitive_config')
+              elif kind=='onnx':
+                  model=onnx.load(str(path),load_external_data=False)
+                  if any(x.external_data for x in model.graph.initializer): raise ValueError('external_weights_not_reviewed')
+                  strings=[model.doc_string,model.producer_name,model.graph.doc_string]+[x.value for x in model.metadata_props]
+                  if any(sensitive(x) for x in strings): raise ValueError('possible_sensitive_onnx_metadata')
+              else: raise ValueError('unapproved_file_type')
+          def safe_path(name):
+              p=pathlib.PurePosixPath(name)
+              if p.is_absolute() or p.parts[0]!='runs' or '..' in p.parts or '\\' in name: raise ValueError('unsafe_path')
+              return p
+          for idx,(group,items) in enumerate(groups):
+              if idx%4!=shard: continue
+              assert re.fullmatch(r'[A-Za-z0-9_-]+',group)
+              report=[]
+              good=[]
+              with tempfile.TemporaryDirectory(prefix='ksnk-research-') as td:
+                  root=pathlib.Path(td)
+                  failures=0
+                  for item in items:
+                      name=item['path']; rec={'path':name,'kind':item['kind']}
+                      try:
+                          rel=safe_path(name)
+                          assert re.fullmatch(r'[A-Za-z0-9_-]+',item['id'])
+                          out=root/'files'/rel; out.parent.mkdir(parents=True,exist_ok=True)
+                          if failures>=3: raise RuntimeError('previous_downloads_failed')
+                          url='https://drive.google.com/uc?id='+item['id']
+                          try:
+                              subprocess.run(['python3','-m','gdown',url,'--output',str(out),'--quiet'],check=True,timeout=300,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+                          except (subprocess.SubprocessError,OSError):
+                              failures+=1; raise RuntimeError('drive_download_failed_or_timed_out')
+                          failures=0
+                          before=sha(out); validate(out,item['kind']); after=sha(out)
+                          rec.update(status='published',sha256=after,original_sha256=before,bytes=out.stat().st_size,sanitized=before!=after)
+                          good.append((out,name))
+                      except Exception as e:
+                          reason=str(e) if isinstance(e,(ValueError,RuntimeError)) and re.fullmatch(r'[a-z_]+',str(e)) else type(e).__name__
+                          rec.update(status='held_or_failed',reason=reason); any_incomplete=True
+                      report.append(rec)
+                  # Original paths preserved, split by size below GitHub's 2 GiB asset limit.
+                  chunks=[]; chunk=[]; size=0
+                  for path,name in good:
+                      n=path.stat().st_size
+                      if n>1700*1024*1024:
+                          for r in report:
+                              if r['path']==name: r.update(status='held_or_failed',reason='asset_too_large')
+                          any_incomplete=True; continue
+                      if chunk and size+n>1700*1024*1024: chunks.append(chunk); chunk=[]; size=0
+                      chunk.append((path,name)); size+=n
+                  if chunk: chunks.append(chunk)
+                  if not chunks: chunks=[[]]
+                  for i,chunk in enumerate(chunks,1):
+                      asset=root/f'KSNK_research_{group}_{os.environ["GITHUB_RUN_ID"]}_part{i}.zip'
+                      with zipfile.ZipFile(asset,'w',zipfile.ZIP_STORED,allowZip64=True) as z:
+                          for path,name in chunk: z.write(path,name)
+                          z.writestr(f'transfer_reports/{group}.json',json.dumps({'group':group,'review':'static file-type/metadata validation; not full security audit or visual anonymization','files':report},ensure_ascii=False,indent=2))
+                      subprocess.run(['gh','release','upload',release,str(asset),'--repo',repo],check=True,timeout=900)
+                      print(group,'part',i,'sha256',sha(asset),'bytes',asset.stat().st_size,flush=True)
+                      asset.unlink()
+                  print(group,'published',sum(r['status']=='published' for r in report),'held_or_failed',sum(r['status']!='published' for r in report),flush=True)
+          if any_incomplete: raise SystemExit('One or more files were held or failed; review per-group reports in Releases.')
+          PY

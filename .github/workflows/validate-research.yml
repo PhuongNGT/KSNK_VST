@@ -1,0 +1,38 @@
+name: Validate research source
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate tracked Python and JSON without executing app
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import ast, json, pathlib, subprocess
+          files = subprocess.check_output(['git','ls-files','-z']).decode().split('\0')
+          checked = {'python': 0, 'json': 0}
+          errors = []
+          for name in files:
+              if not name: continue
+              p = pathlib.Path(name)
+              try:
+                  if p.suffix == '.py':
+                      ast.parse(p.read_text(encoding='utf-8-sig'), filename=name)
+                      checked['python'] += 1
+                  elif p.suffix == '.json':
+                      json.loads(p.read_text(encoding='utf-8-sig'))
+                      checked['json'] += 1
+              except (SyntaxError, ValueError, UnicodeError) as exc:
+                  errors.append((name, type(exc).__name__, getattr(exc, 'lineno', None)))
+          print('Checked:', checked)
+          for err in errors: print('Invalid:', err)
+          raise SystemExit(1 if errors else 0)
+          PY

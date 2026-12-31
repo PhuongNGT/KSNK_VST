@@ -20,8 +20,11 @@ jobs:
       SHARD: ${{ matrix.shard }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
       - name: Install file validation tools (no model execution)
-        run: python3 -m pip install gdown==5.2.0 PyYAML==6.0.2 Pillow==11.3.0 onnx==1.17.0
+        run: python3 -m pip install --only-binary=:all: gdown==5.2.0 PyYAML==6.0.2 Pillow==11.3.0 onnx==1.17.0 numpy==1.26.4 protobuf==5.29.5
       - name: Transfer selected Drive files, validate, and publish per group
         shell: bash
         run: |

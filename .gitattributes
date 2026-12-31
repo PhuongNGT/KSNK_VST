@@ -1,1 +1,11 @@
 models/rtmpose_wholebody_l/dw-ll_ucoco_384.onnx filter=lfs diff=lfs merge=lfs -text
+runs/yolov8m_handwash/weights/epoch0.pt filter=lfs diff=lfs merge=lfs -text
+runs/yolov8m_handwash/weights/epoch10.pt filter=lfs diff=lfs merge=lfs -text
+runs/yolov8m_handwash/weights/epoch20.pt filter=lfs diff=lfs merge=lfs -text
+runs/yolov8m_handwash/weights/epoch30.pt filter=lfs diff=lfs merge=lfs -text
+runs/yolov8m_handwash/weights/epoch40.pt filter=lfs diff=lfs merge=lfs -text
+runs/yolov8m_handwash/weights/epoch50.pt filter=lfs diff=lfs merge=lfs -text
+runs/yolov8m_handwash/weights/epoch60.pt filter=lfs diff=lfs merge=lfs -text
+runs/yolov8m_handwash/weights/epoch70.pt filter=lfs diff=lfs merge=lfs -text
+runs/yolov8m_handwash/weights/epoch80.pt filter=lfs diff=lfs merge=lfs -text
+runs/yolov8m_handwash/weights/epoch90.pt filter=lfs diff=lfs merge=lfs -text

@@ -1,13 +1,11 @@
 {
   "expected_public_original_files": 390,
-  "github_matching_original_paths": 365,
+  "github_matching_original_paths": 367,
   "github_missing_original_paths": [
     "runs/detect/handwash_model/weights/best.pt",
     "runs/detect/handwash_model/weights/last.pt",
     "runs/rtmpose/rtmpose-l_simcc-coco-wholebody_256x192.pth",
     "runs/yolo11n.pt",
-    "runs/yolov8m_hand/weights/best.pt",
-    "runs/yolov8m_hand/weights/last.pt",
     "runs/yolov8n_arm_pose/weights/best.pt",
     "runs/yolov8n_arm_pose/weights/last.pt",
     "runs/yolov8n_hand/weights/best.pt",
@@ -28,12 +26,12 @@
     "runs/yolov8s_hand/weights/best.pt",
     "runs/yolov8s_hand/weights/last.pt"
   ],
-  "github_tracked_files_including_added_docs": 385,
+  "github_tracked_files_including_added_docs": 387,
   "source": "Google Drive, reviewed research folders in original relative paths",
   "expected_missing_assets": 308,
   "processed": 308,
-  "verified_tracked": 283,
-  "held_or_failed": 25,
+  "verified_tracked": 285,
+  "held_or_failed": 23,
   "remaining_unprocessed": 0,
   "new_and_existing_manifest_lfs_bytes": 1785688834,
   "review": "Static format and metadata checks; images declared authorized by owner; no model execution or visual identification guarantee. Runtime DBs, credentials, camera footage, caches, Thumbs.db are excluded.",
@@ -123,14 +121,24 @@
     {
       "path": "runs/yolov8m_hand/weights/best.pt",
       "kind": "checkpoint",
-      "status": "held_or_failed",
-      "reason": "possible_sensitive_checkpoint_metadata"
+      "metadata_fields_removed_or_redacted": 1,
+      "sha256": "1c841efd8fe39c476c6f3d4637ed8c75f896862aa36c9dc161f3b30bf0f6f574",
+      "original_sha256": "45822679ef67686970f9374cd695d07e07b9b29d020036803f4e836fdf6e7bdd",
+      "bytes": 52020063,
+      "sanitized": true,
+      "status": "verified_tracked",
+      "lfs": false
     },
     {
       "path": "runs/yolov8m_hand/weights/last.pt",
       "kind": "checkpoint",
-      "status": "held_or_failed",
-      "reason": "possible_sensitive_checkpoint_metadata"
+      "metadata_fields_removed_or_redacted": 1,
+      "sha256": "b189527c6e6eae79d7eead1e750ab39b47ec965e0b4bd43d75291f5a6a1e0b89",
+      "original_sha256": "db8743945cf931e32c83abbc58bb58e88a3f542ff2747fcc7dcb6a6c11b3f904",
+      "bytes": 52020063,
+      "sanitized": true,
+      "status": "verified_tracked",
+      "lfs": false
     },
     {
       "path": "runs/yolov8m_hand/args.yaml",

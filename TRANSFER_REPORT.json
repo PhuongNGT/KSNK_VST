@@ -1,15 +1,13 @@
 {
   "expected_public_original_files": 390,
-  "github_matching_original_paths": 389,
-  "github_missing_original_paths": [
-    "runs/yolo11n.pt"
-  ],
-  "github_tracked_files_including_added_docs": 409,
+  "github_matching_original_paths": 390,
+  "github_missing_original_paths": [],
+  "github_tracked_files_including_added_docs": 410,
   "source": "Google Drive, reviewed research folders in original relative paths",
   "expected_missing_assets": 308,
   "processed": 308,
-  "verified_tracked": 307,
-  "held_or_failed": 1,
+  "verified_tracked": 308,
+  "held_or_failed": 0,
   "remaining_unprocessed": 0,
   "new_and_existing_manifest_lfs_bytes": 1919899950,
   "review": "Static format and metadata checks; images declared authorized by owner; no model execution or visual identification guarantee. Runtime DBs, credentials, camera footage, caches, Thumbs.db are excluded.",
@@ -3112,8 +3110,13 @@
     {
       "path": "runs/yolo11n.pt",
       "kind": "checkpoint",
-      "status": "held_or_failed",
-      "reason": "CalledProcessError"
+      "metadata_fields_removed_or_redacted": 2,
+      "sha256": "26ac3648bb335f640381f12f8babc83e5ed8a16066ec37d2b7c18f6973700c70",
+      "original_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+      "bytes": 5575113,
+      "sanitized": true,
+      "status": "verified_tracked",
+      "lfs": false
     }
   ]
 }

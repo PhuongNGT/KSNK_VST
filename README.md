@@ -1,6 +1,5 @@
 # KSNK_VST – Nghiên cứu vệ sinh tay
 
-Hệ thống nghiên cứu phân tích hình ảnh/video nhằm hỗ trợ nhận diện hoạt động vệ sinh tay, theo dõi phiên theo camera và cung cấp dữ liệu minh chứng phục vụ đánh giá KSNK. Bản công khai từ Google Drive của chủ dự án (31/12/2026) là snapshot nghiên cứu, chưa nghiệm thu production.
 
 ## Pipeline
 

@@ -1,10 +1,10 @@
 {
   "source": "Google Drive, reviewed research folders in original relative paths",
   "expected_missing_assets": 308,
-  "processed": 260,
-  "verified_tracked": 235,
+  "processed": 265,
+  "verified_tracked": 240,
   "held_or_failed": 25,
-  "remaining_unprocessed": 48,
+  "remaining_unprocessed": 43,
   "new_and_existing_manifest_lfs_bytes": 1556980256,
   "review": "Static format and metadata checks; images declared authorized by owner; no model execution or visual identification guarantee. Runtime DBs, credentials, camera footage, caches, Thumbs.db are excluded.",
   "files": [
@@ -2504,6 +2504,56 @@
       "sha256": "67af7dccea504b81dff8a7ef2ec2bb5f74fa514830a8a5196bc39838f1b711a5",
       "original_sha256": "67af7dccea504b81dff8a7ef2ec2bb5f74fa514830a8a5196bc39838f1b711a5",
       "bytes": 425692,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8s_steps/args.yaml",
+      "kind": "yaml",
+      "sha256": "4a6b640bd64c01428166b3ed731de2f3ef73daf6bc85fab69cd9eb50b908eb85",
+      "original_sha256": "c9a97746ca906c3e0502bafcffdb66b6ceefcd5ab844342b7da7b516ae34e10e",
+      "bytes": 1547,
+      "sanitized": true,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8s_steps/labels.jpg",
+      "kind": "image",
+      "sha256": "97b05e33d43a3ec56a28ad77197f060e7e42acfdc2392131a0fd9d63655fa023",
+      "original_sha256": "97b05e33d43a3ec56a28ad77197f060e7e42acfdc2392131a0fd9d63655fa023",
+      "bytes": 115783,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8s_steps/train_batch0.jpg",
+      "kind": "image",
+      "sha256": "10a606bc1f5dae389e10e4e6e368609f97044737b0d5906370297d15b4c74ac1",
+      "original_sha256": "10a606bc1f5dae389e10e4e6e368609f97044737b0d5906370297d15b4c74ac1",
+      "bytes": 466970,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8s_steps/train_batch1.jpg",
+      "kind": "image",
+      "sha256": "aea59dad0d7f1740dd55021c1e9ba01b836495030e24f7ce09cfc6521ffc7f9f",
+      "original_sha256": "aea59dad0d7f1740dd55021c1e9ba01b836495030e24f7ce09cfc6521ffc7f9f",
+      "bytes": 427730,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8s_steps/train_batch2.jpg",
+      "kind": "image",
+      "sha256": "96ecebe6eb303e2550b255bfbda27a95b92b022b5fcdd1b6265554cd7f1714e2",
+      "original_sha256": "96ecebe6eb303e2550b255bfbda27a95b92b022b5fcdd1b6265554cd7f1714e2",
+      "bytes": 429072,
       "sanitized": false,
       "status": "verified_tracked",
       "lfs": false

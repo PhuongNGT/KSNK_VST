@@ -23,7 +23,7 @@ def find_cameras_in_subnet(subnet):
     return cameras
 
 # Thử các subnet phổ biến
-subnets = ['192.0.2.8/24', '192.0.2.9/24', '192.0.2.10/24']
+subnets = ['192.0.2.2/24', '192.0.2.17/24', '192.0.2.1/24']
 
 for subnet in subnets:
     cameras = find_cameras_in_subnet(subnet)

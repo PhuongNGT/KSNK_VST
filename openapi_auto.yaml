@@ -8,7 +8,7 @@ info:
     mình mỗi 7 ngày theo prepare/commit; rotate client A không ảnh hưởng client B. Các
     endpoint nghiệp vụ vẫn giữ nguyên Sessions/Media/Feedback contract.
 servers:
-- url: http://192.0.2.17:5002
+- url: http://192.0.2.16:5002
 security:
 - bearerAuth: []
 components:

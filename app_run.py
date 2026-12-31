@@ -1405,27 +1405,27 @@ V96_CHANNEL_TITLES_IT = {
 
 CAMERAS = {
     "gmhs_1_2": (
-        "rtsp://admin:@192.0.2.11:554/"
+        "rtsp://admin:@192.0.2.5:554/"
         "user=admin&password=&channel=27&stream=0.sdp"
     ),
     "gmhs_3_6": (
-        "rtsp://admin:@192.0.2.11:554/"
+        "rtsp://admin:@192.0.2.5:554/"
         "user=admin&password=&channel=28&stream=0.sdp"
     ),
     "gmhs_7_10": (
-        "rtsp://admin:@192.0.2.11:554/"
+        "rtsp://admin:@192.0.2.5:554/"
         "user=admin&password=&channel=26&stream=0.sdp"
     ),
     "gmhs_11_14": (
-        "rtsp://admin:@192.0.2.11:554/"
+        "rtsp://admin:@192.0.2.5:554/"
         "user=admin&password=&channel=29&stream=0.sdp"
     ),
     "pm15": (
-        "rtsp://admin:@192.0.2.11:554/"
+        "rtsp://admin:@192.0.2.5:554/"
         "user=admin&password=&channel=12&stream=0.sdp"
     ),
     "cam9": (
-        "rtsp://CONFIGURE_USERNAME:CONFIGURE_PASSWORD@192.0.2.12:554/"
+        "rtsp://CONFIGURE_USERNAME:CONFIGURE_PASSWORD@192.0.2.15:554/"
         "cam/realmonitor?channel=29&subtype=1"
     ),
 }
@@ -1433,16 +1433,16 @@ CAMERAS = {
 # ADD2CAM: PTTN uses the SAME .40 recorder credentials via _v96_nvr_creds.
 # This is the documented live URL, not proof that live decode is available.
 CAMERAS["pttn_l6"] = (
-    "rtsp://192.0.2.11:554/user="
-   __CONFIGURE_SECRET__"V96_VST_01_USER", "admin"), safe="")
-    + "&password="__CONFIGURE_SECRET__"V96_VST_01_PASSWORD", ""), safe="")
+    "rtsp://192.0.2.5:554/user="
+    + quote(os.environ.get("V96_VST_01_USER", "admin"), safe="")
+    + "&password=" + quote(os.environ.get("V96_VST_01_PASSWORD", ""), safe="")
     + "&channel=15&stream=0.sdp"
 )
 # DSA L6 direct physical-camera RTSP (.68) is a SEPARATE live path confirmed by the operator.
 # Canonical historical/archive source remains recorder .190:34567 / UI CH4 (API CH3).
 # IT handoff explicitly does NOT certify live/archive clock alignment; exact seek stays disabled.
 CAMERAS["dsa_l6"] = (
-    "rtsp://admin@192.0.2.1:554/"
+    "rtsp://admin@192.0.2.6:554/"
     "user=admin_password=_channel=1_stream=0.sdp?real_stream"
 )
 
@@ -1451,16 +1451,16 @@ CAMERAS["dsa_l6"] = (
 V96_CAMERA_SOURCE_REGISTRY = {
     "gmhs_1_2": {
         "camera_uid":"vst-01/ch27", "recorder_id":"vst-01",
-        "recorder_host":"192.0.2.11", "recorder_port":34567, "device_protocol":"sofia_dvrip", "rtsp_port":554,
+        "recorder_host":"192.0.2.5", "recorder_port":34567, "device_protocol":"sofia_dvrip", "rtsp_port":554,
         "recorder_channel_ui":27, "recorder_channel_api":26,
-        "physical_camera_host":"192.0.2.3",
+        "physical_camera_host":"192.0.2.9",
         "aliases":["cam3"], "mapping_version":"it-source-20260911-r1",
         "mapping_status":"reported_by_it", "source_kind":"nvr_recording", "verification_ref":"NGUON-CAMERA-DOI-CHIEU-IT.md#PM12",
         "capabilities":{"live":"supported","playback":"supported","seek":"unknown"}
     },
     "gmhs_3_6": {
         "camera_uid":"vst-01/ch28", "recorder_id":"vst-01",
-        "recorder_host":"192.0.2.11", "recorder_port":34567, "device_protocol":"sofia_dvrip", "rtsp_port":554,
+        "recorder_host":"192.0.2.5", "recorder_port":34567, "device_protocol":"sofia_dvrip", "rtsp_port":554,
         "recorder_channel_ui":28, "recorder_channel_api":27,
         "physical_camera_host":"192.0.2.4",
         "aliases":["cam4"], "mapping_version":"it-source-20260911-r1",
@@ -1469,25 +1469,25 @@ V96_CAMERA_SOURCE_REGISTRY = {
     },
     "gmhs_7_10": {
         "camera_uid":"vst-01/ch26", "recorder_id":"vst-01",
-        "recorder_host":"192.0.2.11", "recorder_port":34567, "device_protocol":"sofia_dvrip", "rtsp_port":554,
+        "recorder_host":"192.0.2.5", "recorder_port":34567, "device_protocol":"sofia_dvrip", "rtsp_port":554,
         "recorder_channel_ui":26, "recorder_channel_api":25,
-        "physical_camera_host":"192.0.2.6",
+        "physical_camera_host":"192.0.2.8",
         "aliases":["cam6"], "mapping_version":"it-source-20260911-r1",
         "mapping_status":"reported_by_it", "source_kind":"nvr_recording", "verification_ref":"NGUON-CAMERA-DOI-CHIEU-IT.md#PM710",
         "capabilities":{"live":"supported","playback":"supported","seek":"unknown"}
     },
     "gmhs_11_14": {
         "camera_uid":"vst-01/ch29", "recorder_id":"vst-01",
-        "recorder_host":"192.0.2.11", "recorder_port":34567, "device_protocol":"sofia_dvrip", "rtsp_port":554,
+        "recorder_host":"192.0.2.5", "recorder_port":34567, "device_protocol":"sofia_dvrip", "rtsp_port":554,
         "recorder_channel_ui":29, "recorder_channel_api":28,
-        "physical_camera_host":"192.0.2.13",
+        "physical_camera_host":"192.0.2.10",
         "aliases":["cam8"], "mapping_version":"it-source-20260911-r1",
         "mapping_status":"reported_by_it", "source_kind":"nvr_recording", "verification_ref":"NGUON-CAMERA-DOI-CHIEU-IT.md#PM1114",
         "capabilities":{"live":"supported","playback":"supported","seek":"unknown"}
     },
     "pm15": {
         "camera_uid":"vst-01/ch12", "recorder_id":"vst-01",
-        "recorder_host":"192.0.2.11", "recorder_port":34567, "device_protocol":"sofia_dvrip", "rtsp_port":554,
+        "recorder_host":"192.0.2.5", "recorder_port":34567, "device_protocol":"sofia_dvrip", "rtsp_port":554,
         "recorder_channel_ui":12, "recorder_channel_api":11,
         "physical_camera_host":"192.0.2.14",
         "aliases":["cam10"], "mapping_version":"it-source-20260911-r1",
@@ -1496,9 +1496,9 @@ V96_CAMERA_SOURCE_REGISTRY = {
     },
     "cam9": {
         "camera_uid":"ps-01/ch29", "recorder_id":"ps-01",
-        "recorder_host":"192.0.2.12", "recorder_port":37777, "device_protocol":"dahua_native", "rtsp_port":554, "http_port":80,
+        "recorder_host":"192.0.2.15", "recorder_port":37777, "device_protocol":"dahua_native", "rtsp_port":554, "http_port":80,
         "recorder_channel_ui":29, "recorder_channel_api":28,
-        "physical_camera_host":"192.0.2.15",
+        "physical_camera_host":"192.0.2.13",
         "aliases":["cam9"], "mapping_version":"it-source-20260911-r1",
         "mapping_status":"reported_by_it_pending_physical_input_reverification", "source_kind":"nvr_recording",
         "verification_ref":"NGUON-CAMERA-DOI-CHIEU-IT.md#PS-L4B",
@@ -1513,10 +1513,10 @@ V96_CAMERA_SOURCE_REGISTRY = {
 V96_CAMERA_SOURCE_REGISTRY.update({
     "pttn_l6": {
         "camera_uid": "vst-01/ch15", "recorder_id": "vst-01",
-        "recorder_host": "192.0.2.11", "recorder_port": 34567,
+        "recorder_host": "192.0.2.5", "recorder_port": 34567,
         "device_protocol": "sofia_dvrip", "rtsp_port": 554,
         "recorder_channel_ui": 15, "recorder_channel_api": 14,
-        "physical_camera_host": "192.0.2.2", "aliases": [],
+        "physical_camera_host": "192.0.2.11", "aliases": [],
         "mapping_version": "it-source-20260911-add2cam",
         "mapping_status": "reported_by_it", "source_kind": "nvr_recording",
         "verification_ref": "NGUON-CAMERA-DOI-CHIEU-IT.md#PTTN-L6",
@@ -1524,17 +1524,17 @@ V96_CAMERA_SOURCE_REGISTRY.update({
     },
     "dsa_l6": {
         "camera_uid": "vst1-01/ch4", "recorder_id": "vst1-01",
-        "recorder_host": "192.0.2.16", "recorder_port": 34567,
+        "recorder_host": "192.0.2.3", "recorder_port": 34567,
         "device_protocol": "sofia_dvrip", "rtsp_port": 554,
         "recorder_channel_ui": 4, "recorder_channel_api": 3,
-        "physical_camera_host": "192.0.2.1", "aliases": [],
+        "physical_camera_host": "192.0.2.6", "aliases": [],
         "mapping_version": "it-source-20260911-dsa-r2",
         "mapping_status": "reported_by_it", "source_kind": "nvr_recording",
         "verification_ref": "NGUON-CAMERA-DOI-CHIEU-IT.md#DSA-L6",
         "archive_only": False,
-        "archive_source_host": "192.0.2.16", "archive_source_port": 34567,
+        "archive_source_host": "192.0.2.3", "archive_source_port": 34567,
         "live_source_kind": "direct_camera_rtsp",
-        "live_host": "192.0.2.1", "live_port": 554, "live_channel": 1,
+        "live_host": "192.0.2.6", "live_port": 554, "live_channel": 1,
         "live_archive_clock_alignment": "unverified",
         "live_archive_timing_equivalent": False,
         "live_verification_basis": "operator_confirmed_direct_camera_url; IT handoff does not certify timing alignment with recorder archive",
@@ -1545,14 +1545,14 @@ V96_CAMERA_SOURCE_REGISTRY.update({
 # 2026-09-13: IT handoff source facts used for source/provenance validation only.
 # This table never writes camera/recorder configuration. recorder channels are 1-based.
 V96_IT_SOURCE_FACTS = {
-    "gmhs_1_2": {"physical_camera_host":"192.0.2.3","recorder_host":"192.0.2.11","recorder_channel_ui":27,"verified_live_profile":"stream=0 H264 1920x1080 10fps"},
-    "gmhs_3_6": {"physical_camera_host":"192.0.2.4","recorder_host":"192.0.2.11","recorder_channel_ui":28,"verified_live_profile":"stream=0 H264 1920x1080 10fps"},
-    "gmhs_7_10": {"physical_camera_host":"192.0.2.6","recorder_host":"192.0.2.11","recorder_channel_ui":26,"verified_live_profile":"stream=0 H264 1920x1080 10fps"},
-    "gmhs_11_14": {"physical_camera_host":"192.0.2.13","recorder_host":"192.0.2.11","recorder_channel_ui":29,"verified_live_profile":"stream=0 H264 1920x1080 12fps"},
-    "pm15": {"physical_camera_host":"192.0.2.14","recorder_host":"192.0.2.11","recorder_channel_ui":12,"verified_live_profile":"stream=0 H264 1920x1080 25fps","coverage_pm16":"unverified"},
-    "pttn_l6": {"physical_camera_host":"192.0.2.2","recorder_host":"192.0.2.11","recorder_channel_ui":15,"verified_live_profile":"RTSP H264 response; dimensions unresolved; live not certified"},
-    "dsa_l6": {"physical_camera_host":"192.0.2.1","recorder_host":"192.0.2.16","recorder_channel_ui":4,"archive":"DVRIP:34567 verified query path","recorder_rtsp":"connection_refused","live_archive_clock_alignment":"unverified"},
-    "cam9": {"physical_camera_host":"192.0.2.15","recorder_host":"192.0.2.12","recorder_channel_ui":29,"web_live_profile":"subtype=1 HEVC/H265 704x576 25fps","physical_input_mapping_status":"not_reverified_in_this_handoff"},
+    "gmhs_1_2": {"physical_camera_host":"192.0.2.9","recorder_host":"192.0.2.5","recorder_channel_ui":27,"verified_live_profile":"stream=0 H264 1920x1080 10fps"},
+    "gmhs_3_6": {"physical_camera_host":"192.0.2.4","recorder_host":"192.0.2.5","recorder_channel_ui":28,"verified_live_profile":"stream=0 H264 1920x1080 10fps"},
+    "gmhs_7_10": {"physical_camera_host":"192.0.2.8","recorder_host":"192.0.2.5","recorder_channel_ui":26,"verified_live_profile":"stream=0 H264 1920x1080 10fps"},
+    "gmhs_11_14": {"physical_camera_host":"192.0.2.10","recorder_host":"192.0.2.5","recorder_channel_ui":29,"verified_live_profile":"stream=0 H264 1920x1080 12fps"},
+    "pm15": {"physical_camera_host":"192.0.2.14","recorder_host":"192.0.2.5","recorder_channel_ui":12,"verified_live_profile":"stream=0 H264 1920x1080 25fps","coverage_pm16":"unverified"},
+    "pttn_l6": {"physical_camera_host":"192.0.2.11","recorder_host":"192.0.2.5","recorder_channel_ui":15,"verified_live_profile":"RTSP H264 response; dimensions unresolved; live not certified"},
+    "dsa_l6": {"physical_camera_host":"192.0.2.6","recorder_host":"192.0.2.3","recorder_channel_ui":4,"archive":"DVRIP:34567 verified query path","recorder_rtsp":"connection_refused","live_archive_clock_alignment":"unverified"},
+    "cam9": {"physical_camera_host":"192.0.2.13","recorder_host":"192.0.2.15","recorder_channel_ui":29,"web_live_profile":"subtype=1 HEVC/H265 704x576 25fps","physical_input_mapping_status":"not_reverified_in_this_handoff"},
 }
 V96_IT_SOURCE_FACTS_REF = "NGUON-CAMERA-DOI-CHIEU-IT.md (2026-09-11)"
 
@@ -2121,7 +2121,7 @@ def _v93324_load_camera_registry(bootstrap: dict) -> dict:
                     # Only a documented .40/channel15 live source may override PTTN.
                     _purl = urlparse(str(merged.get("pttn_l6") or ""))
                     _pch = re.search(r"(?:[?&/])channel=(\d+)(?:[&/]|$)", str(merged.get("pttn_l6") or ""), re.I)
-                    if not (_purl.scheme.lower() == "rtsp" and _purl.hostname == "192.0.2.11"
+                    if not (_purl.scheme.lower() == "rtsp" and _purl.hostname == "192.0.2.5"
                             and _pch and int(_pch.group(1)) == 15):
                         merged["pttn_l6"] = bootstrap.get("pttn_l6", "")
                         print("⚠️ [ADD2CAM] Ignored mismatched PTTN live override; expected .40/channel15.", flush=True)
@@ -2130,7 +2130,7 @@ def _v93324_load_camera_registry(bootstrap: dict) -> dict:
                     _dsa = str(merged.get("dsa_l6") or "")
                     _durl = urlparse(_dsa)
                     _dch = re.search(r"(?:[?&/_])channel=(\d+)(?:[&/_]|$)", _dsa, re.I)
-                    if not (_durl.scheme.lower() == "rtsp" and _durl.hostname == "192.0.2.1"
+                    if not (_durl.scheme.lower() == "rtsp" and _durl.hostname == "192.0.2.6"
                             and _dch and int(_dch.group(1)) == 1):
                         merged["dsa_l6"] = bootstrap.get("dsa_l6", "")
                         print("⚠️ [ADD2CAM] Ignored mismatched DSA live override; expected .68/channel1.", flush=True)
@@ -2152,7 +2152,7 @@ def _v93328_hikvision_url(ip: str, password: str) -> str:
     from urllib.parse import quote
     pw = quote(str(password or ""), safe="")
     return (
-        f"rtsp://CONFIGURE_USERNAME:CONFIGURE_PASSWORD@{ip}:554/Streaming/Channels/101"
+        f"rtsp://admin:{pw}@{ip}:554/Streaming/Channels/101"
         f"?transportmode=unicast&profile=Profile_1"
     )
 
@@ -2160,7 +2160,7 @@ def _v93328_hikvision_url(ip: str, password: str) -> str:
 def _v93329_legacy_generic_url(ip: str, password: str) -> str:
     return (
         f"rtsp://admin@{ip}:554/"
-        f"user=admin_password=__CONFIGURE_SECRET___channel=1_stream=0.sdp?real_stream"
+        f"user=admin_password={password}_channel=1_stream=0.sdp?real_stream"
     )
 
 def _v93329_rtsp_candidates(cam_name: str, configured_url: str):
@@ -2168,7 +2168,7 @@ def _v93329_rtsp_candidates(cam_name: str, configured_url: str):
     if str(cam_name) == "cam9":
         vals.append(_v93329_legacy_generic_url(
             "192.0.2.4",
-            os.environ.get("CAM9_RTSP_PASSWORD", "__CONFIGURE_SECRET__")
+            os.environ.get("CAM9_RTSP_PASSWORD", '__CONFIGURE_SECRET__')
         ))
     out = []
     for v in vals:
@@ -2231,8 +2231,8 @@ CAMERA_DISPLAY_DEFAULTS = {
 
 KSNK_CAMERA_NOTE = (
     "KSNK: 8 nguồn, gồm PTTN L6 và DSA L6 riêng biệt. "
-    "DSA L6 live dùng RTSP trực tiếp camera 192.0.2.1/channel1; archive vẫn dùng DVRIP "
-    "192.0.2.16:34567/ch4 (API ch3). Live và archive được kiểm tra độc lập. "
+    "DSA L6 live dùng RTSP trực tiếp camera 192.0.2.6/channel1; archive vẫn dùng DVRIP "
+    "192.0.2.3:34567/ch4 (API ch3). Live và archive được kiểm tra độc lập. "
     "Một số clip có hình ảnh mờ/bể; cần kiểm tra kỹ trước khi trích hình để đối chiếu."
 )
 #======================
@@ -2322,8 +2322,8 @@ AUTH_USERS_FILE=os.path.join(ROI_DIR,"auth_users.json")
 AUTH_SECRET_FILE=os.path.join(ROI_DIR,"auth_secret.key")
 AUTH_LOCK=threading.Lock()
 ROLE_ADMIN="admin"; ROLE_GIAMSAT="giamsat"; VALID_ROLES={ROLE_ADMIN,ROLE_GIAMSAT}
-DEFAULT_ADMIN_PASSWORD=os.environ.get("APP_DEFAULT_ADMIN_PASSWORD","__CONFIGURE_SECRET__")
-DEFAULT_GIAMSAT_PASSWORD=os.environ.get("APP_DEFAULT_GIAMSAT_PASSWORD","__CONFIGURE_SECRET__")
+DEFAULT_ADMIN_PASSWORD=os.environ.get("APP_DEFAULT_ADMIN_PASSWORD",'__CONFIGURE_SECRET__')
+DEFAULT_GIAMSAT_PASSWORD=os.environ.get("APP_DEFAULT_GIAMSAT_PASSWORD",'__CONFIGURE_SECRET__')
 
 RETRAIN_DATASET_ARCHIVE_DIR = None  # V67.2.1: init sau khi BASE_DIR được khai báo
 RETRAIN_DATASET_ARCHIVE_LOCK=threading.Lock()
@@ -6183,7 +6183,7 @@ def _v96_parse_nvr_dt(v):
 def _v96_nvr_creds(rec):
     rid = str(rec.get('recorder_id') or '').upper().replace('-','_')
     user_key, password_key = f'V96_{rid}_USER', f'V96_{rid}_PASSWORD'
-    default_user, default_password = '__CONFIGURE_SECRET__', ''
+    default_user, default_password = 'admin', ''
     if rec.get('recorder_id') == 'vst1-01':
         # DSA recorder credential confirmed by operator: admin + blank password.
         # ENV/local secret can still override without changing recorder configuration.
@@ -36664,8 +36664,8 @@ def build_rtsp_url_from_ip(ip, username="admin", password="", channel="1", strea
     if ip.lower().startswith("rtsp://"):
         return ip
     return (
-        f"rtsp://CONFIGURE_USERNAME:CONFIGURE_PASSWORD@{ip}:554/"
-        f"user={username}_password=__CONFIGURE_SECRET___channel={channel}_stream={stream}.sdp?real_stream"
+        f"rtsp://{username}:{password}@{ip}:554/"
+        f"user={username}_password={password}_channel={channel}_stream={stream}.sdp?real_stream"
     )
 
 # ==============================
@@ -42403,7 +42403,7 @@ if __name__ == "__main__":
         print("🟢 V93.3.30: Dashboard Online = TCP connect được tới RTSP port 554")
         print("🎥 Recorder status tách riêng: camera có thể Online nhưng segment recorder Error")
         print("🔁 V93.3.29: cam9 fallback Hikvision -> legacy generic RTSP nếu path mới bị lỗi")
-        print("📷 V93.3.28: /camera_management | cam8=192.0.2.13 | cam9=192.0.2.4")
+        print("📷 V93.3.28: /camera_management | cam8=192.0.2.10 | cam9=192.0.2.4")
         print("🧩 V93.3.22: cam4 mặc định dùng lại RTSP realtime + hourly command từ app_run_backp.py")
         print("🎛️ V93.3.23: bỏ tick Phân tích = đóng hẳn RTSP producer + tắt watchdog; tick lại = tự mở lại")
         print(f"🔁 V93.3.24 registry={CAMERA_REGISTRY_FILE} | DEFAULT_CAM(dynamic)={DEFAULT_CAM}")

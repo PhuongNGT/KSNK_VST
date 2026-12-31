@@ -65,13 +65,13 @@ CAMERAS = {
     #"cam5": "video_test/cam5_12h.mp4", 
     #"cam6": "video_test/cam6_20260317.mp4",
     #"cam7": "video_test/cam7_09h.mp4",
-    "cam1": "rtsp://admin@192.0.2.1:554/user=admin_password=_channel=1_stream=0.sdp?real_stream",
-    "cam2": "rtsp://admin@192.0.2.2:554/user=admin_password=_channel=1_stream=0.sdp?real_stream",
-    "cam3": "rtsp://admin@192.0.2.3:554/user=admin_password=_channel=1_stream=0.sdp?real_stream",
+    "cam1": "rtsp://admin@192.0.2.6:554/user=admin_password=_channel=1_stream=0.sdp?real_stream",
+    "cam2": "rtsp://admin@192.0.2.11:554/user=admin_password=_channel=1_stream=0.sdp?real_stream",
+    "cam3": "rtsp://admin@192.0.2.9:554/user=admin_password=_channel=1_stream=0.sdp?real_stream",
     "cam4": "rtsp://admin@192.0.2.4:554/user=admin_password=_channel=1_stream=0.sdp?real_stream",
-    "cam5": "rtsp://admin@192.0.2.5:554/user=admin_password=_channel=1_stream=0.sdp?real_stream", 
-    "cam6": "rtsp://admin@192.0.2.6:554/user=admin_password=_channel=1_stream=0.sdp?real_stream",
-    "cam7": "rtsp://admin@192.0.2.7:554/user=admin_password=_channel=1_stream=0.sdp?real_stream",
+    "cam5": "rtsp://admin@192.0.2.7:554/user=admin_password=_channel=1_stream=0.sdp?real_stream", 
+    "cam6": "rtsp://admin@192.0.2.8:554/user=admin_password=_channel=1_stream=0.sdp?real_stream",
+    "cam7": "rtsp://admin@192.0.2.12:554/user=admin_password=_channel=1_stream=0.sdp?real_stream",
 }
 DEFAULT_CAM = "cam1"
 #==============================================#

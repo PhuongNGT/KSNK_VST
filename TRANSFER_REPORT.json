@@ -1,10 +1,10 @@
 {
   "source": "Google Drive, reviewed research folders in original relative paths",
   "expected_missing_assets": 308,
-  "processed": 266,
-  "verified_tracked": 241,
+  "processed": 278,
+  "verified_tracked": 253,
   "held_or_failed": 25,
-  "remaining_unprocessed": 42,
+  "remaining_unprocessed": 30,
   "new_and_existing_manifest_lfs_bytes": 1556980256,
   "review": "Static format and metadata checks; images declared authorized by owner; no model execution or visual identification guarantee. Runtime DBs, credentials, camera footage, caches, Thumbs.db are excluded.",
   "files": [
@@ -2565,6 +2565,126 @@
       "original_sha256": "7ae2ccab21e3e408514f2621e02ebbe5da2fa161dfce3f36bb6a6bcb2ecc4e86",
       "bytes": 1542,
       "sanitized": true,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/detect/val/BoxF1_curve.png",
+      "kind": "chart",
+      "sha256": "b3cb001159771f37485f6ba65d4657f472f88f0bad22ee93bafa139e8a5ad431",
+      "original_sha256": "b3cb001159771f37485f6ba65d4657f472f88f0bad22ee93bafa139e8a5ad431",
+      "bytes": 131380,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/detect/val/BoxP_curve.png",
+      "kind": "chart",
+      "sha256": "1f99742336b861f9d1b659e541f0cedd9b3667b2737c439e570d74849d9b6480",
+      "original_sha256": "1f99742336b861f9d1b659e541f0cedd9b3667b2737c439e570d74849d9b6480",
+      "bytes": 107687,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/detect/val/BoxPR_curve.png",
+      "kind": "chart",
+      "sha256": "57a6db4e1419c12cf87d27cc664e699b02ad7ed5a5d18b9a063f2135dc6604cf",
+      "original_sha256": "57a6db4e1419c12cf87d27cc664e699b02ad7ed5a5d18b9a063f2135dc6604cf",
+      "bytes": 95346,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/detect/val/BoxR_curve.png",
+      "kind": "chart",
+      "sha256": "90d642117a9105be5a94c1869ef24a6017b7a40ac9f81a525f09b38a4cb9f9d9",
+      "original_sha256": "90d642117a9105be5a94c1869ef24a6017b7a40ac9f81a525f09b38a4cb9f9d9",
+      "bytes": 120939,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/detect/val/confusion_matrix_normalized.png",
+      "kind": "chart",
+      "sha256": "1ed4480690d5a116c16f384de9a928e972f4512539e4c7d65c66a7782a093ee7",
+      "original_sha256": "1ed4480690d5a116c16f384de9a928e972f4512539e4c7d65c66a7782a093ee7",
+      "bytes": 132368,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/detect/val/confusion_matrix.png",
+      "kind": "chart",
+      "sha256": "3add02be8300ccb44a45667e30f2531943e63cd0b1f52031abdf5e55d5cd5e65",
+      "original_sha256": "3add02be8300ccb44a45667e30f2531943e63cd0b1f52031abdf5e55d5cd5e65",
+      "bytes": 131424,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/detect/val/val_batch0_labels.jpg",
+      "kind": "image",
+      "sha256": "dbe9fbbb6213f3778c3e97f7f8aab8ab559c75cefae969580a2377f87173b92f",
+      "original_sha256": "dbe9fbbb6213f3778c3e97f7f8aab8ab559c75cefae969580a2377f87173b92f",
+      "bytes": 399095,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/detect/val/val_batch0_pred.jpg",
+      "kind": "image",
+      "sha256": "6fd4d84e6df5323b79701e7734a8a50219a84483951c9511ebf8be019e8f35cb",
+      "original_sha256": "6fd4d84e6df5323b79701e7734a8a50219a84483951c9511ebf8be019e8f35cb",
+      "bytes": 403032,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/detect/val/val_batch1_labels.jpg",
+      "kind": "image",
+      "sha256": "968f728e0c6b27f1ed084ee2f5625b7cd26d1dbe2a55178f348f788f3a267015",
+      "original_sha256": "968f728e0c6b27f1ed084ee2f5625b7cd26d1dbe2a55178f348f788f3a267015",
+      "bytes": 390399,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/detect/val/val_batch1_pred.jpg",
+      "kind": "image",
+      "sha256": "77a5ec5ffd7957a430ae399c416d15513edeac202299df9144e0b4be4379b8a4",
+      "original_sha256": "77a5ec5ffd7957a430ae399c416d15513edeac202299df9144e0b4be4379b8a4",
+      "bytes": 394763,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/detect/val/val_batch2_labels.jpg",
+      "kind": "image",
+      "sha256": "efd54af9673c29d0442a6a2615f75f7689c294aba9fb839a7855acfcd7c81743",
+      "original_sha256": "efd54af9673c29d0442a6a2615f75f7689c294aba9fb839a7855acfcd7c81743",
+      "bytes": 395089,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/detect/val/val_batch2_pred.jpg",
+      "kind": "image",
+      "sha256": "c82af52ee0bf769ad09698db11a88df588a0bd688891c6d397030e0a932a610b",
+      "original_sha256": "c82af52ee0bf769ad09698db11a88df588a0bd688891c6d397030e0a932a610b",
+      "bytes": 403439,
+      "sanitized": false,
       "status": "verified_tracked",
       "lfs": false
     }

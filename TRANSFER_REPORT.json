@@ -1,10 +1,10 @@
 {
   "source": "Google Drive, reviewed research folders in original relative paths",
   "expected_missing_assets": 308,
-  "processed": 302,
-  "verified_tracked": 277,
+  "processed": 304,
+  "verified_tracked": 279,
   "held_or_failed": 25,
-  "remaining_unprocessed": 6,
+  "remaining_unprocessed": 4,
   "new_and_existing_manifest_lfs_bytes": 1556980256,
   "review": "Static format and metadata checks; images declared authorized by owner; no model execution or visual identification guarantee. Runtime DBs, credentials, camera footage, caches, Thumbs.db are excluded.",
   "files": [
@@ -2924,6 +2924,26 @@
       "sha256": "b1e450c2ee9108676dd320a39a60dc8833ad785e3298a2a982b6875da57336b5",
       "original_sha256": "b1e450c2ee9108676dd320a39a60dc8833ad785e3298a2a982b6875da57336b5",
       "bytes": 444694,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/checkpoints/res18_bilstm_step.pt",
+      "kind": "checkpoint",
+      "sha256": "e7e85fd5d1b4d42ee38917c93a60dd5b22e56b9a4afd368250264e09671ecc86",
+      "original_sha256": "e7e85fd5d1b4d42ee38917c93a60dd5b22e56b9a4afd368250264e09671ecc86",
+      "bytes": 51109930,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/checkpoints/res18_lstm_step.pt",
+      "kind": "checkpoint",
+      "sha256": "9e3eb4113a318ee05d31ab34b3250f39e22a7ee71223228ffb6e728f3f709272",
+      "original_sha256": "9e3eb4113a318ee05d31ab34b3250f39e22a7ee71223228ffb6e728f3f709272",
+      "bytes": 47947334,
       "sanitized": false,
       "status": "verified_tracked",
       "lfs": false

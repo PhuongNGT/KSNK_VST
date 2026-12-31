@@ -1,10 +1,10 @@
 {
   "source": "Google Drive, reviewed research folders in original relative paths",
   "expected_missing_assets": 308,
-  "processed": 158,
-  "verified_tracked": 148,
-  "held_or_failed": 10,
-  "remaining_unprocessed": 150,
+  "processed": 187,
+  "verified_tracked": 167,
+  "held_or_failed": 20,
+  "remaining_unprocessed": 121,
   "new_and_existing_manifest_lfs_bytes": 1556980256,
   "review": "Static format and metadata checks; images declared authorized by owner; no model execution or visual identification guarantee. Runtime DBs, credentials, camera footage, caches, Thumbs.db are excluded.",
   "files": [
@@ -1544,6 +1544,256 @@
       "sha256": "5d5a88553e3fed72a80f72bce777e88518d6f3b36c8d163d174dd4bec859dd78",
       "original_sha256": "5d5a88553e3fed72a80f72bce777e88518d6f3b36c8d163d174dd4bec859dd78",
       "bytes": 313477,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_steps_cls/weights/best.pt",
+      "kind": "checkpoint",
+      "sha256": "5acc25dd233910377aa37f995c16057394931b6a1b4cb17ea9915988f7ff2d17",
+      "original_sha256": "5acc25dd233910377aa37f995c16057394931b6a1b4cb17ea9915988f7ff2d17",
+      "bytes": 2987528,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_steps_cls/weights/epoch0.pt",
+      "kind": "checkpoint",
+      "status": "held_or_failed",
+      "reason": "possible_sensitive_checkpoint_metadata"
+    },
+    {
+      "path": "runs/yolov8n_steps_cls/weights/epoch10.pt",
+      "kind": "checkpoint",
+      "status": "held_or_failed",
+      "reason": "possible_sensitive_checkpoint_metadata"
+    },
+    {
+      "path": "runs/yolov8n_steps_cls/weights/epoch20.pt",
+      "kind": "checkpoint",
+      "status": "held_or_failed",
+      "reason": "possible_sensitive_checkpoint_metadata"
+    },
+    {
+      "path": "runs/yolov8n_steps_cls/weights/epoch30.pt",
+      "kind": "checkpoint",
+      "status": "held_or_failed",
+      "reason": "possible_sensitive_checkpoint_metadata"
+    },
+    {
+      "path": "runs/yolov8n_steps_cls/weights/epoch40.pt",
+      "kind": "checkpoint",
+      "status": "held_or_failed",
+      "reason": "possible_sensitive_checkpoint_metadata"
+    },
+    {
+      "path": "runs/yolov8n_steps_cls/weights/epoch50.pt",
+      "kind": "checkpoint",
+      "status": "held_or_failed",
+      "reason": "possible_sensitive_checkpoint_metadata"
+    },
+    {
+      "path": "runs/yolov8n_steps_cls/weights/epoch60.pt",
+      "kind": "checkpoint",
+      "status": "held_or_failed",
+      "reason": "possible_sensitive_checkpoint_metadata"
+    },
+    {
+      "path": "runs/yolov8n_steps_cls/weights/epoch70.pt",
+      "kind": "checkpoint",
+      "status": "held_or_failed",
+      "reason": "possible_sensitive_checkpoint_metadata"
+    },
+    {
+      "path": "runs/yolov8n_steps_cls/weights/epoch80.pt",
+      "kind": "checkpoint",
+      "status": "held_or_failed",
+      "reason": "possible_sensitive_checkpoint_metadata"
+    },
+    {
+      "path": "runs/yolov8n_steps_cls/weights/epoch90.pt",
+      "kind": "checkpoint",
+      "status": "held_or_failed",
+      "reason": "possible_sensitive_checkpoint_metadata"
+    },
+    {
+      "path": "runs/yolov8n_steps_cls/weights/last.pt",
+      "kind": "checkpoint",
+      "sha256": "db02b133c032a763bacc0019318521bab57cfe520a1f2e68c36ca0dce48f5e9a",
+      "original_sha256": "db02b133c032a763bacc0019318521bab57cfe520a1f2e68c36ca0dce48f5e9a",
+      "bytes": 2987528,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_steps_cls/args.yaml",
+      "kind": "yaml",
+      "sha256": "e8d344a7be44910676fcdd230f51d9b81cb3a41dba77f6598880f8661c579222",
+      "original_sha256": "0a50e7f403565e95d765685b6761ea1a9f25e2db8e484ddc0d2e415a9782e76c",
+      "bytes": 1571,
+      "sanitized": true,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_steps_cls/confusion_matrix_normalized.png",
+      "kind": "chart",
+      "sha256": "9bb38b0a1edcface6cff81e229e8a8f6e14481353783a0e4f929905dd82cb5df",
+      "original_sha256": "9bb38b0a1edcface6cff81e229e8a8f6e14481353783a0e4f929905dd82cb5df",
+      "bytes": 238611,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_steps_cls/confusion_matrix.png",
+      "kind": "chart",
+      "sha256": "11e4ca9229fa9ecdcacdeb6bcf52830caca92e439302e731ea8cc46cdade0abc",
+      "original_sha256": "11e4ca9229fa9ecdcacdeb6bcf52830caca92e439302e731ea8cc46cdade0abc",
+      "bytes": 254882,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_steps_cls/results.csv",
+      "kind": "csv",
+      "sha256": "6cbe755ecda91dacfd9dca7e443ea947b266d323609400bbb3ac43e14282d32d",
+      "original_sha256": "6cbe755ecda91dacfd9dca7e443ea947b266d323609400bbb3ac43e14282d32d",
+      "bytes": 12308,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_steps_cls/results.png",
+      "kind": "chart",
+      "sha256": "3ba7d63a6181b9f8c89afca8467a603c669771275be07df071c5369a6932a09f",
+      "original_sha256": "3ba7d63a6181b9f8c89afca8467a603c669771275be07df071c5369a6932a09f",
+      "bytes": 130866,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_steps_cls/train_batch0.jpg",
+      "kind": "image",
+      "sha256": "82ffe5035468324e88a6aa9a240c0af5ed81c0ec33874ccec60de324b49e5e20",
+      "original_sha256": "82ffe5035468324e88a6aa9a240c0af5ed81c0ec33874ccec60de324b49e5e20",
+      "bytes": 170303,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_steps_cls/train_batch1.jpg",
+      "kind": "image",
+      "sha256": "eefd1851cbb616143cb9e3b249319d7a9c669a6b5cca8e2373f46eb571e4ae13",
+      "original_sha256": "eefd1851cbb616143cb9e3b249319d7a9c669a6b5cca8e2373f46eb571e4ae13",
+      "bytes": 170805,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_steps_cls/train_batch2.jpg",
+      "kind": "image",
+      "sha256": "c615ed1ea2d294a097d16399ae50012553a8dae56758f689627176cfb3e93199",
+      "original_sha256": "c615ed1ea2d294a097d16399ae50012553a8dae56758f689627176cfb3e93199",
+      "bytes": 178875,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_steps_cls/train_batch182340.jpg",
+      "kind": "image",
+      "sha256": "2748110ee820d64df3f5c728a1b8cc4909c21cc66a0258d1772d6ccc037386f4",
+      "original_sha256": "2748110ee820d64df3f5c728a1b8cc4909c21cc66a0258d1772d6ccc037386f4",
+      "bytes": 180685,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_steps_cls/train_batch182341.jpg",
+      "kind": "image",
+      "sha256": "09abe4c26f45a5679e15e212dba63e079a55394475cd2615d2d703aaa2ade0ee",
+      "original_sha256": "09abe4c26f45a5679e15e212dba63e079a55394475cd2615d2d703aaa2ade0ee",
+      "bytes": 190995,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_steps_cls/train_batch182342.jpg",
+      "kind": "image",
+      "sha256": "d7dfcbb1f7421b28bf035fa901ab23f036988d5c3dc1250fa0e4949d829ed404",
+      "original_sha256": "d7dfcbb1f7421b28bf035fa901ab23f036988d5c3dc1250fa0e4949d829ed404",
+      "bytes": 183260,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_steps_cls/val_batch0_labels.jpg",
+      "kind": "image",
+      "sha256": "39255759ac063b9004b23680d623e76565b46e1a88eaf6fa2b058d1d0aaf2831",
+      "original_sha256": "39255759ac063b9004b23680d623e76565b46e1a88eaf6fa2b058d1d0aaf2831",
+      "bytes": 207833,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_steps_cls/val_batch0_pred.jpg",
+      "kind": "image",
+      "sha256": "7fee0c21f21f9360e31ad714aba9bbc1001bef865714d5456a1bd7aa6b8d2660",
+      "original_sha256": "7fee0c21f21f9360e31ad714aba9bbc1001bef865714d5456a1bd7aa6b8d2660",
+      "bytes": 209866,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_steps_cls/val_batch1_labels.jpg",
+      "kind": "image",
+      "sha256": "07cd2b9a6a2149c517e2e45adc54eaadf2eb4795ee7398d638114da63ff5046f",
+      "original_sha256": "07cd2b9a6a2149c517e2e45adc54eaadf2eb4795ee7398d638114da63ff5046f",
+      "bytes": 206484,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_steps_cls/val_batch1_pred.jpg",
+      "kind": "image",
+      "sha256": "402d77d64a8447b2a6ce163a44820e84c1a54e0624d135ce4e8d165e5c3663a4",
+      "original_sha256": "402d77d64a8447b2a6ce163a44820e84c1a54e0624d135ce4e8d165e5c3663a4",
+      "bytes": 208244,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_steps_cls/val_batch2_labels.jpg",
+      "kind": "image",
+      "sha256": "6433c7925f52a9358179173f80e0846b0bd4e0d03f758b1c6c1d731487b26320",
+      "original_sha256": "6433c7925f52a9358179173f80e0846b0bd4e0d03f758b1c6c1d731487b26320",
+      "bytes": 209283,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_steps_cls/val_batch2_pred.jpg",
+      "kind": "image",
+      "sha256": "1235f7cf2c5c56153f750de45b3b8b4e7f6cd161e552410578aae9b7042e5cf6",
+      "original_sha256": "1235f7cf2c5c56153f750de45b3b8b4e7f6cd161e552410578aae9b7042e5cf6",
+      "bytes": 210887,
       "sanitized": false,
       "status": "verified_tracked",
       "lfs": false

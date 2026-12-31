@@ -1,10 +1,10 @@
 {
   "source": "Google Drive, reviewed research folders in original relative paths",
   "expected_missing_assets": 308,
-  "processed": 95,
-  "verified_tracked": 89,
-  "held_or_failed": 6,
-  "remaining_unprocessed": 213,
+  "processed": 130,
+  "verified_tracked": 122,
+  "held_or_failed": 8,
+  "remaining_unprocessed": 178,
   "new_and_existing_manifest_lfs_bytes": 1556980256,
   "review": "Static format and metadata checks; images declared authorized by owner; no model execution or visual identification guarantee. Runtime DBs, credentials, camera footage, caches, Thumbs.db are excluded.",
   "files": [
@@ -930,6 +930,348 @@
       "sha256": "45d0d65c36e8676d159db6de938fc1b36ddcd3bced1c33551c87e54495ff369c",
       "original_sha256": "45d0d65c36e8676d159db6de938fc1b36ddcd3bced1c33551c87e54495ff369c",
       "bytes": 141297,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_hand/weights/best.pt",
+      "kind": "checkpoint",
+      "status": "held_or_failed",
+      "reason": "possible_sensitive_checkpoint_metadata"
+    },
+    {
+      "path": "runs/yolov8n_hand/weights/last.pt",
+      "kind": "checkpoint",
+      "status": "held_or_failed",
+      "reason": "possible_sensitive_checkpoint_metadata"
+    },
+    {
+      "path": "runs/yolov8n_hand/args.yaml",
+      "kind": "yaml",
+      "sha256": "8b138b9a717ba5c078736244e5eeae2ca41868373a50c9e3188dca0b6dc2c06c",
+      "original_sha256": "813d135e083be5e4d0375b631ac4d9f23b968f25e7e237f0125c9cb54b5bfeb2",
+      "bytes": 1548,
+      "sanitized": true,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_hand/BoxF1_curve.png",
+      "kind": "chart",
+      "sha256": "66ef7b9589f838cb1b263c5f61ca52aa158debd3c74aeac62293a104964d5643",
+      "original_sha256": "66ef7b9589f838cb1b263c5f61ca52aa158debd3c74aeac62293a104964d5643",
+      "bytes": 107590,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_hand/BoxP_curve.png",
+      "kind": "chart",
+      "sha256": "1f69581a6eedf35a83e2390b9e0b8db20d1f8927a53cc111c07fceaeaeb8a051",
+      "original_sha256": "1f69581a6eedf35a83e2390b9e0b8db20d1f8927a53cc111c07fceaeaeb8a051",
+      "bytes": 97702,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_hand/BoxPR_curve.png",
+      "kind": "chart",
+      "sha256": "3abb458f17ddf80dc399a79dbc6451574a275b11a9ac7092db5eec0b52308633",
+      "original_sha256": "3abb458f17ddf80dc399a79dbc6451574a275b11a9ac7092db5eec0b52308633",
+      "bytes": 88798,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_hand/BoxR_curve.png",
+      "kind": "chart",
+      "sha256": "b92abc01cb55268d5db4ac6e62cf15192a4f06c907aa52eff490533b9de7ee9e",
+      "original_sha256": "b92abc01cb55268d5db4ac6e62cf15192a4f06c907aa52eff490533b9de7ee9e",
+      "bytes": 104693,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_hand/confusion_matrix_normalized.png",
+      "kind": "chart",
+      "sha256": "c9465a54b9493831699c925c600ecb57b3688f07f32b543074683b7b8e0efd1b",
+      "original_sha256": "c9465a54b9493831699c925c600ecb57b3688f07f32b543074683b7b8e0efd1b",
+      "bytes": 95822,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_hand/confusion_matrix.png",
+      "kind": "chart",
+      "sha256": "49430d40ae5f7a1b03d92a7645db6d466b6a8c5a01d730055bf24cff72cb8a83",
+      "original_sha256": "49430d40ae5f7a1b03d92a7645db6d466b6a8c5a01d730055bf24cff72cb8a83",
+      "bytes": 92997,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_hand/results.csv",
+      "kind": "csv",
+      "sha256": "d5a97fa18c366ff36e641a8ead0c8f7c163019612c2f933bb13e50fbed1387df",
+      "original_sha256": "d5a97fa18c366ff36e641a8ead0c8f7c163019612c2f933bb13e50fbed1387df",
+      "bytes": 36097,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_hand/results.png",
+      "kind": "chart",
+      "sha256": "e9b8ece84b8f6b824d23f5b0aa4e1695e430fbdff60fb46609649a0d7c94b2e8",
+      "original_sha256": "e9b8ece84b8f6b824d23f5b0aa4e1695e430fbdff60fb46609649a0d7c94b2e8",
+      "bytes": 305881,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_hand/confusion_matrix_normalized1.png",
+      "kind": "chart",
+      "sha256": "c4a6ca6c6b496f3d2c16b4286b06d41fa70e68107d5dcd1c40dd09319dba8d06",
+      "original_sha256": "c4a6ca6c6b496f3d2c16b4286b06d41fa70e68107d5dcd1c40dd09319dba8d06",
+      "bytes": 95164,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_hand/labels.jpg",
+      "kind": "image",
+      "sha256": "668b02dc369fa44b8222ecf00f2145c58b17f30962e69bf77685f1ec40a725a7",
+      "original_sha256": "668b02dc369fa44b8222ecf00f2145c58b17f30962e69bf77685f1ec40a725a7",
+      "bytes": 130070,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_hand/results1.png",
+      "kind": "chart",
+      "sha256": "83aeaa4fed4e3208d21411fc2b2260173895cbb5b524605eff544a63d209aad0",
+      "original_sha256": "83aeaa4fed4e3208d21411fc2b2260173895cbb5b524605eff544a63d209aad0",
+      "bytes": 291073,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_hand/train_batch0.jpg",
+      "kind": "image",
+      "sha256": "067b2e3f7b0bddc419aad172823311f1d284991e3eeab91bb9bc5451a690371a",
+      "original_sha256": "067b2e3f7b0bddc419aad172823311f1d284991e3eeab91bb9bc5451a690371a",
+      "bytes": 397189,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_hand/train_batch1.jpg",
+      "kind": "image",
+      "sha256": "fd3eb230e74897dc847d887a3c085c9f4014f525a82485b23d5a987352bf2a71",
+      "original_sha256": "fd3eb230e74897dc847d887a3c085c9f4014f525a82485b23d5a987352bf2a71",
+      "bytes": 401942,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_hand/train_batch2.jpg",
+      "kind": "image",
+      "sha256": "65f195334ae676e0c40f7c98b3aaf9bb9b25140738bb33620b50e5346270ef76",
+      "original_sha256": "65f195334ae676e0c40f7c98b3aaf9bb9b25140738bb33620b50e5346270ef76",
+      "bytes": 406081,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_hand/train_batch3960.jpg",
+      "kind": "image",
+      "sha256": "6b2f4fa6e957159793197e38c9b435d0c094936bc0f7755f71522a56cfd9c376",
+      "original_sha256": "6b2f4fa6e957159793197e38c9b435d0c094936bc0f7755f71522a56cfd9c376",
+      "bytes": 303116,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_hand/train_batch3961.jpg",
+      "kind": "image",
+      "sha256": "6146d6a8a2f1f503a2c2cdbae0ef639a5bd74af0b620f081574a5fc280fe4ae2",
+      "original_sha256": "6146d6a8a2f1f503a2c2cdbae0ef639a5bd74af0b620f081574a5fc280fe4ae2",
+      "bytes": 331687,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_hand/train_batch3962.jpg",
+      "kind": "image",
+      "sha256": "e498c369629169c17776d1e19f92c776aa65571c1758d87d27e4b55c861f33b8",
+      "original_sha256": "e498c369629169c17776d1e19f92c776aa65571c1758d87d27e4b55c861f33b8",
+      "bytes": 331851,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_hand/train_batch9700.jpg",
+      "kind": "image",
+      "sha256": "0c337693464031aec47faf5d111d0d06e0597a473152470aff78b106f4bf39ca",
+      "original_sha256": "0c337693464031aec47faf5d111d0d06e0597a473152470aff78b106f4bf39ca",
+      "bytes": 301495,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_hand/train_batch9701.jpg",
+      "kind": "image",
+      "sha256": "98925c2a528642d6c5f69ab4290ce80753ea244df823c710afc2021af38617c7",
+      "original_sha256": "98925c2a528642d6c5f69ab4290ce80753ea244df823c710afc2021af38617c7",
+      "bytes": 282704,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_hand/train_batch9702.jpg",
+      "kind": "image",
+      "sha256": "10fd3f58671756eef9723d8ae8edc3b8e65f8dc45581b588d8fcc444af0eaea2",
+      "original_sha256": "10fd3f58671756eef9723d8ae8edc3b8e65f8dc45581b588d8fcc444af0eaea2",
+      "bytes": 268061,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_hand/train_batch17460.jpg",
+      "kind": "image",
+      "sha256": "1dcb8ef32573d0f78055d12a4e9a819ac646b0b2f92c614e5252d66d72e7e316",
+      "original_sha256": "1dcb8ef32573d0f78055d12a4e9a819ac646b0b2f92c614e5252d66d72e7e316",
+      "bytes": 298333,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_hand/train_batch17461.jpg",
+      "kind": "image",
+      "sha256": "eadcfa43bb362b56d17c75600d200ff46b48d38254bacfe1109cb5e7ba48ad75",
+      "original_sha256": "eadcfa43bb362b56d17c75600d200ff46b48d38254bacfe1109cb5e7ba48ad75",
+      "bytes": 339901,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_hand/train_batch17462.jpg",
+      "kind": "image",
+      "sha256": "a4302aba960fcc03064af48d6847d4fa88c0c74c1a14c90186544ab8ee707f9c",
+      "original_sha256": "a4302aba960fcc03064af48d6847d4fa88c0c74c1a14c90186544ab8ee707f9c",
+      "bytes": 308210,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_hand/train_batch56260.jpg",
+      "kind": "image",
+      "sha256": "0d8ee84184dd4ff130f3257494ea949e8787cf9761a541846aaa597d22d2dbd1",
+      "original_sha256": "0d8ee84184dd4ff130f3257494ea949e8787cf9761a541846aaa597d22d2dbd1",
+      "bytes": 321444,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_hand/train_batch56261.jpg",
+      "kind": "image",
+      "sha256": "45c93971eaf5fc4bcf34445892147f958876691772445bd351bab6c99faeb41b",
+      "original_sha256": "45c93971eaf5fc4bcf34445892147f958876691772445bd351bab6c99faeb41b",
+      "bytes": 324087,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_hand/train_batch56262.jpg",
+      "kind": "image",
+      "sha256": "3db0eea77f3caab2c52d9084db18141fe2ca0f55cdc98a4d24af83424b105905",
+      "original_sha256": "3db0eea77f3caab2c52d9084db18141fe2ca0f55cdc98a4d24af83424b105905",
+      "bytes": 270709,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_hand/val_batch0_labels.jpg",
+      "kind": "image",
+      "sha256": "0fd3715f4572a2134090b587a2815f64616378de8027cacf3d71645edb51720f",
+      "original_sha256": "0fd3715f4572a2134090b587a2815f64616378de8027cacf3d71645edb51720f",
+      "bytes": 381577,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_hand/val_batch0_pred.jpg",
+      "kind": "image",
+      "sha256": "1ace8fb3bc3a73e7842c26956042cb8121daab12f486fa83ab8c87c6ead4f7c5",
+      "original_sha256": "1ace8fb3bc3a73e7842c26956042cb8121daab12f486fa83ab8c87c6ead4f7c5",
+      "bytes": 390394,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_hand/val_batch1_labels.jpg",
+      "kind": "image",
+      "sha256": "abcf3ef2cc9be745fd8fc22f468cfb4b48161bcfb30121307a0f12a4bcf9bb2a",
+      "original_sha256": "abcf3ef2cc9be745fd8fc22f468cfb4b48161bcfb30121307a0f12a4bcf9bb2a",
+      "bytes": 372910,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_hand/val_batch1_pred.jpg",
+      "kind": "image",
+      "sha256": "d390d50c8435cd0abe5ec303aa92a0203a1cb97900a9986c4d47f94b899fb812",
+      "original_sha256": "d390d50c8435cd0abe5ec303aa92a0203a1cb97900a9986c4d47f94b899fb812",
+      "bytes": 394346,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_hand/val_batch2_labels.jpg",
+      "kind": "image",
+      "sha256": "04f0ef22ed98874453cbc848bf76094ba7d9bf5cc74297378bdcb8c9a0290295",
+      "original_sha256": "04f0ef22ed98874453cbc848bf76094ba7d9bf5cc74297378bdcb8c9a0290295",
+      "bytes": 354867,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/yolov8n_hand/val_batch2_pred.jpg",
+      "kind": "image",
+      "sha256": "3c0e5f1a5c35d67ee09359722482e45528f99db95879d2b73252afe7cc56b694",
+      "original_sha256": "3c0e5f1a5c35d67ee09359722482e45528f99db95879d2b73252afe7cc56b694",
+      "bytes": 365123,
       "sanitized": false,
       "status": "verified_tracked",
       "lfs": false

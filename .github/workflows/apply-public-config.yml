@@ -1,0 +1,56 @@
+name: Apply reviewed public config update
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and verify reviewed patch
+        run: |
+          curl -fL --retry 2 https://github.com/PhuongNGT/KSNK_VST/releases/download/public-import-20261231/KSNK_public_v2_patch.zip -o /tmp/ksnk-patch.zip
+          echo 'fe92cc2c523200a051917394918571b158139c75cf04ecdc845c4bdc61efba80  /tmp/ksnk-patch.zip' | sha256sum -c -
+      - name: Apply exact reviewed paths only
+        run: |
+          python3 - <<'PY'
+          import ast, hashlib, json, pathlib, subprocess, zipfile
+          expected = {".gitignore":None,"NETWORK_CONFIG.md":None,"PIPELINE.md":None,"README.md":None,"app_run-10-10-2026.py":"31b824bbbd01bf43e89822f439d53b27b16f92aeb6bddda2b33a0c4f092bb663","app_run.py":"9c41f56fdadcaf1078556158289ec6cb75d70b979e2dbdaa5c98d962c8ba7df5","excuted.py":"a1179014e0a9e475f01044fc55df6849a4b38dda0a43c19b43914a866d71e9d4","find_camera.py":"0cf45f2f331c10298dcdbeaece3fc270d16794fe9856f1cd760b506c04c3d086","flaskcam.yml":"42f286968f1f23d3309b628b18ef6c1f7d3bec827325163e9a22d3d7640b82ca","network.example.json":None,"openapi_auto.yaml":"95726cafae9f45acae1264f46259d89e43969b2c27da9b9c560a2de044bfc017","roi/camera_registry.json":"e15a654dd2362d5a55bfd87e121b80d897388399ae82d8478d8e5c3723b92833","roi/camera_source_registry_v96.json":"efade0f254317e3c85ff52db67299ac4e9d56bdf4423dd05f6be43d85e8479c1","runs/yolov8n_steps/weights/best.pt":None,"runs/yolov8n_steps/weights/last.pt":None,"templates/roi_label.html":"93ea77d561fe583d0af323b7f24c2eaeccd23eb9cab9d2992ec1ba5c8ba68b16","templates_backup/app_run.py":"6c55201c9d6346e6f57f105424919f850d7722899c1719992ea5a042c4a3deb0"}
+          def digest(data): return hashlib.sha256(data).hexdigest()
+          with zipfile.ZipFile('/tmp/ksnk-patch.zip') as z:
+              assert len(z.namelist()) == len(expected) and set(z.namelist()) == set(expected)
+              pending = []
+              for name, previous in expected.items():
+                  p = pathlib.Path(name)
+                  info = z.getinfo(name)
+                  assert info.file_size <= 100 * 1024 * 1024
+                  data = z.read(name)
+                  if p.exists() and p.read_bytes() == data: continue
+                  if name == 'README.md':
+                      last = subprocess.check_output(['git','log','-1','--format=%H','--',name]).decode().strip()
+                      assert last == 'a7b72dafdd80ba792d8284545769a56954d303e2', f'Unexpected previous README: {last}'
+                  elif previous is not None:
+                      assert p.is_file() and digest(p.read_bytes()) == previous, f'Unexpected prior version: {name}'
+                  else:
+                      assert not p.exists(), f'Unexpected existing file: {name}'
+                  if p.suffix == '.py': ast.parse(data.decode('utf-8-sig'),filename=name)
+                  if p.suffix == '.json': json.loads(data.decode('utf-8-sig'))
+                  pending.append((p,data))
+              for p,data in pending:
+                  p.parent.mkdir(parents=True,exist_ok=True)
+                  p.write_bytes(data)
+              subprocess.run(['git','add','--',*expected],check=True)
+              print('Reviewed paths:',len(expected),'changed:',len(pending))
+          PY
+      - name: Commit verified public update
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git diff --cached --quiet; then echo 'Already imported'; exit 0; fi
+          git diff --cached --stat
+          git commit -m 'Add explicit network placeholders, pipeline docs and Step Live weights'
+          git push origin main

@@ -10,3 +10,4 @@ runs/yolov8m_handwash/weights/epoch70.pt filter=lfs diff=lfs merge=lfs -text
 runs/yolov8m_handwash/weights/epoch80.pt filter=lfs diff=lfs merge=lfs -text
 runs/yolov8m_handwash/weights/epoch90.pt filter=lfs diff=lfs merge=lfs -text
 runs/rtmpose/rtmw-l_wholebody133_256x192.onnx filter=lfs diff=lfs merge=lfs -text
+runs/rtmpose/rtmpose-l_simcc-coco-wholebody_256x192.pth filter=lfs diff=lfs merge=lfs -text

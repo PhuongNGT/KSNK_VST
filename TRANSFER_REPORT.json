@@ -1,18 +1,17 @@
 {
   "expected_public_original_files": 390,
-  "github_matching_original_paths": 388,
+  "github_matching_original_paths": 389,
   "github_missing_original_paths": [
-    "runs/rtmpose/rtmpose-l_simcc-coco-wholebody_256x192.pth",
     "runs/yolo11n.pt"
   ],
-  "github_tracked_files_including_added_docs": 408,
+  "github_tracked_files_including_added_docs": 409,
   "source": "Google Drive, reviewed research folders in original relative paths",
   "expected_missing_assets": 308,
   "processed": 308,
-  "verified_tracked": 306,
-  "held_or_failed": 2,
+  "verified_tracked": 307,
+  "held_or_failed": 1,
   "remaining_unprocessed": 0,
-  "new_and_existing_manifest_lfs_bytes": 1785688834,
+  "new_and_existing_manifest_lfs_bytes": 1919899950,
   "review": "Static format and metadata checks; images declared authorized by owner; no model execution or visual identification guarantee. Runtime DBs, credentials, camera footage, caches, Thumbs.db are excluded.",
   "files": [
     {
@@ -3093,8 +3092,12 @@
     {
       "path": "runs/rtmpose/rtmpose-l_simcc-coco-wholebody_256x192.pth",
       "kind": "checkpoint",
-      "status": "held_or_failed",
-      "reason": "checkpoint_not_a_reviewable_zip"
+      "sha256": "46c758b0e84732bbfe8e309bc5804090833cb65313ffb6fc18f124c2f45a9be7",
+      "original_sha256": "46c758b0e84732bbfe8e309bc5804090833cb65313ffb6fc18f124c2f45a9be7",
+      "bytes": 134211116,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": true
     },
     {
       "path": "runs/rtmpose/rtmw-l_wholebody133_256x192.onnx",

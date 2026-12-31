@@ -1,11 +1,11 @@
 {
   "source": "Google Drive, reviewed research folders in original relative paths",
   "expected_missing_assets": 308,
-  "processed": 304,
-  "verified_tracked": 279,
-  "held_or_failed": 25,
-  "remaining_unprocessed": 4,
-  "new_and_existing_manifest_lfs_bytes": 1556980256,
+  "processed": 307,
+  "verified_tracked": 281,
+  "held_or_failed": 26,
+  "remaining_unprocessed": 1,
+  "new_and_existing_manifest_lfs_bytes": 1785688834,
   "review": "Static format and metadata checks; images declared authorized by owner; no model execution or visual identification guarantee. Runtime DBs, credentials, camera footage, caches, Thumbs.db are excluded.",
   "files": [
     {
@@ -2947,6 +2947,32 @@
       "sanitized": false,
       "status": "verified_tracked",
       "lfs": false
+    },
+    {
+      "path": "runs/rtmpose/rtmpose-l_8xb64-270e_coco-wholebody-256x192.py",
+      "kind": "python-config",
+      "sha256": "30295d8882afa4acd930f92fe7aa88da9c84ab25cf3e7a2fd65b48ef97af29f6",
+      "original_sha256": "30295d8882afa4acd930f92fe7aa88da9c84ab25cf3e7a2fd65b48ef97af29f6",
+      "bytes": 6677,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": false
+    },
+    {
+      "path": "runs/rtmpose/rtmpose-l_simcc-coco-wholebody_256x192.pth",
+      "kind": "checkpoint",
+      "status": "held_or_failed",
+      "reason": "checkpoint_not_a_reviewable_zip"
+    },
+    {
+      "path": "runs/rtmpose/rtmw-l_wholebody133_256x192.onnx",
+      "kind": "onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "original_sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "bytes": 228708578,
+      "sanitized": false,
+      "status": "verified_tracked",
+      "lfs": true
     }
   ]
 }
